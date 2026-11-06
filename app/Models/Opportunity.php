@@ -30,6 +30,8 @@ class Opportunity extends Model
         'description',
         'work_mode',
         'location',
+        'latitude',
+        'longitude',
         'quota',
         'is_all_majors',
         'official_application_url',
@@ -45,6 +47,8 @@ class Opportunity extends Model
         return [
             'quota' => 'integer',
             'is_all_majors' => 'boolean',
+            'latitude' => 'float',
+            'longitude' => 'float',
             'application_deadline' => 'date',
             'is_simulation' => 'boolean',
         ];

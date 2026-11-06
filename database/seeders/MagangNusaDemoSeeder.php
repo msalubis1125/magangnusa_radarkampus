@@ -189,6 +189,9 @@ class MagangNusaDemoSeeder extends Seeder
                 'description' => 'Perusahaan pengembangan solusi digital enterprise dan sistem automasi industri mitra resmi STEI ITB.',
                 'partnership_status' => Company::STATUS_VERIFIED,
                 'website' => 'https://tekno-nusantara.example.id',
+                'latitude' => -6.890479,
+                'longitude' => 107.610332,
+                'city' => 'Bandung',
                 'contact_person' => 'Budi Santoso',
                 'contact_email' => 'hr@tekno-nusantara.example.id',
                 'contact_phone' => '0812-3456-7890',
@@ -203,6 +206,9 @@ class MagangNusaDemoSeeder extends Seeder
                 'description' => 'Mitra penyedia analitik data dan platform data science terapan.',
                 'partnership_status' => Company::STATUS_UNKNOWN,
                 'website' => 'https://datarekayasa.example.id',
+                'latitude' => -6.208763,
+                'longitude' => 106.845599,
+                'city' => 'Jakarta Selatan',
                 'contact_person' => 'Siti Rahma',
                 'contact_email' => 'partnership@datarekayasa.example.id',
                 'contact_phone' => '0813-9876-5432',
@@ -559,6 +565,8 @@ class MagangNusaDemoSeeder extends Seeder
                 'description' => "Bergabunglah dengan tim engineering kami untuk membangun servis backend skala enterprise. Anda akan terlibat dalam pembuatan modul REST API, optimasi query basis data relasional, dan integrasi modul pembayaran di bawah bimbingan Software Architect senior.",
                 'work_mode' => Opportunity::WORK_MODE_HYBRID,
                 'location' => 'Bandung (Dago) & Hybrid Remote',
+                'latitude' => -6.890479,
+                'longitude' => 107.610332,
                 'quota' => 2,
                 'official_application_url' => 'https://careers.tekno-nusantara.example.id/internships/backend-2026',
                 'status' => Opportunity::STATUS_ACTIVE,
@@ -632,6 +640,8 @@ class MagangNusaDemoSeeder extends Seeder
                 'description' => "Bertanggung jawab menjembatani kebutuhan proses bisnis stakeholder dan tim developer teknis. Peserta magang akan menyusun diagram alir proses (BPMN), use case UML, spesifikasi basis data, serta menyusun Software Requirements Specification (SRS).",
                 'work_mode' => Opportunity::WORK_MODE_WFO,
                 'location' => 'Bandung (Gedung Pasupati Tech)',
+                'latitude' => -6.903890,
+                'longitude' => 107.618610,
                 'quota' => 3,
                 'official_application_url' => 'https://careers.tekno-nusantara.example.id/internships/system-analyst-2026',
                 'status' => Opportunity::STATUS_ACTIVE,
@@ -685,7 +695,9 @@ class MagangNusaDemoSeeder extends Seeder
                 'title' => 'Data Analyst & Business Intelligence Intern [DATA SIMULASI]',
                 'description' => "Peluang riset data terbuka untuk menganalisis data logistik dan perilaku pengguna. Peserta akan membersihkan data mentah, menjalankan agregasi query analitik, dan membangun dashboard visual interaktif untuk manajemen.",
                 'work_mode' => Opportunity::WORK_MODE_WFH,
-                'location' => 'Remote (Seluruh Indonesia)',
+                'location' => 'Pekanbaru (Tuah Madani) & Remote',
+                'latitude' => 0.463280,
+                'longitude' => 101.390010,
                 'quota' => 2,
                 'official_application_url' => 'https://datarekayasa.example.id/career/intern-bi-2026',
                 'status' => Opportunity::STATUS_ACTIVE,
@@ -733,7 +745,9 @@ class MagangNusaDemoSeeder extends Seeder
                 'title' => 'Product Operations & Digital Growth Intern (Semua Jurusan) [DATA SIMULASI]',
                 'description' => "Posisi magang strategis terbuka untuk seluruh mahasiswa tanpa memandang jurusan (Teknik, Ekonomi, Komunikasi, Ilmu Sosial, Desain, dll). Berperan menganalisis adopsi pengguna, menyusun materi komunikasi produk, serta berkolaborasi lintas tim dalam operasional ekosistem digital nasional.",
                 'work_mode' => Opportunity::WORK_MODE_HYBRID,
-                'location' => 'Jakarta / Bandung / Remote (Nasional)',
+                'location' => 'Jakarta (SCBD Tech Hub) & Remote',
+                'latitude' => -6.225580,
+                'longitude' => 106.809750,
                 'quota' => 5,
                 'is_all_majors' => true,
                 'official_application_url' => 'https://careers.tekno-nusantara.example.id/internships/growth-all-majors-2026',
@@ -762,6 +776,51 @@ class MagangNusaDemoSeeder extends Seeder
                 'is_mandatory' => false,
             ],
         ]);
+
+        // Lowongan 6: Hub Logistik & Operasional Jawa Timur (Surabaya)
+        $oppSurabaya = Opportunity::updateOrCreate(
+            ['slug' => 'supply-chain-operations-intern-surabaya-2026'],
+            [
+                'company_id' => $ptDataRekayasa->id,
+                'title' => 'Supply Chain & Regional Operations Intern [DATA SIMULASI]',
+                'description' => "Penugasan magang industri di hub operasional wilayah timur. Terlibat dalam pengawasan jalur distribusi pergudangan cerdas, koordinasi mitra logistik regional, dan rekapitulasi data inventaris.",
+                'work_mode' => Opportunity::WORK_MODE_HYBRID,
+                'location' => 'Surabaya (Rungkut Industri)',
+                'latitude' => -7.318420,
+                'longitude' => 112.775830,
+                'quota' => 3,
+                'is_all_majors' => true,
+                'official_application_url' => 'https://datarekayasa.example.id/career/intern-surabaya',
+                'status' => Opportunity::STATUS_ACTIVE,
+                'application_deadline' => now()->addDays(20)->toDateString(),
+                'source_note' => 'Program Ekspansi MBKM Wilayah Timur No. 44/JATIM/2026',
+                'contact_email' => 'surabaya.ops@datarekayasa.example.id',
+                'is_simulation' => true,
+            ]
+        );
+
+        // Lowongan 7: Creative Digital Designer di Yogyakarta
+        $oppJogja = Opportunity::updateOrCreate(
+            ['slug' => 'creative-ui-ux-designer-intern-yogyakarta-2026'],
+            [
+                'company_id' => $ptNusantara->id,
+                'title' => 'Creative UI/UX & Graphic Designer Intern [DATA SIMULASI]',
+                'description' => "Bergabung dengan creative studio kami di Yogyakarta untuk merancang antarmuka pengguna aplikasi mobile, design system token, ilustrasi digital, dan aset visual kampanye edukasi nasional.",
+                'work_mode' => Opportunity::WORK_MODE_WFO,
+                'location' => 'Yogyakarta (Kotabaru Creative Hub)',
+                'latitude' => -7.787720,
+                'longitude' => 110.370530,
+                'quota' => 2,
+                'is_all_majors' => false,
+                'official_application_url' => 'https://careers.tekno-nusantara.example.id/internships/uiux-jogja-2026',
+                'status' => Opportunity::STATUS_ACTIVE,
+                'application_deadline' => now()->addDays(25)->toDateString(),
+                'source_note' => 'Kerjasama Inkubator Kreatif Kampus No. 12/DIY/2026',
+                'contact_email' => 'creative.jogja@tekno-nusantara.example.id',
+                'is_simulation' => true,
+            ]
+        );
+        $oppJogja->programs()->sync([$prodiDKV->id]);
 
         // 7. Reset data dinamis
         AuditLog::truncate();

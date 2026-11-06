@@ -77,6 +77,28 @@
                     </div>
                 </div>
 
+                <!-- Koordinat Pemetaan GIS Leaflet -->
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-slate-800">Koordinat Pemetaan GIS (Leaflet Map)</span>
+                        <span class="text-3xs text-slate-400 font-mono">Opsional untuk Pin Interaktif</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="latitude" class="block text-2xs font-semibold text-slate-600 mb-0.5">Latitude (Lintang)</label>
+                            <input type="number" step="any" name="latitude" id="latitude" value="{{ old('latitude', $opportunity->latitude) }}"
+                                placeholder="Contoh: -6.890479 (Bandung)"
+                                class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="longitude" class="block text-2xs font-semibold text-slate-600 mb-0.5">Longitude (Bujur)</label>
+                            <input type="number" step="any" name="longitude" id="longitude" value="{{ old('longitude', $opportunity->longitude) }}"
+                                placeholder="Contoh: 107.610332 (Bandung)"
+                                class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Deskripsi Posisi -->
                 <div>
                     <label for="description" class="block text-xs font-bold text-slate-700 mb-1">Deskripsi & Ruang Lingkup Proyek <span class="text-rose-500">*</span></label>

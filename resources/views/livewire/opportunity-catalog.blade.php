@@ -53,9 +53,9 @@
 
         </div>
 
-        <!-- Filter Cepat Status Kerja Sama -->
-        <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
-            <div class="flex items-center gap-2">
+        <!-- Filter Cepat Status Kerja Sama & Switcher Tampilan Peta GIS -->
+        <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
                 <span class="font-medium text-slate-500">Status Kemitraan:</span>
                 <button wire:click="$set('partnershipStatus', 'all')" 
                     class="px-2.5 py-1 rounded-full font-medium transition {{ $partnershipStatus === 'all' ? 'bg-indigo-600 text-white font-semibold' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
@@ -71,13 +71,133 @@
                 </button>
             </div>
 
-            <div class="text-slate-400">
-                Menampilkan <strong>{{ $opportunities->total() }}</strong> peluang magang
+            <!-- Tombol Switcher Mode Tampilan: Kartu vs Peta GIS -->
+            <div class="flex items-center gap-3">
+                <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 shadow-2xs">
+                    <button wire:click="setViewMode('grid')" type="button"
+                        class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 {{ $viewMode === 'grid' ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-600 hover:text-slate-900' }}">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                        </svg>
+                        <span>Daftar Kartu</span>
+                    </button>
+                    <button wire:click="setViewMode('map')" type="button"
+                        class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 {{ $viewMode === 'map' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900' }}">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                        </svg>
+                        <span>Peta GIS Interaktif</span>
+                    </button>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Grid Kartu Peluang Magang -->
+    <!-- TAMPILAN 1: PETA GIS LEAFLET INTERAKTIF -->
+    @if ($viewMode === 'map')
+        <div class="space-y-4 mb-8">
+            <!-- Bar Legenda & Statistik Peta GIS -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span class="font-extrabold text-slate-900">Peta Sebaran Geospasial Magang Nasional</span>
+                    <span class="text-slate-400">·</span>
+                    <span class="text-slate-500 font-mono"><strong>{{ count($mapData) }}</strong> Titik Industri Terpetakan</span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 text-2xs font-semibold">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200">
+                        <span class="w-2 h-2 rounded-full bg-blue-600"></span> WFO (Kantor)
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200">
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span> Hybrid
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> WFH / Remote
+                    </span>
+                </div>
+            </div>
+
+            <!-- Wadah Peta Leaflet dengan Alpine.js -->
+            <div class="relative rounded-3xl overflow-hidden border border-slate-200 shadow-md bg-slate-100"
+                x-data="{
+                    map: null,
+                    mapItems: @js($mapData),
+                    initMap() {
+                        this.$nextTick(() => {
+                            if (typeof L === 'undefined') {
+                                console.warn('Leaflet JS belum termuat');
+                                return;
+                            }
+
+                            const mapEl = document.getElementById('gis-catalog-leaflet-map');
+                            if (!mapEl) return;
+
+                            if (this.map) {
+                                this.map.remove();
+                            }
+
+                            // Inisialisasi Titik Tengah Indonesia
+                            this.map = L.map(mapEl, {
+                                center: [-2.5, 118.0],
+                                zoom: 5,
+                                scrollWheelZoom: false,
+                            });
+
+                            // Tile Layer CartoDB Positron (Modern & Bersih)
+                            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+                                attribution: '&copy; <a href=\'https://www.openstreetmap.org/copyright\'>OpenStreetMap</a> &copy; <a href=\'https://carto.com/attributions\'>CARTO</a>',
+                                maxZoom: 19
+                            }).addTo(this.map);
+
+                            const bounds = [];
+                            this.mapItems.forEach(item => {
+                                if (!item.lat || !item.lng) return;
+
+                                const pinColor = item.work_mode === 'wfo' ? '#2563eb' : (item.work_mode === 'wfh' ? '#059669' : '#d97706');
+                                const customIcon = L.divIcon({
+                                    className: 'custom-pin',
+                                    html: `<div style='background-color: ${pinColor}; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; border: 3px solid white; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.3); font-weight: bold; font-size: 11px;'>📍</div>`,
+                                    iconSize: [28, 28],
+                                    iconAnchor: [14, 28],
+                                    popupAnchor: [0, -28]
+                                });
+
+                                const marker = L.marker([item.lat, item.lng], { icon: customIcon }).addTo(this.map);
+                                bounds.push([item.lat, item.lng]);
+
+                                const targetBadge = item.is_all_majors 
+                                    ? `<span style='display:inline-block; font-size: 10px; font-weight: bold; color: #065f46; background: #d1fae5; padding: 2px 8px; border-radius: 6px; margin-bottom: 4px;'>✨ Terbuka Semua Jurusan</span>`
+                                    : `<span style='display:inline-block; font-size: 10px; font-weight: bold; color: #3730a3; background: #e0e7ff; padding: 2px 8px; border-radius: 6px; margin-bottom: 4px;'>Jurusan: ${item.jurusans}</span>`;
+
+                                const popupContent = `
+                                    <div style='font-family: inherit; font-size: 12px; line-height: 1.4; min-width: 220px; max-width: 280px; padding: 2px;'>
+                                        ${targetBadge}
+                                        <h4 style='font-size: 13px; font-weight: 800; color: #0f172a; margin: 4px 0;'>${item.title}</h4>
+                                        <p style='font-size: 11px; font-weight: 600; color: #475569; margin: 0;'>🏢 ${item.company_name}</p>
+                                        <p style='font-size: 10px; color: #64748b; margin: 2px 0 8px 0;'>📍 ${item.location} · Kuota: <strong>${item.quota} Mhs</strong></p>
+                                        <a href='${item.url}' style='display: block; text-align: center; background: #4f46e5; color: white; font-weight: 700; font-size: 11px; padding: 7px 12px; border-radius: 8px; text-decoration: none;'>
+                                            Lihat Rincian Lowongan &rarr;
+                                        </a>
+                                    </div>
+                                `;
+
+                                marker.bindPopup(popupContent);
+                            });
+
+                            if (bounds.length > 0) {
+                                this.map.fitBounds(bounds, { padding: [50, 50], maxZoom: 12 });
+                            }
+                        });
+                    }
+                }"
+                x-init="initMap()"
+                wire:ignore>
+                <div id="gis-catalog-leaflet-map" style="height: 560px; width: 100%; z-index: 1;"></div>
+            </div>
+        </div>
+    @else
+        <!-- TAMPILAN 2: GRID KARTU LOWONGAN MAGANG -->
     @if ($opportunities->count() > 0)
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach ($opportunities as $opp)
@@ -214,5 +334,6 @@
                 Reset Semua Filter
             </button>
         </div>
+    @endif
     @endif
 </div>

@@ -114,4 +114,32 @@ class OpportunityCatalogTest extends TestCase
             ->assertSee('Product Operations & Digital Growth Intern')
             ->assertSee('Terbuka Semua Jurusan');
     }
+
+    /**
+     * Mode tampilan Peta GIS Leaflet dapat diaktifkan dan memuat data koordinat geospasial sebaran magang.
+     */
+    public function test_catalog_leaflet_map_view_mode_renders_map_container_and_geospatial_data(): void
+    {
+        Livewire::test(OpportunityCatalog::class)
+            ->call('setViewMode', 'map')
+            ->assertSet('viewMode', 'map')
+            ->assertSee('Peta Sebaran Geospasial Magang Nasional')
+            ->assertSee('gis-catalog-leaflet-map');
+    }
+
+    /**
+     * Halaman rincian lowongan menampilkan peta mini Leaflet jika lowongan memiliki koordinat latitude & longitude.
+     */
+    public function test_opportunity_detail_page_shows_gis_leaflet_map_when_coordinates_present(): void
+    {
+        $opportunity = Opportunity::where('slug', 'junior-backend-developer-laravel-2026')->firstOrFail();
+        $this->assertNotNull($opportunity->latitude);
+        $this->assertNotNull($opportunity->longitude);
+
+        $response = $this->get('/peluang/' . $opportunity->id);
+        $response->assertStatus(200);
+        $response->assertSee('Lokasi Penugasan (Peta GIS)');
+        $response->assertSee('detail-leaflet-map');
+        $response->assertSee('Petunjuk Arah');
+    }
 }

@@ -20,6 +20,9 @@ class Company extends Model
         'description',
         'partnership_status',
         'website',
+        'latitude',
+        'longitude',
+        'city',
         'contact_person',
         'contact_email',
         'contact_phone',
@@ -29,6 +32,8 @@ class Company extends Model
     protected function casts(): array
     {
         return [
+            'latitude' => 'float',
+            'longitude' => 'float',
             'is_simulation' => 'boolean',
         ];
     }

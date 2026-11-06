@@ -442,6 +442,62 @@
                     @endif
                 @endauth
 
+                <!-- Pemetaan Geospasial GIS Leaflet Lokasi Kantor / Hub Mitra -->
+                @if ($opportunity->latitude && $opportunity->longitude)
+                    <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-xs space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-extrabold text-slate-900 text-xs">Lokasi Penugasan (Peta GIS)</h4>
+                            <span class="text-3xs font-mono font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">
+                                Leaflet OSM
+                            </span>
+                        </div>
+                        <p class="text-2xs text-slate-500">📍 {{ $opportunity->location }}</p>
+
+                        <!-- Leaflet Map Container -->
+                        <div class="rounded-2xl overflow-hidden border border-slate-200 relative"
+                            x-data="{
+                                initDetailMap() {
+                                    this.$nextTick(() => {
+                                        if (typeof L === 'undefined') return;
+                                        const mapEl = document.getElementById('detail-leaflet-map');
+                                        if (!mapEl) return;
+                                        const map = L.map(mapEl, {
+                                            center: [{{ $opportunity->latitude }}, {{ $opportunity->longitude }}],
+                                            zoom: 14,
+                                            scrollWheelZoom: false,
+                                        });
+                                        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+                                            attribution: '&copy; OpenStreetMap &copy; CARTO',
+                                            maxZoom: 19
+                                        }).addTo(map);
+
+                                        const customIcon = L.divIcon({
+                                            className: 'custom-pin-detail',
+                                            html: `<div style='background-color: #4f46e5; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; border: 3px solid white; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.3); font-weight: bold; font-size: 11px;'>🏢</div>`,
+                                            iconSize: [28, 28],
+                                            iconAnchor: [14, 28]
+                                        });
+                                        L.marker([{{ $opportunity->latitude }}, {{ $opportunity->longitude }}], { icon: customIcon })
+                                            .addTo(map)
+                                            .bindPopup(`<strong>{{ $opportunity->company->name }}</strong><br><span style='font-size:11px;'>{{ $opportunity->location }}</span>`)
+                                            .openPopup();
+                                    });
+                                }
+                            }"
+                            x-init="initDetailMap()">
+                            <div id="detail-leaflet-map" style="height: 180px; width: 100%; z-index: 1;"></div>
+                        </div>
+
+                        <div class="pt-2 flex items-center justify-between text-3xs font-mono text-slate-500">
+                            <span>Koordinat: {{ number_format($opportunity->latitude, 4) }}, {{ number_format($opportunity->longitude, 4) }}</span>
+                            <a href="https://www.google.com/maps/search/?api=1&query={{ $opportunity->latitude }},{{ $opportunity->longitude }}" 
+                               target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-bold">
+                                Petunjuk Arah &rarr;
+                            </a>
+                        </div>
+                    </div>
+                @endif
+
                 <!-- Kontak Resmi & Batasan Hasil -->
                 <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs text-xs space-y-3">
                     <div>
