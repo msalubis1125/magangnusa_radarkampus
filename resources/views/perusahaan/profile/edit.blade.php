@@ -28,14 +28,14 @@
         <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
                 <div class="flex items-center gap-2 mb-2">
-                    <span class="text-3xs font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-200">
+                    <span class="text-3xs font-extrabold uppercase tracking-wider text-brand-corporate-700 bg-brand-corporate-50 px-2.5 py-0.5 rounded-full border border-brand-corporate-200">
                         Pengaturan Akun Mitra
                     </span>
-                    <span class="text-3xs bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold px-2 py-0.5 rounded capitalize">
+                    <span class="text-3xs bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold px-2.5 py-0.5 rounded-full capitalize">
                         Status: {{ $company->partnership_status ?? 'Terverifikasi' }}
                     </span>
                 </div>
-                <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Profil & Tata Kelola Instansi</h1>
+                <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Profil & Tata Kelola Instansi</h1>
                 <p class="text-xs text-slate-500 mt-1">
                     Kelola identitas publik perusahaan, alamat & koordinat geospasial GIS, PIC resmi, dan kebijakan operasional magang.
                 </p>
@@ -258,7 +258,7 @@
                     Perubahan data instansi akan tercatat secara otomatis pada log audit sistem.
                 </p>
                 <button type="submit" 
-                    class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs shadow-md transition flex items-center gap-2">
+                    class="px-6 py-3 rounded-2xl bg-brand-corporate-600 hover:bg-brand-corporate-700 text-white font-extrabold text-xs shadow-md shadow-brand-corporate-600/20 transition flex items-center gap-2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                     </svg>
@@ -299,9 +299,9 @@
 
                 const customIcon = L.divIcon({
                     className: 'custom-pin-company',
-                    html: '<div style="background-color: #4f46e5; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; border: 3px solid white; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.3); font-weight: bold; font-size: 13px;">🏢</div>',
-                    iconSize: [30, 30],
-                    iconAnchor: [15, 30]
+                    html: '<div style="background-color: #0c5fa5; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; border: 3px solid white; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.3); font-weight: bold; font-size: 14px;">🏢</div>',
+                    iconSize: [32, 32],
+                    iconAnchor: [16, 32]
                 });
 
                 let marker = L.marker([initialLat, initialLng], { icon: customIcon, draggable: true }).addTo(map);

@@ -52,8 +52,8 @@
                     📋 Salin Tautan Verifikasi
                 </button>
                 <button onclick="window.print()" 
-                        class="px-4 py-2 rounded-xl bg-indigo-900 hover:bg-indigo-950 text-white text-xs font-bold shadow-md shadow-indigo-900/20 transition flex items-center gap-2">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        class="px-4 py-2 rounded-xl bg-brand-navy-900 hover:bg-brand-navy-950 text-white text-xs font-bold shadow-md shadow-brand-navy-950/20 transition flex items-center gap-2">
+                    <svg class="w-4 h-4 text-brand-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
                     </svg>
                     <span>Cetak / Unduh PDF</span>
@@ -79,28 +79,39 @@
             <span class="text-9xl font-black text-slate-900 transform -rotate-12 tracking-widest">ITB VALID</span>
         </div>
 
-        <!-- KOP SURAT RESMI ITB STEI -->
-        <div class="flex items-center gap-6 pb-6 border-b-4 border-double border-slate-900">
-            <!-- Lambang ITB -->
-            <div class="w-20 h-20 rounded-2xl bg-indigo-950 text-amber-400 font-serif font-black text-2xl flex flex-col items-center justify-center shrink-0 border-2 border-amber-400 shadow-sm">
-                <span>ITB</span>
-                <span class="text-4xs font-sans tracking-widest font-bold text-white">1920</span>
+        <!-- KOP SURAT RESMI ITB STEI & MAGANGNUSA -->
+        <div class="flex items-center justify-between gap-6 pb-6 border-b-4 border-double border-slate-900">
+            <div class="flex items-center gap-5">
+                <!-- Lambang ITB -->
+                <div class="w-20 h-20 rounded-2xl bg-brand-navy-950 text-brand-gold-400 font-serif font-black text-2xl flex flex-col items-center justify-center shrink-0 border-2 border-brand-gold-400 shadow-sm">
+                    <span>ITB</span>
+                    <span class="text-4xs font-sans tracking-widest font-bold text-white">1920</span>
+                </div>
+                
+                <div class="text-center sm:text-left">
+                    <h3 class="text-xs uppercase tracking-widest font-extrabold text-slate-600">
+                        Kementerian Pendidikan Tinggi, Sains, dan Teknologi
+                    </h3>
+                    <h1 class="text-lg sm:text-xl font-black text-slate-950 uppercase tracking-tight">
+                        INSTITUT TEKNOLOGI BANDUNG
+                    </h1>
+                    <h2 class="text-sm sm:text-base font-extrabold text-brand-navy-900 uppercase">
+                        SEKOLAH TEKNIK ELEKTRO DAN INFORMATIKA (STEI)
+                    </h2>
+                    <p class="text-2xs text-slate-500 mt-1 leading-snug">
+                        Jl. Ganesha No. 10, Bandung 40132 Jawa Barat — Indonesia<br>
+                        Website: <a href="https://stei.itb.ac.id" target="_blank" class="text-brand-navy-800 underline">https://stei.itb.ac.id</a> · Pos-el: stei@itb.ac.id · Sistem MAGANGNUSA
+                    </p>
+                </div>
             </div>
-            
-            <div class="flex-1 text-center sm:text-left">
-                <h3 class="text-xs uppercase tracking-widest font-extrabold text-slate-600">
-                    Kementerian Pendidikan Tinggi, Sains, dan Teknologi
-                </h3>
-                <h1 class="text-lg sm:text-xl font-black text-slate-950 uppercase tracking-tight">
-                    INSTITUT TEKNOLOGI BANDUNG
-                </h1>
-                <h2 class="text-sm sm:text-base font-extrabold text-indigo-900 uppercase">
-                    SEKOLAH TEKNIK ELEKTRO DAN INFORMATIKA (STEI)
-                </h2>
-                <p class="text-2xs text-slate-500 mt-1 leading-snug">
-                    Jl. Ganesha No. 10, Bandung 40132 Jawa Barat — Indonesia<br>
-                    Website: <a href="https://stei.itb.ac.id" target="_blank" class="text-indigo-800 underline">https://stei.itb.ac.id</a> · Pos-el: stei@itb.ac.id · Sistem MAGANGNUSA
-                </p>
+
+            <!-- Logo Mark MAGANGNUSA Penjamin Mutu MBKM -->
+            <div class="hidden sm:flex flex-col items-end shrink-0 pl-4 border-l border-slate-200">
+                <div class="w-14 h-14 rounded-2xl bg-white p-1 border border-slate-200 shadow-xs flex items-center justify-center">
+                    <img src="{{ asset('images/brand/logo-mark.png') }}" alt="MAGANGNUSA" class="w-full h-full object-contain">
+                </div>
+                <span class="text-4xs font-black uppercase tracking-wider text-brand-navy-900 mt-1.5">MAGANG<span class="text-brand-teal-600">NUSA</span></span>
+                <span class="text-4xs font-mono text-slate-400">Verifikasi MBKM</span>
             </div>
         </div>
 

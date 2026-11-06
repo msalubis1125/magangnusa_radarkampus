@@ -28,14 +28,14 @@
         <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
                 <div class="flex items-center gap-2 mb-2">
-                    <span class="text-3xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-200">
+                    <span class="text-3xs font-extrabold uppercase tracking-wider text-brand-teal-700 bg-brand-teal-50 px-2.5 py-0.5 rounded-full border border-brand-teal-200">
                         Profil Mahasiswa
                     </span>
                     <span class="text-3xs font-mono font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
                         🔒 SIAKAD Synced
                     </span>
                 </div>
-                <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Profil & Portofolio Mahasiswa</h1>
+                <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Profil & Portofolio Mahasiswa</h1>
                 <p class="text-xs text-slate-500 mt-1">
                     Kelola kontak pribadi, CV, dan tautan portofolio karier Anda. Data akademik disinkronkan langsung dari SIAKAD kampus.
                 </p>
@@ -205,7 +205,7 @@
                     Perubahan data kontak & portofolio akan tersimpan secara otomatis.
                 </p>
                 <button type="submit" 
-                    class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs shadow-md transition flex items-center gap-2">
+                    class="px-6 py-3 rounded-2xl bg-brand-teal-600 hover:bg-brand-teal-700 text-white font-extrabold text-xs shadow-md shadow-brand-teal-600/20 transition flex items-center gap-2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                     </svg>

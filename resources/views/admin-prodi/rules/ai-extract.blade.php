@@ -2,15 +2,15 @@
     <div class="py-8 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         
         <!-- Breadcrumb -->
-        <nav class="flex text-xs text-slate-500 mb-2 gap-2 items-center">
-            <a href="{{ route('admin-prodi.dashboard') }}" class="hover:text-indigo-600">Dashboard Admin Prodi</a>
-            <span>/</span>
-            <a href="{{ route('admin-prodi.aturan.index') }}" class="hover:text-indigo-600">Aturan Akademik</a>
-            <span>/</span>
-            <span class="text-slate-800 font-medium">Ekstraksi Dokumen AI</span>
+        <nav class="flex text-xs text-slate-500 mb-2 gap-2 items-center" aria-label="Breadcrumb">
+            <a href="{{ route('admin-prodi.dashboard') }}" class="hover:text-brand-navy-800 font-medium">Dashboard Admin Prodi</a>
+            <span class="text-slate-300">/</span>
+            <a href="{{ route('admin-prodi.aturan.index') }}" class="hover:text-brand-navy-800 font-medium">Aturan Akademik</a>
+            <span class="text-slate-300">/</span>
+            <span class="text-slate-800 font-bold">Ekstraksi Dokumen AI</span>
         </nav>
 
-        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs">
             <div class="flex items-center gap-2 mb-2">
                 <span class="px-2.5 py-0.5 rounded-full text-2xs font-bold bg-purple-100 text-purple-800 border border-purple-200">
                     Gemini AI Adapter (Draft Only)

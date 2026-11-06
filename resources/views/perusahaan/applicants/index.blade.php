@@ -5,20 +5,20 @@
         <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
                 <div class="flex items-center gap-2 mb-1">
-                    <span class="px-2.5 py-0.5 rounded-full text-2xs font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                    <span class="px-2.5 py-0.5 rounded-full text-3xs font-extrabold bg-brand-corporate-50 text-brand-corporate-700 border border-brand-corporate-200 uppercase tracking-wider">
                         {{ $company->name }}
                     </span>
-                    <span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded">
+                    <span class="text-3xs bg-emerald-100 text-emerald-800 font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-200">
                         Mitra Resmi Kampus
                     </span>
                 </div>
-                <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Daftar Pelamar Magang Masuk</h1>
+                <h1 class="text-2xl font-black text-slate-900 tracking-tight">Daftar Pelamar Magang Masuk</h1>
                 <p class="text-xs text-slate-500 mt-1">
                     Kelola seleksi kandidat mahasiswa ITB, jadwalkan wawancara, dan konfirmasi penerimaan magang industri.
                 </p>
             </div>
             <a href="{{ route('perusahaan.peluang.create') }}" 
-                class="px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-xs transition flex items-center gap-2 shrink-0">
+                class="px-5 py-2.5 rounded-2xl bg-brand-corporate-600 hover:bg-brand-corporate-700 text-white font-extrabold text-xs shadow-md shadow-brand-corporate-600/20 transition flex items-center gap-2 shrink-0">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                 </svg>
@@ -26,22 +26,22 @@
             </a>
         </div>
 
-        <!-- 4 Kartu Metrik Ringkas -->
+        <!-- 4 Kartu Metrik Ringkas Bento -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-                <span class="text-3xs font-bold uppercase tracking-wider text-slate-400 block">Total Pelamar</span>
+            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-xs hover:-translate-y-0.5 hover:shadow-md transition">
+                <span class="text-3xs font-extrabold uppercase tracking-wider text-slate-400 block">Total Pelamar</span>
                 <span class="text-2xl font-black text-slate-900 mt-1 block">{{ $stats['total'] }}</span>
             </div>
-            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-                <span class="text-3xs font-bold uppercase tracking-wider text-slate-400 block">Perlu Ditinjau</span>
+            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-xs hover:-translate-y-0.5 hover:shadow-md transition">
+                <span class="text-3xs font-extrabold uppercase tracking-wider text-blue-600 block">Perlu Ditinjau</span>
                 <span class="text-2xl font-black text-blue-600 mt-1 block">{{ $stats['diajukan'] }}</span>
             </div>
-            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-                <span class="text-3xs font-bold uppercase tracking-wider text-slate-400 block">Tahap Wawancara</span>
+            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-xs hover:-translate-y-0.5 hover:shadow-md transition">
+                <span class="text-3xs font-extrabold uppercase tracking-wider text-purple-600 block">Tahap Wawancara</span>
                 <span class="text-2xl font-black text-purple-600 mt-1 block">{{ $stats['wawancara'] }}</span>
             </div>
-            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-                <span class="text-3xs font-bold uppercase tracking-wider text-slate-400 block">Diterima / Resmi</span>
+            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-xs hover:-translate-y-0.5 hover:shadow-md transition">
+                <span class="text-3xs font-extrabold uppercase tracking-wider text-emerald-600 block">Diterima / Resmi</span>
                 <span class="text-2xl font-black text-emerald-600 mt-1 block">{{ $stats['diterima'] }}</span>
             </div>
         </div>

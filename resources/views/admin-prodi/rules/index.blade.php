@@ -2,41 +2,41 @@
     <div class="py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         
         <!-- Breadcrumb -->
-        <nav class="flex text-xs text-slate-500 mb-2 gap-2 items-center">
-            <a href="{{ route('admin-prodi.dashboard') }}" class="hover:text-indigo-600">Dashboard Admin Prodi</a>
-            <span>/</span>
-            <span class="text-slate-800 font-medium">Manajemen Aturan Akademik</span>
+        <nav class="flex text-xs text-slate-500 mb-2 gap-2 items-center" aria-label="Breadcrumb">
+            <a href="{{ route('admin-prodi.dashboard') }}" class="hover:text-brand-navy-800 font-medium">Dashboard Admin Prodi</a>
+            <span class="text-slate-300">/</span>
+            <span class="text-slate-800 font-bold">Manajemen Aturan Akademik</span>
         </nav>
 
         <!-- Header -->
-        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                <div>
-                    <div class="flex items-center gap-2 mb-1">
-                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-3xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-brand-navy-50 text-brand-navy-800 border border-brand-navy-200">
                             {{ $program->name }}
                         </span>
-                        <span class="text-xs bg-slate-100 text-slate-700 font-medium px-2 py-0.5 rounded">
+                        <span class="text-3xs bg-slate-100 text-slate-700 font-bold px-2.5 py-0.5 rounded-full border border-slate-200">
                             {{ $program->institution->code }}
                         </span>
                     </div>
-                    <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Kumpulan Aturan Akademik (Rule Sets)</h1>
+                    <h1 class="text-2xl font-black text-slate-900 tracking-tight">Kumpulan Aturan Akademik (Rule Sets)</h1>
                     <p class="text-xs text-slate-500 mt-1">
                         Aturan resmi yang dijadikan acuan deterministik oleh mesin <strong>Eligibility Lens</strong> untuk mengevaluasi kelayakan izin magang mahasiswa.
                     </p>
                 </div>
 
-                <div class="flex items-center gap-2 flex-wrap">
+                <div class="flex items-center gap-2.5 flex-wrap">
                     <a href="{{ route('admin-prodi.aturan.create-ai') }}" 
-                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-semibold text-xs shadow-xs transition">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-bold text-xs shadow-md shadow-purple-700/20 transition">
+                        <svg class="w-4 h-4 text-purple-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
                         </svg>
                         <span>Ekstrak dari Dokumen (Gemini AI)</span>
                     </a>
 
                     <a href="{{ route('admin-prodi.aturan.create') }}" 
-                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs shadow-xs transition">
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs shadow-xs transition">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                         </svg>

@@ -2,13 +2,13 @@
     <div class="py-8 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Breadcrumb -->
-        <nav class="flex text-xs text-slate-500 mb-6 gap-2 items-center">
-            <a href="{{ route('perusahaan.dashboard') }}" class="hover:text-indigo-600">Dashboard Perusahaan</a>
-            <span>/</span>
-            <span class="text-slate-800 font-medium">Edit Lowongan</span>
+        <nav class="flex text-xs text-slate-500 mb-6 gap-2 items-center" aria-label="Breadcrumb">
+            <a href="{{ route('perusahaan.dashboard') }}" class="hover:text-brand-corporate-700 font-medium">Dashboard Perusahaan</a>
+            <span class="text-slate-300">/</span>
+            <span class="text-slate-800 font-bold">Edit Lowongan</span>
         </nav>
 
-        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs">
             
             <!-- Peringatan Aturan Verifikasi -->
             <div class="p-4 mb-6 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 flex items-start gap-3">
@@ -164,10 +164,10 @@
 
                 <!-- Tombol Aksi -->
                 <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
-                    <a href="{{ route('perusahaan.dashboard') }}" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50 transition">
+                    <a href="{{ route('perusahaan.dashboard') }}" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-50 transition">
                         Batal
                     </a>
-                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs shadow-xs transition">
+                    <button type="submit" class="px-6 py-2.5 rounded-2xl bg-brand-corporate-600 hover:bg-brand-corporate-700 text-white font-extrabold text-xs shadow-md shadow-brand-corporate-600/20 transition">
                         Simpan Perubahan Lowongan &rarr;
                     </button>
                 </div>

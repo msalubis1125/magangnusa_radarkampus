@@ -4,11 +4,11 @@
         <!-- Header STEI ITB -->
         <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs">
             <div class="flex items-center gap-4 pb-6 border-b border-slate-100">
-                <div class="w-14 h-14 rounded-2xl bg-indigo-900 text-amber-400 font-black text-xl flex items-center justify-center shrink-0 shadow-md">
+                <div class="w-14 h-14 rounded-2xl bg-brand-navy-950 text-brand-gold-400 font-black text-xl flex items-center justify-center shrink-0 shadow-md border border-brand-gold-400/40">
                     ITB
                 </div>
                 <div>
-                    <span class="text-3xs uppercase font-extrabold tracking-wider text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">
+                    <span class="text-3xs uppercase font-extrabold tracking-wider text-brand-navy-800 bg-brand-navy-50 px-2 py-0.5 rounded border border-brand-navy-200">
                         Sekolah Teknik Elektro dan Informatika (STEI)
                     </span>
                     <h1 class="text-xl sm:text-2xl font-black text-slate-900 mt-1">
@@ -39,7 +39,7 @@
                 <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                     <span class="text-3xs font-extrabold uppercase tracking-wider text-slate-400 block">Mitra Industri Penerima</span>
                     <h3 class="text-sm font-extrabold text-slate-900">{{ $application->opportunity->company->name }}</h3>
-                    <p class="text-xs text-indigo-700 font-bold">Posisi: {{ $application->opportunity->title }}</p>
+                    <p class="text-xs text-brand-corporate-700 font-bold">Posisi: {{ $application->opportunity->title }}</p>
                     <p class="text-xs text-slate-500">Durasi: 24 Minggu / 6 Bulan (Ekuivalensi 20 SKS)</p>
                     <div class="pt-2">
                         <span class="px-2.5 py-0.5 rounded-full text-2xs font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300">

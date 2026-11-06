@@ -2,18 +2,18 @@
     <div class="py-8 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Breadcrumb -->
-        <nav class="flex text-xs text-slate-500 mb-6 gap-2 items-center">
-            <a href="{{ route('perusahaan.dashboard') }}" class="hover:text-indigo-600">Dashboard Perusahaan</a>
-            <span>/</span>
-            <span class="text-slate-800 font-medium">Buat Lowongan Baru</span>
+        <nav class="flex text-xs text-slate-500 mb-6 gap-2 items-center" aria-label="Breadcrumb">
+            <a href="{{ route('perusahaan.dashboard') }}" class="hover:text-brand-corporate-700 font-medium">Dashboard Perusahaan</a>
+            <span class="text-slate-300">/</span>
+            <span class="text-slate-800 font-bold">Buat Lowongan Baru</span>
         </nav>
 
-        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs">
             <div class="mb-8">
-                <span class="inline-block text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-100 px-2.5 py-0.5 rounded mb-1">
+                <span class="inline-block text-3xs font-extrabold uppercase tracking-wider text-brand-corporate-700 bg-brand-corporate-50 px-2.5 py-0.5 rounded-full border border-brand-corporate-200 mb-1">
                     Mitra Industri: {{ $company->name }}
                 </span>
-                <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Terbitkan Peluang Magang Baru</h1>
+                <h1 class="text-2xl font-black text-slate-900 tracking-tight">Terbitkan Peluang Magang Baru</h1>
                 <p class="text-xs text-slate-500 mt-1">
                     Lengkapi informasi posisi magang, persyaratan kualifikasi industri, dan kanal lamaran resmi.
                 </p>
@@ -195,10 +195,10 @@
 
                 <!-- Tombol Submit -->
                 <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
-                    <a href="{{ route('perusahaan.dashboard') }}" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50 transition">
+                    <a href="{{ route('perusahaan.dashboard') }}" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-50 transition">
                         Batal
                     </a>
-                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs shadow-xs transition">
+                    <button type="submit" class="px-6 py-2.5 rounded-2xl bg-brand-corporate-600 hover:bg-brand-corporate-700 text-white font-extrabold text-xs shadow-md shadow-brand-corporate-600/20 transition">
                         Terbitkan Lowongan ke Antrean Prodi &rarr;
                     </button>
                 </div>

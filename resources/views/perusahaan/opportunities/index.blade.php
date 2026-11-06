@@ -15,14 +15,14 @@
         <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
                 <div class="flex items-center gap-2 mb-2">
-                    <span class="text-3xs font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-200">
+                    <span class="text-3xs font-extrabold uppercase tracking-wider text-brand-corporate-700 bg-brand-corporate-50 px-2.5 py-0.5 rounded-full border border-brand-corporate-200">
                         {{ $company->name }}
                     </span>
-                    <span class="text-3xs bg-amber-50 text-amber-700 border border-amber-200 font-semibold px-2 py-0.5 rounded">
+                    <span class="text-3xs bg-amber-50 text-amber-700 border border-amber-200 font-bold px-2 py-0.5 rounded-full">
                         DATA SIMULASI
                     </span>
                 </div>
-                <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Kelola Seluruh Lowongan Magang</h1>
+                <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Kelola Seluruh Lowongan Magang</h1>
                 <p class="text-xs text-slate-500 mt-1">
                     Pantau status publikasi, kuota, pelamar masuk, dan buka/tutup posisi magang perusahaan Anda.
                 </p>
@@ -30,7 +30,7 @@
 
             <div class="flex items-center gap-2.5 shrink-0">
                 <a href="{{ route('perusahaan.peluang.create') }}" 
-                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-xs transition">
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-brand-corporate-600 hover:bg-brand-corporate-700 text-white font-extrabold text-xs shadow-md shadow-brand-corporate-600/20 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                     </svg>
@@ -39,23 +39,23 @@
             </div>
         </div>
 
-        <!-- Metric Badges -->
+        <!-- Metric Badges Bento -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-                <p class="text-2xs font-semibold text-slate-500 uppercase">Total Lowongan</p>
-                <p class="text-2xl font-extrabold text-slate-900 mt-1">{{ $stats['total'] }}</p>
+            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-xs hover:-translate-y-0.5 hover:shadow-md transition">
+                <p class="text-3xs font-extrabold text-slate-400 uppercase tracking-wider">Total Lowongan</p>
+                <p class="text-2xl font-black text-slate-900 mt-1">{{ $stats['total'] }}</p>
             </div>
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-                <p class="text-2xs font-semibold text-emerald-600 uppercase">Lowongan Aktif</p>
-                <p class="text-2xl font-extrabold text-emerald-600 mt-1">{{ $stats['active'] }}</p>
+            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-xs hover:-translate-y-0.5 hover:shadow-md transition">
+                <p class="text-3xs font-extrabold text-emerald-600 uppercase tracking-wider">Lowongan Aktif</p>
+                <p class="text-2xl font-black text-emerald-600 mt-1">{{ $stats['active'] }}</p>
             </div>
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-                <p class="text-2xs font-semibold text-slate-500 uppercase">Ditutup / Selesai</p>
-                <p class="text-2xl font-extrabold text-slate-700 mt-1">{{ $stats['closed'] }}</p>
+            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-xs hover:-translate-y-0.5 hover:shadow-md transition">
+                <p class="text-3xs font-extrabold text-slate-400 uppercase tracking-wider">Ditutup / Selesai</p>
+                <p class="text-2xl font-black text-slate-700 mt-1">{{ $stats['closed'] }}</p>
             </div>
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-                <p class="text-2xs font-semibold text-indigo-600 uppercase">Semua Jurusan</p>
-                <p class="text-2xl font-extrabold text-indigo-600 mt-1">{{ $stats['all_majors'] }}</p>
+            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-xs hover:-translate-y-0.5 hover:shadow-md transition">
+                <p class="text-3xs font-extrabold text-brand-corporate-600 uppercase tracking-wider">Semua Jurusan</p>
+                <p class="text-2xl font-black text-brand-corporate-600 mt-1">{{ $stats['all_majors'] }}</p>
             </div>
         </div>
 
