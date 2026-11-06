@@ -1,6 +1,6 @@
-<x-app-layout title="MAGANGNUSA — Standar Tata Kelola Magang Industri 20 SKS MBKM">
+<x-app-layout title="MAGANGNUSA — Platform Nasional Tata Kelola Magang Industri Berbasis Jurusan 20 SKS">
 
-    <!-- 1. HERO SECTION -->
+    <!-- 1. HERO SECTION (SKALA NASIONAL BERBASIS JURUSAN) -->
     <section class="relative py-16 md:py-24 bg-linear-to-b from-indigo-50/70 via-slate-50 to-white overflow-hidden border-b border-slate-200">
         <!-- Background Ambient Glow -->
         <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-30">
@@ -12,7 +12,7 @@
             <!-- Institusi Partner Pill Badge -->
             <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-indigo-200/80 text-indigo-900 shadow-xs mb-8">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>Institut Teknologi Bandung (STEI ITB) & Mitra Industri Terpercaya 2026</span>
+                <span>Platform Nasional Tata Kelola Magang Industri · Terbuka Lintas Jurusan MBKM 20 SKS</span>
             </div>
 
             <!-- Main Heading (Contains required test assertion substrings) -->
@@ -21,7 +21,7 @@
             </h1>
 
             <p class="mt-6 text-sm sm:text-base lg:text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
-                <strong>MAGANGNUSA</strong> adalah platform tata kelola magang terstruktur yang memadukan seleksi langsung perusahaan mitra, audit penjadwalan 24 minggu berbasis <strong>Gemini AI Scheduler</strong>, serta pengesahan Surat Tugas resmi bertanda tangan digital Dosen Pembimbing ITB.
+                <strong>MAGANGNUSA</strong> adalah platform nasional yang menghubungkan mitra industri dengan mahasiswa dari berbagai <strong>Jurusan</strong> (Teknik Informatika, Sistem Informasi, Rekayasa Perangkat Lunak, dan rumpun teknologi) secara terstruktur, memadukan seleksi langsung perusahaan, audit penjadwalan 24 minggu berbasis <strong>Gemini AI Scheduler</strong>, serta pengesahan Surat Tugas resmi bertanda tangan digital.
             </p>
 
             <!-- Action Buttons -->
@@ -31,7 +31,7 @@
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
-                    <span>Jelajahi Lowongan Terverifikasi (20 SKS)</span>
+                    <span>Jelajahi Lowongan Berdasarkan Jurusan</span>
                 </a>
                 
                 <a href="#verifikasi-dokumen" 
@@ -59,7 +59,7 @@
                 <div class="p-5 bg-white rounded-2xl border border-slate-200 shadow-xs">
                     <span class="text-3xs uppercase font-extrabold tracking-wider text-slate-400 block">Mitra Industri Terdaftar</span>
                     <p class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">{{ $companyCount }} Perusahaan</p>
-                    <span class="text-3xs text-slate-500 font-medium mt-0.5 block">MoU Kemitraan Kampus</span>
+                    <span class="text-3xs text-slate-500 font-medium mt-0.5 block">Kemitraan Resmi Nasional</span>
                 </div>
 
                 <div class="p-5 bg-white rounded-2xl border border-slate-200 shadow-xs">
@@ -69,7 +69,7 @@
                 </div>
 
                 <div class="p-5 bg-white rounded-2xl border border-slate-200 shadow-xs">
-                    <span class="text-3xs uppercase font-extrabold tracking-wider text-slate-400 block">Akuntabilitas Surat</span>
+                    <span class="text-3xs uppercase font-extrabold tracking-wider text-slate-400 block">Akuntabilitas Penugasan</span>
                     <p class="text-2xl sm:text-3xl font-black text-emerald-700 mt-1">100% Sah</p>
                     <span class="text-3xs text-slate-500 font-medium mt-0.5 block">Tanda Tangan Digital Dosen</span>
                 </div>
@@ -78,79 +78,79 @@
         </div>
     </section>
 
-    <!-- 2. LOGO CLOUD & SHOWCASE KEMITRAAN RESMI -->
+    <!-- 2. LOGO CLOUD & SHOWCASE SINERGI LINTAS JURUSAN & INDUSTRI -->
     <section id="mitra" class="py-12 bg-white border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-8">
                 <span class="text-3xs uppercase font-extrabold tracking-widest text-indigo-600 block mb-1">
-                    KOLABORASI PENDIDIKAN TINGGI & INDUSTRI NASIONAL
+                    SINERGI NASIONAL INDUSTRI & RUMPUN JURUSAN AKADEMIK
                 </span>
                 <h3 class="text-base sm:text-lg font-bold text-slate-900">
-                    Sinergi Akademik Sekolah Teknik Elektro dan Informatika (STEI ITB) & Korporasi Teknologi
+                    Standar Terbuka yang Diterapkan Lintas Jurusan Komputasi & Keteknikan di Seluruh Indonesia
                 </h3>
             </div>
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6 items-center">
-                <!-- Mitra 1: ITB -->
+                <!-- Sinergi 1: Rumpun Jurusan Informatika & Komputer -->
                 <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-xl bg-indigo-950 text-amber-400 font-serif font-black text-lg flex items-center justify-center shrink-0 border border-amber-400">
-                        ITB
+                    <div class="w-12 h-12 rounded-xl bg-indigo-900 text-white font-mono font-black text-xs flex items-center justify-center shrink-0">
+                        &lt;/&gt;
                     </div>
                     <div class="min-w-0">
-                        <span class="text-2xs font-extrabold text-slate-900 block truncate">Institut Teknologi Bandung</span>
-                        <span class="text-3xs text-slate-500 block truncate">STEI · IF & STI</span>
+                        <span class="text-2xs font-extrabold text-slate-900 block truncate">Rumpun Jurusan Informatika</span>
+                        <span class="text-3xs text-slate-500 block truncate">Teknik Informatika & STI</span>
                     </div>
                 </div>
 
-                <!-- Mitra 2: PT Tekno Nusantara -->
+                <!-- Sinergi 2: Rumpun Jurusan Sistem Informasi -->
                 <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-xl bg-indigo-600 text-white font-black text-sm flex items-center justify-center shrink-0">
-                        PT
+                    <div class="w-12 h-12 rounded-xl bg-indigo-600 text-white font-mono font-black text-xs flex items-center justify-center shrink-0">
+                        SI
                     </div>
                     <div class="min-w-0">
-                        <span class="text-2xs font-extrabold text-slate-900 block truncate">PT Tekno Nusantara Solusi</span>
-                        <span class="text-3xs text-emerald-700 font-bold block truncate">✓ Mitra Terverifikasi Kampus</span>
+                        <span class="text-2xs font-extrabold text-slate-900 block truncate">Jurusan Sistem Informasi</span>
+                        <span class="text-3xs text-slate-500 block truncate">Proses Bisnis & Data</span>
                     </div>
                 </div>
 
-                <!-- Mitra 3: PT Data Rekayasa -->
+                <!-- Sinergi 3: Korporasi Teknologi & Enterprise -->
                 <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-xl bg-purple-700 text-white font-black text-sm flex items-center justify-center shrink-0">
-                        DR
+                    <div class="w-12 h-12 rounded-xl bg-purple-700 text-white font-black text-xs flex items-center justify-center shrink-0">
+                        IND
                     </div>
                     <div class="min-w-0">
-                        <span class="text-2xs font-extrabold text-slate-900 block truncate">PT Data Rekayasa Digital</span>
-                        <span class="text-3xs text-slate-500 block truncate">Big Data & Cloud Systems</span>
+                        <span class="text-2xs font-extrabold text-slate-900 block truncate">Mitra Industri Terverifikasi</span>
+                        <span class="text-3xs text-emerald-700 font-bold block truncate">✓ Software, Cloud & Data</span>
                     </div>
                 </div>
 
-                <!-- Mitra 4: Kemendiktisaintek MBKM -->
+                <!-- Sinergi 4: Standar Nasional Kemendiktisaintek -->
                 <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 flex items-center gap-3">
                     <div class="w-12 h-12 rounded-xl bg-slate-900 text-white font-bold text-xs flex items-center justify-center shrink-0">
                         MBKM
                     </div>
                     <div class="min-w-0">
                         <span class="text-2xs font-extrabold text-slate-900 block truncate">Merdeka Belajar (MBKM)</span>
-                        <span class="text-3xs text-slate-500 block truncate">Standar 20 SKS Kemendikti</span>
+                        <span class="text-3xs text-slate-500 block truncate">Ekuivalensi 20 SKS Nasional</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 3. PELUANG MAGANG UNGGULAN TERVERIFIKASI -->
+    <!-- 3. PELUANG MAGANG UNGGULAN BERBASIS JURUSAN -->
     <section class="py-16 bg-slate-50/60 border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
                     <span class="text-3xs uppercase font-extrabold tracking-wider text-indigo-600 block mb-1">
-                        Katalog Pilihan Industri
+                        Katalog Pilihan Industri Nasional
                     </span>
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
                         Peluang Magang Terverifikasi 20 SKS
                     </h2>
                     <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                        Daftar lowongan yang telah disetujui kurikulum dan beban kerjanya oleh Program Studi STEI ITB.
+                        Lowongan industri terverifikasi yang terbuka untuk berbagai Jurusan komputasi & teknologi secara nasional.
                     </p>
                 </div>
 
@@ -179,6 +179,18 @@
                                     {{ $opp->title }}
                                 </a>
                             </h3>
+
+                            <!-- Target Jurusan -->
+                            <div class="flex flex-wrap gap-1">
+                                @php
+                                    $cardJurusans = $opp->programs->map(fn($p) => preg_replace('/\s*\[.*?\]/', '', $p->name))->unique();
+                                @endphp
+                                @foreach ($cardJurusans as $jName)
+                                    <span class="text-3xs font-bold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-100">
+                                        Jurusan {{ $jName }}
+                                    </span>
+                                @endforeach
+                            </div>
 
                             <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">
                                 {{ $opp->description }}
@@ -211,13 +223,13 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div class="text-center max-w-3xl mx-auto space-y-2">
                 <span class="text-3xs uppercase font-extrabold tracking-widest text-indigo-700">
-                    SISTEM PENJAMINAN MUTU RESMI
+                    SISTEM PENJAMINAN MUTU NASIONAL
                 </span>
                 <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
                     Empat Pilar Tata Kelola Magang Berkelanjutan
                 </h2>
                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    Menghilangkan ketidakpastian birokrasi kampus dan risiko penolakan konversi SKS di akhir semester melalui mekanisme closed-loop yang terintegrasi.
+                    Menghilangkan ketidakpastian birokrasi kampus dan risiko penolakan konversi SKS di akhir semester melalui mekanisme closed-loop berbasis Jurusan yang terintegrasi.
                 </p>
             </div>
 
@@ -230,7 +242,7 @@
                         </div>
                         <h3 class="text-sm font-extrabold text-slate-900">Eligibility Lens Deterministik</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            Pengecekan kecocokan syarat akademik (Semester &ge; 5, SKS Lulus &ge; 90, IPK &ge; 3.00) secara transparan sebelum mahasiswa mengajukan lamaran ke industri.
+                            Pengecekan kecocokan syarat akademik (Semester &ge; 5, SKS Lulus &ge; 90, IPK &ge; 3.00) sesuai aturan Jurusan secara transparan sebelum mahasiswa mengajukan lamaran ke industri.
                         </p>
                     </div>
                     <span class="text-3xs font-mono font-bold text-indigo-700 uppercase">Audit Syarat Objektif</span>
@@ -244,7 +256,7 @@
                         </div>
                         <h3 class="text-sm font-extrabold text-slate-900">Seleksi Langsung HR Mitra</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            Mitra industri menerima berkas langsung, menjadwalkan wawancara teknis, dan mengonfirmasi penerimaan mahasiswa dalam kuota maksimal 3 lamaran aktif.
+                            Mitra industri menerima pelamar sesuai Jurusan sasaran, menjadwalkan wawancara teknis, dan mengonfirmasi penerimaan mahasiswa dalam kuota maksimal 3 lamaran aktif.
                         </p>
                     </div>
                     <span class="text-3xs font-mono font-bold text-purple-700 uppercase">Jalur Rekrutmen Sah</span>
@@ -258,7 +270,7 @@
                         </div>
                         <h3 class="text-sm font-extrabold text-slate-900">Gemini AI Smart Scheduler</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            Penerimaan mahasiswa memicu audit AI yang merumuskan 24 minggu (5 fase milestone) setara 960 jam kerja diselaraskan dengan kalender akademik STEI ITB.
+                            Penerimaan mahasiswa memicu audit AI yang merumuskan 24 minggu (5 fase milestone) setara 960 jam kerja diselaraskan dengan capaian pembelajaran Jurusan.
                         </p>
                     </div>
                     <span class="text-3xs font-mono font-bold text-amber-700 uppercase">Kurikulum 20 SKS Presisi</span>
@@ -272,7 +284,7 @@
                         </div>
                         <h3 class="text-sm font-extrabold text-slate-900">E-Signature & Surat Tugas Sah</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            Dosen Pembimbing ITB meninjau dan mengesahkan via magic link, menerbitkan Surat Tugas resmi ber-barcode verifikasi publik yang sah demi hukum.
+                            Dosen Pembimbing dari Jurusan mahasiswa meninjau dan mengesahkan via magic link, menerbitkan Surat Tugas resmi ber-barcode verifikasi publik yang sah demi hukum.
                         </p>
                     </div>
                     <span class="text-3xs font-mono font-bold text-emerald-700 uppercase">Kepastian Hukum MBKM</span>
@@ -281,13 +293,13 @@
         </div>
     </section>
 
-    <!-- 5. WIDGET PUBLIK VERIFIKASI KEABSAHAN DOKUMEN (SURAT TUGAS MAGANG) -->
+    <!-- 5. WIDGET PUBLIK VERIFIKASI KEABSAHAN DOKUMEN (SKALA NASIONAL) -->
     <section id="verifikasi-dokumen" class="py-16 bg-slate-900 text-white relative overflow-hidden">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
             
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-3xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                 <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span>Portal Verifikasi Publik UU ITE & Kampus ITB</span>
+                <span>Portal Verifikasi Publik UU ITE & Lembaga Akademik</span>
             </div>
 
             <h2 class="text-2xl sm:text-3xl font-black tracking-tight">
@@ -295,7 +307,7 @@
             </h2>
 
             <p class="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed">
-                Mitra industri, dinas ketenagakerjaan, dan instansi evaluator dapat memverifikasi keabsahan dokumen penugasan magang mahasiswa secara langsung melalui pangkalan data terintegrasi STEI ITB.
+                Mitra industri, dinas ketenagakerjaan, dan instansi evaluator dapat memverifikasi keabsahan dokumen penugasan magang mahasiswa secara langsung melalui pangkalan data terintegrasi MAGANGNUSA.
             </p>
 
             <!-- Form Pencarian Surat Tugas -->
@@ -353,7 +365,7 @@
 
                     <div class="bg-indigo-900/60 p-4 rounded-2xl border border-indigo-800">
                         <p class="font-extrabold text-white mb-1">3. Aturan Akademik</p>
-                        <p class="text-indigo-200 text-2xs">Disahkan Prodi ITB · Draf Rekomendasi AI · Perlu Konfirmasi</p>
+                        <p class="text-indigo-200 text-2xs">Disahkan Jurusan · Draf Rekomendasi AI · Perlu Konfirmasi</p>
                     </div>
 
                     <div class="bg-indigo-900/60 p-4 rounded-2xl border border-indigo-800">
@@ -364,7 +376,7 @@
 
                 <div class="pt-4 border-t border-indigo-900 text-3xs text-indigo-300 leading-relaxed">
                     <strong>Batasan Hukum & Akademik:</strong>
-                    Status "Memenuhi" pada sistem berarti mahasiswa cocok dengan aturan prodi yang tercatat pada versi regulasi saat evaluasi dijalankan. Hal ini bukan jaminan izin sepihak tanpa konfirmasi resmi pimpinan kampus atau jaminan otomatis diterima perusahaan.
+                    Status "Memenuhi" pada sistem berarti mahasiswa cocok dengan aturan Jurusan yang tercatat pada versi regulasi saat evaluasi dijalankan. Hal ini bukan jaminan izin sepihak tanpa konfirmasi resmi pimpinan akademik kampus atau jaminan otomatis diterima perusahaan.
                 </div>
             </div>
         </div>

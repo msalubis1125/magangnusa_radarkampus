@@ -27,12 +27,12 @@
                 </select>
             </div>
 
-            <!-- Filter Program Studi -->
+            <!-- Filter Jurusan Sasaran -->
             <div class="md:col-span-3">
                 <select wire:model.live="programId" class="w-full py-2.5 px-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
-                    <option value="">Semua Program Studi</option>
+                    <option value="">Semua Jurusan (Nasional)</option>
                     @foreach ($programs as $prog)
-                        <option value="{{ $prog->id }}">{{ $prog->name }} ({{ $prog->institution->code }})</option>
+                        <option value="{{ $prog->id }}">Jurusan {{ str_replace(' [DATA SIMULASI]', '', $prog->name) }}</option>
                     @endforeach
                 </select>
             </div>
@@ -142,16 +142,19 @@
                             </span>
                         </div>
 
-                        <!-- Target Program Studi -->
+                        <!-- Target Jurusan Sasaran -->
                         <div class="mt-4">
-                            <p class="text-2xs text-slate-400 font-medium uppercase tracking-wider mb-1">Cakupan Program Studi:</p>
+                            <p class="text-2xs text-slate-400 font-medium uppercase tracking-wider mb-1">Target Jurusan:</p>
                             <div class="flex flex-wrap gap-1">
-                                @forelse ($opp->programs as $prog)
-                                    <span class="text-2xs font-medium px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">
-                                        {{ $prog->name }}
+                                @php
+                                    $cardJurusans = $opp->programs->map(fn($p) => preg_replace('/\s*\[.*?\]/', '', $p->name))->unique();
+                                @endphp
+                                @forelse ($cardJurusans as $jName)
+                                    <span class="text-2xs font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-100">
+                                        Jurusan {{ $jName }}
                                     </span>
                                 @empty
-                                    <span class="text-2xs text-slate-400">Terbuka Umum</span>
+                                    <span class="text-2xs text-slate-400">Semua Jurusan</span>
                                 @endforelse
                             </div>
                         </div>

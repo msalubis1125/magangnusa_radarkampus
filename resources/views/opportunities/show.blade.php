@@ -85,16 +85,20 @@
                         </div>
                     </div>
 
-                    <!-- Cakupan Program Studi -->
+                    <!-- Cakupan Jurusan Sasaran (Skala Nasional) -->
                     <div class="mt-6">
-                        <p class="text-xs font-semibold text-slate-700 mb-2">Program Studi yang Ditargetkan:</p>
+                        <p class="text-xs font-bold text-slate-700 mb-2">Jurusan yang Ditargetkan (Terbuka Nasional):</p>
                         <div class="flex flex-wrap gap-2">
-                            @forelse ($opportunity->programs as $prog)
-                                <div class="px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-100 text-xs font-medium text-indigo-800">
-                                    {{ $prog->name }} · <span class="text-indigo-600 font-semibold">{{ $prog->institution->name }}</span>
+                            @php
+                                $uniqueJurusan = $opportunity->programs->map(fn($p) => preg_replace('/\s*\[.*?\]/', '', $p->name))->unique();
+                            @endphp
+                            @forelse ($uniqueJurusan as $jurusanName)
+                                <div class="px-3.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-900 flex items-center gap-1.5 shadow-2xs">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
+                                    <span>Jurusan {{ $jurusanName }}</span>
                                 </div>
                             @empty
-                                <span class="text-xs text-slate-500">Terbuka untuk semua program studi</span>
+                                <span class="text-xs text-slate-500">Terbuka untuk semua Jurusan secara Nasional</span>
                             @endforelse
                         </div>
                     </div>

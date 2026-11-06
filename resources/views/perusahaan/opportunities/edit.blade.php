@@ -99,9 +99,10 @@
                     </div>
                 </div>
 
-                <!-- Target Program Studi -->
+                <!-- Target Jurusan Sasaran (Nasional) -->
                 <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
-                    <label class="block text-xs font-bold text-slate-900 mb-2">Program Studi Sasaran <span class="text-rose-500">*</span></label>
+                    <label class="block text-xs font-bold text-slate-900 mb-1">Target Jurusan Sasaran <span class="text-rose-500">*</span></label>
+                    <p class="text-2xs text-slate-500 mb-3">Pilihlah Jurusan yang memenuhi kriteria lowongan ini (berlaku secara nasional):</p>
                     <div class="grid sm:grid-cols-2 gap-3">
                         @php
                             $selectedPrograms = $opportunity->programs->pluck('id')->toArray();
@@ -112,8 +113,8 @@
                                     {{ in_array($prog->id, old('program_ids', $selectedPrograms)) ? 'checked' : '' }}
                                     class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 mt-0.5">
                                 <div>
-                                    <span class="font-bold text-slate-900 block">{{ $prog->name }}</span>
-                                    <span class="text-2xs text-slate-500">{{ $prog->institution->name }}</span>
+                                    <span class="font-bold text-slate-900 block">Jurusan {{ str_replace(' [DATA SIMULASI]', '', $prog->name) }}</span>
+                                    <span class="text-3xs text-indigo-600 font-medium">Rumpun {{ $prog->faculty ?? 'Keteknikan & Komputasi' }}</span>
                                 </div>
                             </label>
                         @endforeach

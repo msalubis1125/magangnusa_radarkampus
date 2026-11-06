@@ -266,7 +266,7 @@
                                 <span class="text-indigo-900">MAGANG<span class="text-indigo-600">NUSA</span></span>
                             </a>
                             <span class="hidden md:inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-3xs font-extrabold bg-indigo-50 text-indigo-800 border border-indigo-200">
-                                <span>STEI ITB</span> · <span>Industri</span>
+                                <span>Skala Nasional</span> · <span>Lintas Jurusan</span>
                             </span>
                         </div>
 
@@ -324,16 +324,16 @@
                         <!-- Kolom 1: Profil Brand & Kampus -->
                         <div class="md:col-span-2 space-y-3">
                             <div class="flex items-center gap-2.5 font-extrabold text-lg text-indigo-900">
-                                <div class="w-7 h-7 rounded-lg bg-indigo-900 text-amber-400 font-serif font-bold text-xs flex items-center justify-center">
-                                    ITB
+                                <div class="w-7 h-7 rounded-lg bg-indigo-900 text-white font-mono font-bold text-xs flex items-center justify-center">
+                                    MN
                                 </div>
                                 <span>MAGANG<span class="text-indigo-600">NUSA</span></span>
                             </div>
                             <p class="text-xs text-slate-600 leading-relaxed max-w-md">
-                                Platform Tata Kelola Magang Industri Berkelanjutan. Menghubungkan kurikulum akademik Sekolah Teknik Elektro dan Informatika (STEI) Institut Teknologi Bandung dengan mitra industri terpercaya melalui standar 20 SKS MBKM.
+                                Platform Nasional Tata Kelola Magang Industri Berkelanjutan. Menghubungkan kurikulum akademik Jurusan Teknik Informatika, Sistem Informasi, dan rumpun komputasi di seluruh Indonesia dengan mitra industri terpercaya melalui standar 20 SKS MBKM.
                             </p>
                             <p class="text-3xs text-slate-400 font-mono">
-                                Jl. Ganesha No. 10 Bandung 40132 · Hak Belajar Kampus Merdeka
+                                Standardisasi Magang Industri Nasional · Hak Belajar Kampus Merdeka
                             </p>
                         </div>
 
@@ -350,9 +350,9 @@
 
                         <!-- Kolom 3: Masuk Akun Portal -->
                         <div>
-                            <h4 class="font-extrabold text-slate-900 text-xs uppercase tracking-wider mb-3">Akses Portal</h4>
+                            <h4 class="font-extrabold text-slate-900 text-xs uppercase tracking-wider mb-3">Akses Portal SSO</h4>
                             <ul class="space-y-2 text-xs">
-                                <li><a href="{{ route('login') }}" class="hover:text-indigo-600 transition">Portal Mahasiswa ITB (NIM)</a></li>
+                                <li><a href="{{ route('login') }}" class="hover:text-indigo-600 transition">Portal Mahasiswa (NIM Akademik)</a></li>
                                 <li><a href="{{ route('login') }}" class="hover:text-indigo-600 transition">Portal Dosen Pembimbing</a></li>
                                 <li><a href="{{ route('login') }}" class="hover:text-indigo-600 transition">Portal Perusahaan Mitra</a></li>
                                 <li><a href="{{ route('login') }}" class="hover:text-indigo-600 transition">Portal Admin Program Studi</a></li>
@@ -362,7 +362,7 @@
 
                     <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-3xs text-slate-400">
                         <p>MAGANGNUSA &copy; 2026. Hak cipta dilindungi undang-undang.</p>
-                        <p>Pilot: Sistem Informasi & Teknik Informatika · Institut Teknologi Bandung (STEI ITB) & UIN Sultan Syarif Kasim Riau</p>
+                        <p>Platform Nasional Magang Industri Berbasis Jurusan · Implementasi Pilot Bersama STEI ITB & UIN Sultan Syarif Kasim Riau</p>
                     </div>
                 </div>
             </footer>
