@@ -186,28 +186,78 @@
                     </div>
                 </div>
 
-                <!-- Modul Eligibility Lens (Pratinjau Irisan 3) -->
-                <div class="bg-indigo-50/70 p-6 rounded-2xl border border-indigo-200 shadow-2xs">
+                <!-- Modul Eligibility Lens (Mesin Deterministik Backend) -->
+                <div class="bg-indigo-50/80 p-6 rounded-2xl border border-indigo-200 shadow-2xs">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">Fitur Kunci MVP</span>
-                        <span class="text-2xs bg-indigo-200 text-indigo-900 font-semibold px-2 py-0.5 rounded-full">Irisan 3</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">Eligibility Lens</span>
+                        <span class="text-2xs bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded-full">Aktif Deterministik</span>
                     </div>
-                    <h3 class="text-base font-bold text-slate-900 mb-2">Eligibility Lens Kampus</h3>
+                    <h3 class="text-base font-bold text-slate-900 mb-1">Pemeriksaan Syarat Akademik</h3>
                     <p class="text-xs text-slate-600 leading-relaxed mb-4">
-                        Pemeriksaan aturan akademik deterministik: Apakah semester dan SKS Anda telah memenuhi syarat izin magang prodi?
+                        Cek kecocokan semester, SKS, dan aturan prodi yang disahkan sebelum mengajukan lamaran resmi.
                     </p>
 
                     @auth
                         @if (auth()->user()->isMahasiswa() && $studentProfile)
+                            
+                            <!-- Kartu Snapshot Profil Terdeteksi -->
                             <div class="p-3 bg-white rounded-xl border border-indigo-100 text-xs mb-4 space-y-1">
-                                <p class="text-slate-500 font-medium">Profil Terdeteksi:</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-slate-500 font-medium">Profil Anda:</span>
+                                    <a href="{{ route('mahasiswa.profil.edit') }}" class="text-2xs text-indigo-600 font-semibold hover:underline">Ubah</a>
+                                </div>
                                 <p class="font-bold text-slate-900">{{ auth()->user()->name }} ({{ $studentProfile->nim }})</p>
-                                <p class="text-slate-600">{{ $studentProfile->program?->name }} · Semester {{ $studentProfile->semester }} ({{ $studentProfile->sks_completed }} SKS)</p>
+                                <p class="text-slate-600">Semester {{ $studentProfile->semester }} · {{ $studentProfile->sks_completed }} SKS · IPK {{ number_format($studentProfile->gpa, 2) }}</p>
                             </div>
-                            <a href="{{ route('mahasiswa.dashboard') }}"
-                                class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 text-indigo-700 font-semibold text-xs text-center border border-indigo-200 shadow-2xs transition block">
-                                Cek di Dashboard Mahasiswa &rarr;
-                            </a>
+
+                            <!-- Tombol Eksekusi Eligibility Lens -->
+                            <form action="{{ route('peluang.evaluate', $opportunity->id) }}" method="POST" class="mb-4">
+                                @csrf
+                                <button type="submit" 
+                                    class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs shadow-xs transition flex items-center justify-center gap-1.5">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    <span>{{ $latestEvaluation ? 'Jalankan Ulang Evaluasi' : 'Jalankan Eligibility Lens' }}</span>
+                                </button>
+                            </form>
+
+                            <!-- Hasil Evaluasi Terbaru Jika Ada -->
+                            @if ($latestEvaluation)
+                                <div class="bg-white p-4 rounded-xl border border-indigo-200 space-y-3">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-2xs font-bold text-slate-400 uppercase tracking-wider">Hasil Evaluasi:</span>
+                                        <span class="px-2 py-0.5 rounded text-2xs font-bold border {{ $latestEvaluation->result_badge_class }}">
+                                            {{ $latestEvaluation->result_label }}
+                                        </span>
+                                    </div>
+
+                                    <p class="text-xs text-slate-700 leading-snug font-medium">
+                                        {{ $latestEvaluation->overall_summary }}
+                                    </p>
+
+                                    <!-- Butir-Butir Alasan -->
+                                    <div class="pt-2 border-t border-slate-100 space-y-2">
+                                        @foreach ($latestEvaluation->items as $item)
+                                            <div class="text-2xs bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                                                <div class="flex items-center justify-between mb-1">
+                                                    <span class="font-bold text-slate-800">{{ $item->rule_label }}</span>
+                                                    <span class="font-bold {{ $item->result === 'pass' ? 'text-emerald-700' : ($item->result === 'fail' ? 'text-rose-700' : 'text-amber-700') }}">
+                                                        {{ strtoupper($item->result) }}
+                                                    </span>
+                                                </div>
+                                                <p class="text-slate-600">{{ $item->reason }}</p>
+                                            </div>
+                                        @endforeach
+                                    </div>
+
+                                    <div class="pt-2 text-3xs text-slate-400 flex items-center justify-between font-mono">
+                                        <span>Versi Aturan: {{ $latestEvaluation->rule_version }}</span>
+                                        <span>{{ $latestEvaluation->evaluated_at->format('d M Y H:i') }}</span>
+                                    </div>
+                                </div>
+                            @endif
+
                         @else
                             <div class="p-3 bg-white rounded-xl border border-indigo-100 text-xs text-slate-600">
                                 Anda masuk sebagai <strong>{{ auth()->user()->role_label }}</strong>.

@@ -91,7 +91,7 @@ class OpportunityCatalogTest extends TestCase
         $response = $this->actingAs($mahasiswa)->get('/peluang/' . $opportunity->id);
 
         $response->assertStatus(200);
-        $response->assertSee('Profil Terdeteksi:');
+        $response->assertSee('Profil Anda:');
         $response->assertSee('Fulan Mahasiswa');
         $response->assertSee('12250110001');
     }

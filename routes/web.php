@@ -1,11 +1,13 @@
 <?php
 
+use App\Http\Controllers\AdminProdi\AdminProdiRuleController;
 use App\Http\Controllers\AdminProdi\AdminProdiVerificationController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Company\CompanyOpportunityController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OpportunityController;
+use App\Http\Controllers\Student\StudentProfileController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -18,6 +20,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/peluang', [OpportunityController::class, 'index'])->name('peluang.index');
 Route::get('/peluang/{id}', [OpportunityController::class, 'show'])->name('peluang.show');
+Route::post('/peluang/{id}/evaluasi', [OpportunityController::class, 'evaluate'])->middleware(['auth', 'role:mahasiswa'])->name('peluang.evaluate');
 
 // Autentikasi
 Route::middleware('guest')->group(function () {
@@ -31,6 +34,9 @@ Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->
 // 1. Modul Mahasiswa
 Route::middleware(['auth', 'role:mahasiswa'])->prefix('mahasiswa')->name('mahasiswa.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'mahasiswa'])->name('dashboard');
+    Route::get('/profil', [StudentProfileController::class, 'edit'])->name('profil.edit');
+    Route::put('/profil', [StudentProfileController::class, 'update'])->name('profil.update');
+    Route::get('/evaluasi', [StudentProfileController::class, 'evaluations'])->name('evaluasi.index');
 });
 
 // 2. Modul Admin Program Studi
@@ -40,6 +46,11 @@ Route::middleware(['auth', 'role:admin_prodi'])->prefix('admin-prodi')->name('ad
     Route::get('/verifikasi/{id}', [AdminProdiVerificationController::class, 'show'])->name('verifikasi.show');
     Route::post('/verifikasi/{id}/setujui', [AdminProdiVerificationController::class, 'approve'])->name('verifikasi.approve');
     Route::post('/verifikasi/{id}/tolak', [AdminProdiVerificationController::class, 'reject'])->name('verifikasi.reject');
+
+    // Manajemen Aturan Akademik (Rule Sets)
+    Route::get('/aturan', [AdminProdiRuleController::class, 'index'])->name('aturan.index');
+    Route::get('/aturan/baru', [AdminProdiRuleController::class, 'create'])->name('aturan.create');
+    Route::post('/aturan', [AdminProdiRuleController::class, 'store'])->name('aturan.store');
 });
 
 // 3. Modul Perusahaan / Mitra Industri

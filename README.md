@@ -1,4 +1,4 @@
-# MAGANGNUSA — Fondasi, Katalog Publik & Ruang Admin (Irisan 0, 1, & 2)
+# MAGANGNUSA — Fondasi, Katalog, Ruang Admin & Eligibility Lens (Irisan 0, 1, 2, & 3)
 
 Platform Jalur Pengalaman Industri Mahasiswa.  
 Pilot: **Program Studi Sistem Informasi, Universitas Islam Negeri Sultan Syarif Kasim Riau**.  
@@ -46,8 +46,25 @@ Aplikasi dibangun menggunakan **Laravel 13, Blade, Livewire 4, dan Tailwind CSS 
 3. **Rekam Jejak Audit Sistem (Audit Trail):**
    - Tabel `audit_logs` merekam seluruh aksi penting (`create_opportunity`, `update_opportunity`, `verify_opportunity`, `reject_opportunity`) lengkap dengan aktor pengguna, waktu, dan IP address.
    - Panel audit trail dapat dipantau langsung di Dashboard Admin Sistem.
-4. **Pengujian Otomatis (Automated Tests):**
-   - **20 tests, 104 assertions (100% lolos)** mencakup pengujian autentikasi, otorisasi server 403, pencarian Livewire, manipulasi lowongan perusahaan, antrean verifikasi prodi, dan audit trail.
+#### Irisan 3 — Profil Mahasiswa & Eligibility Lens Deterministik
+1. **Pengelolaan Profil Minimum Mahasiswa (`/mahasiswa/profil`):**
+   - Mahasiswa dapat mengelola data NIM, semester aktif (1–14), SKS kumulatif lulus (0–160), IPK (0.00–4.00), dan status kemahasiswaan (`aktif`/`cuti`/`lulus`).
+   - Keamanan: Mahasiswa hanya dapat mengubah profilnya sendiri (Gate `manage-own-profile`).
+2. **Kumpulan Aturan Akademik Prodi (`/admin-prodi/aturan` & `/admin-prodi/aturan/baru`):**
+   - Admin prodi dapat mengesahkan versi aturan akademik baru (`sks_minimum`, `semester_minimum`, `gpa_minimum`, `academic_status`).
+   - Penetapan versi baru otomatis mengarsipkan versi aktif sebelumnya tanpa merusak rekam jejak historis evaluasi lama.
+3. **Mesin Evaluasi Deterministik Backend (`EligibilityLensEngine`):**
+   - Diimplementasikan murni sebagai fungsi deterministik PHP di backend (bukan prompt Gemini).
+   - Menghasilkan status per butir syarat: `pass`, `fail`, atau `unknown` dengan penjelasan alasan terperinci.
+   - Menghasilkan status keseluruhan:
+     - `eligible_on_record`: Seluruh syarat wajib lulus.
+     - `not_eligible_on_record`: Minimal satu syarat wajib gagal (misal SKS belum cukup, disertai info jumlah SKS yang kurang).
+     - `needs_confirmation`: Data mahasiswa belum lengkap atau aturan prodi belum disahkan.
+4. **Riwayat Evaluasi Historis (`/mahasiswa/evaluasi`):**
+   - Merekam snapshot nilai profil mahasiswa dan versi aturan saat evaluasi dijalankan.
+   - Evaluasi baru tidak pernah menimpa catatan historis sebelumnya.
+5. **Pengujian Otomatis (Automated Tests):**
+   - **26 tests, 135 assertions (100% lolos)** mencakup validasi profil mahasiswa, logika mesin evaluasi (pass/fail/unknown), integritas riwayat historis, penetapan versi aturan prodi, dan pencegahan akses ilegal.
 
 ---
 

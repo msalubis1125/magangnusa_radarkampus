@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Models\AcademicRule;
+use App\Models\AcademicRuleSet;
 use App\Models\AuditLog;
 use App\Models\Company;
 use App\Models\EmployerRequirement;
@@ -171,6 +173,57 @@ class MagangNusaDemoSeeder extends Seeder
                 'status' => Membership::STATUS_ACTIVE,
             ]
         );
+
+        // Kumpulan Aturan Akademik Pilot untuk Prodi Sistem Informasi (Irisan 3)
+        $ruleSetSI = AcademicRuleSet::updateOrCreate(
+            [
+                'program_id' => $prodiSI->id,
+                'version' => '2026.1 - Pilot SI UIN Suska',
+            ],
+            [
+                'status' => AcademicRuleSet::STATUS_APPROVED,
+                'effective_date' => '2026-01-01',
+                'approved_by_user_id' => $userAdminProdi->id,
+                'notes' => 'Aturan akademik kelayakan magang resmi kurikulum MBKM Sistem Informasi UIN Suska Riau.',
+                'is_simulation' => true,
+            ]
+        );
+
+        $ruleSetSI->rules()->delete();
+        $ruleSetSI->rules()->createMany([
+            [
+                'rule_type' => AcademicRule::TYPE_SKS_MIN,
+                'label' => 'SKS Kumulatif Lulus Minimal',
+                'operator' => '>=',
+                'expected_value' => '90',
+                'is_mandatory' => true,
+                'source_reference' => 'Buku Pedoman PKL/Magang FST UIN Suska Riau 2026, Bab 3 Hal 14',
+            ],
+            [
+                'rule_type' => AcademicRule::TYPE_SEMESTER_MIN,
+                'label' => 'Semester Aktif Perkuliahan Minimal',
+                'operator' => '>=',
+                'expected_value' => '5',
+                'is_mandatory' => true,
+                'source_reference' => 'Buku Pedoman PKL/Magang FST UIN Suska Riau 2026, Bab 3 Hal 14',
+            ],
+            [
+                'rule_type' => AcademicRule::TYPE_GPA_MIN,
+                'label' => 'Indeks Prestasi Kumulatif (IPK) Minimal',
+                'operator' => '>=',
+                'expected_value' => '3.00',
+                'is_mandatory' => true,
+                'source_reference' => 'Buku Pedoman PKL/Magang FST UIN Suska Riau 2026, Bab 3 Hal 14',
+            ],
+            [
+                'rule_type' => AcademicRule::TYPE_ACADEMIC_STATUS,
+                'label' => 'Status Kemahasiswaan Aktif',
+                'operator' => '==',
+                'expected_value' => 'aktif',
+                'is_mandatory' => true,
+                'source_reference' => 'Sistem Informasi Akademik UIN Suska',
+            ],
+        ]);
 
         // C. Akun Perusahaan
         $userPerusahaan = User::updateOrCreate(
