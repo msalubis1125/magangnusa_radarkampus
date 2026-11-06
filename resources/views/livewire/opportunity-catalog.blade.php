@@ -146,7 +146,7 @@
 
                             // Tile Layer OpenStreetMap Standard (100% Gratis, Tanpa API Key & Tanpa Watermark)
                             L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
+                                attribution: '&copy; OpenStreetMap contributors',
                                 maxZoom: 19
                             }).addTo(this.map);
 

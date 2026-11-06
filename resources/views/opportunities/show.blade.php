@@ -454,37 +454,7 @@
                         <p class="text-2xs text-slate-500">📍 {{ $opportunity->location }}</p>
 
                         <!-- Leaflet Map Container -->
-                        <div class="rounded-2xl overflow-hidden border border-slate-200 relative"
-                            x-data="{
-                                initDetailMap() {
-                                    this.$nextTick(() => {
-                                        if (typeof L === 'undefined') return;
-                                        const mapEl = document.getElementById('detail-leaflet-map');
-                                        if (!mapEl) return;
-                                        const map = L.map(mapEl, {
-                                            center: [{{ $opportunity->latitude }}, {{ $opportunity->longitude }}],
-                                            zoom: 14,
-                                            scrollWheelZoom: false,
-                                        });
-                                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
-                                            maxZoom: 19
-                                        }).addTo(map);
-
-                                        const customIcon = L.divIcon({
-                                            className: 'custom-pin-detail',
-                                            html: `<div style='background-color: #4f46e5; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; border: 3px solid white; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.3); font-weight: bold; font-size: 11px;'>🏢</div>`,
-                                            iconSize: [28, 28],
-                                            iconAnchor: [14, 28]
-                                        });
-                                        L.marker([{{ $opportunity->latitude }}, {{ $opportunity->longitude }}], { icon: customIcon })
-                                            .addTo(map)
-                                            .bindPopup(`<strong>{{ $opportunity->company->name }}</strong><br><span style='font-size:11px;'>{{ $opportunity->location }}</span>`)
-                                            .openPopup();
-                                    });
-                                }
-                            }"
-                            x-init="initDetailMap()">
+                        <div class="rounded-2xl overflow-hidden border border-slate-200 relative">
                             <div id="detail-leaflet-map" style="height: 180px; width: 100%; z-index: 1;"></div>
                         </div>
 
@@ -496,6 +466,53 @@
                             </a>
                         </div>
                     </div>
+
+                    <script>
+                        (function() {
+                            function initDetailMap() {
+                                if (typeof L === 'undefined') {
+                                    setTimeout(initDetailMap, 100);
+                                    return;
+                                }
+                                const mapEl = document.getElementById('detail-leaflet-map');
+                                if (!mapEl) return;
+
+                                const lat = {{ (float) $opportunity->latitude }};
+                                const lng = {{ (float) $opportunity->longitude }};
+                                const companyName = @json($opportunity->company->name);
+                                const locationText = @json($opportunity->location);
+
+                                const map = L.map(mapEl, {
+                                    center: [lat, lng],
+                                    zoom: 14,
+                                    scrollWheelZoom: false,
+                                });
+
+                                L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                                    attribution: '&copy; OpenStreetMap contributors',
+                                    maxZoom: 19
+                                }).addTo(map);
+
+                                const customIcon = L.divIcon({
+                                    className: 'custom-pin-detail',
+                                    html: '<div style="background-color: #4f46e5; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; border: 3px solid white; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.3); font-weight: bold; font-size: 11px;">🏢</div>',
+                                    iconSize: [28, 28],
+                                    iconAnchor: [14, 28]
+                                });
+
+                                L.marker([lat, lng], { icon: customIcon })
+                                    .addTo(map)
+                                    .bindPopup('<div style="font-family: inherit; font-size: 12px; line-height: 1.4;"><strong>' + companyName + '</strong><br><span style="font-size:11px; color:#64748b;">📍 ' + locationText + '</span></div>')
+                                    .openPopup();
+                            }
+
+                            if (document.readyState === 'loading') {
+                                document.addEventListener('DOMContentLoaded', initDetailMap);
+                            } else {
+                                initDetailMap();
+                            }
+                        })();
+                    </script>
                 @endif
 
                 <!-- Kontak Resmi & Batasan Hasil -->
