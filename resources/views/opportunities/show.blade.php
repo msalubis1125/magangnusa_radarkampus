@@ -157,26 +157,120 @@
 
             </div>
 
-            <!-- Kolom Samping: Aksi, Eligibility Lens Teaser, & Kontak Resmi -->
+            <!-- Kolom Samping: Alur 3 Langkah Aksi Mahasiswa yang Ramah & Jelas -->
             <div class="lg:col-span-4 space-y-6">
                 
-                <!-- Aksi Kanal Resmi Perusahaan & Bookmark -->
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                <!-- LANGKAH 1: Pemeriksaan Kelayakan Akademik Kampus (Eligibility Lens) -->
+                <div class="bg-indigo-50/90 p-6 rounded-3xl border-2 border-indigo-200 shadow-xs">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-2xs font-extrabold bg-indigo-600 text-white shadow-2xs">
+                            LANGKAH 1
+                        </span>
+                        <span class="text-2xs font-bold text-indigo-700 uppercase tracking-wider">Cek Syarat Kampus</span>
+                    </div>
+
+                    <h3 class="text-base font-extrabold text-slate-900 mt-1">Periksa Kelayakan Akademik</h3>
+                    <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                        Cek kecocokan semester, SKS lulus, dan IPK Anda terhadap aturan resmi Prodi sebelum mengajukan lamaran ke mitra.
+                    </p>
+
+                    @auth
+                        @if (auth()->user()->isMahasiswa() && $studentProfile)
+                            <!-- Kartu Snapshot Profil -->
+                            <div class="p-3.5 bg-white rounded-2xl border border-indigo-100 text-xs my-4 space-y-1 shadow-2xs">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-slate-500 font-semibold text-2xs">Profil Anda:</span>
+                                    <a href="{{ route('mahasiswa.profil.edit') }}" class="text-2xs text-indigo-600 font-bold hover:underline">Ubah</a>
+                                </div>
+                                <p class="font-extrabold text-slate-900">{{ auth()->user()->name }} ({{ $studentProfile->nim }})</p>
+                                <p class="text-slate-600 text-2xs">Semester {{ $studentProfile->semester }} · {{ $studentProfile->sks_completed }} SKS · IPK {{ number_format($studentProfile->gpa, 2) }}</p>
+                            </div>
+
+                            <!-- Tombol Cek Kelayakan -->
+                            <form action="{{ route('peluang.evaluate', $opportunity->id) }}" method="POST" class="mb-3">
+                                @csrf
+                                <button type="submit" 
+                                    class="w-full py-3 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-600/20 transition flex items-center justify-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    <span>{{ $latestEvaluation ? 'Jalankan Ulang Evaluasi' : '✨ Cek Kecocokan Profil Saya' }}</span>
+                                </button>
+                            </form>
+
+                            <!-- Hasil Evaluasi Terbaru Jika Ada -->
+                            @if ($latestEvaluation)
+                                <div class="bg-white p-4 rounded-2xl border border-indigo-200 space-y-3 mt-3 shadow-2xs">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-3xs font-extrabold text-slate-400 uppercase tracking-wider">Hasil Evaluasi:</span>
+                                        <span class="px-2.5 py-0.5 rounded-full text-2xs font-extrabold border {{ $latestEvaluation->result_badge_class }}">
+                                            {{ $latestEvaluation->result_label }}
+                                        </span>
+                                    </div>
+
+                                    <p class="text-xs text-slate-800 leading-snug font-semibold">
+                                        {{ $latestEvaluation->overall_summary }}
+                                    </p>
+
+                                    <!-- Butir-Butir Alasan Transparan -->
+                                    <div class="pt-2 border-t border-slate-100 space-y-1.5">
+                                        @foreach ($latestEvaluation->items as $item)
+                                            <div class="text-2xs bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                                                <div class="flex items-center justify-between mb-0.5">
+                                                    <span class="font-bold text-slate-900">{{ $item->rule_label }}</span>
+                                                    <span class="font-extrabold {{ $item->result === 'pass' ? 'text-emerald-700' : ($item->result === 'fail' ? 'text-rose-700' : 'text-amber-700') }}">
+                                                        {{ strtoupper($item->result) }}
+                                                    </span>
+                                                </div>
+                                                <p class="text-slate-600 text-3xs">{{ $item->reason }}</p>
+                                            </div>
+                                        @endforeach
+                                    </div>
+
+                                    <div class="pt-2 text-3xs text-slate-400 flex items-center justify-between font-mono">
+                                        <span>Versi: {{ $latestEvaluation->rule_version }}</span>
+                                        <span>{{ $latestEvaluation->evaluated_at->format('d M Y H:i') }}</span>
+                                    </div>
+                                </div>
+                            @endif
+
+                        @else
+                            <div class="p-3 bg-white rounded-xl border border-indigo-100 text-xs text-slate-600 my-3">
+                                Anda masuk sebagai <strong>{{ auth()->user()->role_label }}</strong>.
+                            </div>
+                        @endif
+                    @else
+                        <a href="{{ route('login') }}" 
+                            class="w-full mt-4 py-3 px-4 rounded-2xl bg-white hover:bg-slate-50 text-indigo-700 font-bold text-xs text-center border border-indigo-200 shadow-xs transition block">
+                            Masuk untuk Cek Kelayakan &rarr;
+                        </a>
+                    @endauth
+                </div>
+
+                <!-- LANGKAH 2: Buka Kanal Lamaran Resmi Mitra & Simpan -->
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-2xs font-extrabold bg-slate-900 text-white">
+                            LANGKAH 2
+                        </span>
+                        <span class="text-2xs font-bold text-slate-400 uppercase tracking-wider">Lamar ke Mitra</span>
+                    </div>
+
                     <div>
-                        <h3 class="text-base font-bold text-slate-900 mb-1">Pendaftaran & Tindak Lanjut</h3>
-                        <p class="text-xs text-slate-500 leading-relaxed">
-                            Pengiriman berkas lamaran dilakukan langsung melalui kanal resmi mitra industri.
+                        <h3 class="text-base font-extrabold text-slate-900">Pendaftaran Resmi Mitra</h3>
+                        <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">
+                            Pendaftaran dilakukan langsung pada portal resmi mitra perusahaan.
                         </p>
                     </div>
 
                     @if ($opportunity->is_deadline_passed)
-                        <div class="p-3 bg-rose-50 text-rose-800 rounded-xl border border-rose-200 text-xs font-semibold text-center">
+                        <div class="p-3 bg-rose-50 text-rose-800 rounded-2xl border border-rose-200 text-xs font-semibold text-center">
                             Pendaftaran lowongan ini telah ditutup.
                         </div>
                     @else
                         <a href="{{ $opportunity->official_application_url }}" target="_blank" rel="noopener noreferrer"
-                            class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs text-center shadow-xs transition flex items-center justify-center gap-2">
-                            <span>Buka Kanal Lamaran Resmi</span>
+                            class="w-full py-3.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs text-center shadow-md shadow-indigo-600/20 transition flex items-center justify-center gap-2">
+                            <span>Buka Kanal Lamaran Resmi Mitra</span>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                             </svg>
@@ -189,7 +283,7 @@
                             <form action="{{ route('mahasiswa.peluang.toggle-save', $opportunity->id) }}" method="POST">
                                 @csrf
                                 <button type="submit" 
-                                    class="w-full py-2.5 px-4 rounded-xl border text-xs font-semibold transition flex items-center justify-center gap-2 {{ $isSaved ? 'bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50' }}">
+                                    class="w-full py-2.5 px-4 rounded-2xl border text-xs font-semibold transition flex items-center justify-center gap-2 {{ $isSaved ? 'bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100' }}">
                                     @if ($isSaved)
                                         <svg class="w-4 h-4 text-amber-500 fill-current" viewBox="0 0 24 24">
                                             <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
@@ -205,38 +299,39 @@
                             </form>
                         @endif
                     @endauth
-
-                    <div class="text-2xs text-slate-400 text-center">
-                        Tautan resmi: <span class="font-mono text-slate-600 break-all">{{ $opportunity->official_application_url }}</span>
-                    </div>
                 </div>
 
                 @auth
                     @if (auth()->user()->isMahasiswa())
-                        <!-- Modul Catat Status Lamaran Mandiri (Status Lamaran: belum_melamar, dicatat_mahasiswa, proses, selesai) -->
-                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                        <!-- LANGKAH 3: Catat Status Lamaran Mandiri -->
+                        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs space-y-4">
                             <div class="flex items-center justify-between">
-                                <h3 class="text-base font-bold text-slate-900">Catat Tindak Lanjut</h3>
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-2xs font-extrabold bg-blue-600 text-white">
+                                    LANGKAH 3
+                                </span>
                                 @if ($applicationLog)
-                                    <span class="px-2 py-0.5 rounded text-2xs font-bold border {{ $applicationLog->status_badge_class }}">
+                                    <span class="px-2.5 py-0.5 rounded-full text-2xs font-bold border {{ $applicationLog->status_badge_class }}">
                                         {{ $applicationLog->status_label }}
                                     </span>
                                 @else
-                                    <span class="px-2 py-0.5 rounded text-2xs font-medium bg-slate-100 text-slate-600 border border-slate-200">
+                                    <span class="px-2.5 py-0.5 rounded-full text-2xs font-semibold bg-slate-100 text-slate-600">
                                         Belum Dicatat
                                     </span>
                                 @endif
                             </div>
 
-                            <p class="text-xs text-slate-500 leading-relaxed">
-                                Catat status proses pendaftaran Anda secara mandiri untuk memantau perkembangan seleksi magang.
-                            </p>
+                            <div>
+                                <h3 class="text-base font-extrabold text-slate-900">Catat Perkembangan Anda</h3>
+                                <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">
+                                    Setelah submit berkas di portal mitra, catat status dan nomor registrasi Anda di sini agar terpantau rapi.
+                                </p>
+                            </div>
 
                             <form action="{{ route('mahasiswa.peluang.log-application', $opportunity->id) }}" method="POST" class="space-y-3">
                                 @csrf
                                 <div>
-                                    <label for="status" class="block text-xs font-semibold text-slate-700 mb-1">Status Lamaran Anda:</label>
-                                    <select name="status" id="status" required class="w-full text-xs rounded-xl border-slate-200 focus:border-indigo-500 focus:ring focus:ring-indigo-200">
+                                    <label for="status" class="block text-2xs font-bold text-slate-700 mb-1">Status Lamaran:</label>
+                                    <select name="status" id="status" required class="w-full text-xs rounded-xl border-slate-200 focus:border-indigo-500 focus:ring focus:ring-indigo-200 font-semibold">
                                         <option value="belum_melamar" {{ ($applicationLog?->status === 'belum_melamar') ? 'selected' : '' }}>Belum Melamar</option>
                                         <option value="dicatat_mahasiswa" {{ ($applicationLog?->status === 'dicatat_mahasiswa') ? 'selected' : '' }}>Sudah Submit di Portal Mitra</option>
                                         <option value="proses" {{ ($applicationLog?->status === 'proses') ? 'selected' : '' }}>Sedang Proses Seleksi / Interview</option>
@@ -246,134 +341,49 @@
 
                                 <div class="grid grid-cols-2 gap-2">
                                     <div>
-                                        <label for="applied_at" class="block text-2xs font-semibold text-slate-700 mb-1">Tanggal Submit:</label>
+                                        <label for="applied_at" class="block text-3xs font-semibold text-slate-500 mb-1">Tanggal Submit:</label>
                                         <input type="date" name="applied_at" id="applied_at" 
                                             value="{{ old('applied_at', $applicationLog?->applied_at?->format('Y-m-d')) }}"
                                             class="w-full text-xs rounded-xl border-slate-200 focus:border-indigo-500 focus:ring focus:ring-indigo-200">
                                     </div>
                                     <div>
-                                        <label for="application_number" class="block text-2xs font-semibold text-slate-700 mb-1">No. Registrasi / ID:</label>
-                                        <input type="text" name="application_number" id="application_number" placeholder="Contoh: REG-2026-09"
+                                        <label for="application_number" class="block text-3xs font-semibold text-slate-500 mb-1">No. Registrasi / ID:</label>
+                                        <input type="text" name="application_number" id="application_number" placeholder="Contoh: REG-101"
                                             value="{{ old('application_number', $applicationLog?->application_number) }}"
                                             class="w-full text-xs rounded-xl border-slate-200 focus:border-indigo-500 focus:ring focus:ring-indigo-200">
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label for="notes" class="block text-2xs font-semibold text-slate-700 mb-1">Catatan Pribadi Mahasiswa:</label>
-                                    <textarea name="notes" id="notes" rows="2" placeholder="Contoh: Sudah mengirim CV dan surat pengantar prodi..."
+                                    <label for="notes" class="block text-3xs font-semibold text-slate-500 mb-1">Catatan Pribadi Mahasiswa:</label>
+                                    <textarea name="notes" id="notes" rows="2" placeholder="Contoh: Sudah mengirim CV, menunggu kabar interview..."
                                         class="w-full text-xs rounded-xl border-slate-200 focus:border-indigo-500 focus:ring focus:ring-indigo-200">{{ old('notes', $applicationLog?->notes) }}</textarea>
                                 </div>
 
                                 <button type="submit" 
-                                    class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs shadow-xs transition">
+                                    class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-xs transition">
                                     {{ $applicationLog ? 'Perbarui Catatan Lamaran' : 'Simpan Catatan Lamaran' }}
                                 </button>
                             </form>
 
-                            <div class="p-3 bg-slate-50 rounded-xl text-3xs text-slate-500 border border-slate-200 leading-normal">
-                                <strong>Pemberitahuan:</strong> Log ini bersifat mandiri dan dicatat oleh Anda sendiri. Informasi ini tidak mengubah status penerimaan di sistem mitra atau sistem perizinan kampus.
-                            </div>
+                            <p class="text-3xs text-slate-400 leading-normal">
+                                <em>Catatan ini bersifat mandiri dan tidak menggantikan proses seleksi langsung di situs mitra industri.</em>
+                            </p>
                         </div>
                     @endif
                 @endauth
 
-                <!-- Modul Eligibility Lens (Mesin Deterministik Backend) -->
-                <div class="bg-indigo-50/80 p-6 rounded-2xl border border-indigo-200 shadow-2xs">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">Eligibility Lens</span>
-                        <span class="text-2xs bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded-full">Aktif Deterministik</span>
-                    </div>
-                    <h3 class="text-base font-bold text-slate-900 mb-1">Pemeriksaan Syarat Akademik</h3>
-                    <p class="text-xs text-slate-600 leading-relaxed mb-4">
-                        Cek kecocokan semester, SKS, dan aturan prodi yang disahkan sebelum mengajukan lamaran resmi.
-                    </p>
-
-                    @auth
-                        @if (auth()->user()->isMahasiswa() && $studentProfile)
-                            
-                            <!-- Kartu Snapshot Profil Terdeteksi -->
-                            <div class="p-3 bg-white rounded-xl border border-indigo-100 text-xs mb-4 space-y-1">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-slate-500 font-medium">Profil Anda:</span>
-                                    <a href="{{ route('mahasiswa.profil.edit') }}" class="text-2xs text-indigo-600 font-semibold hover:underline">Ubah</a>
-                                </div>
-                                <p class="font-bold text-slate-900">{{ auth()->user()->name }} ({{ $studentProfile->nim }})</p>
-                                <p class="text-slate-600">Semester {{ $studentProfile->semester }} · {{ $studentProfile->sks_completed }} SKS · IPK {{ number_format($studentProfile->gpa, 2) }}</p>
-                            </div>
-
-                            <!-- Tombol Eksekusi Eligibility Lens -->
-                            <form action="{{ route('peluang.evaluate', $opportunity->id) }}" method="POST" class="mb-4">
-                                @csrf
-                                <button type="submit" 
-                                    class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs shadow-xs transition flex items-center justify-center gap-1.5">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                    </svg>
-                                    <span>{{ $latestEvaluation ? 'Jalankan Ulang Evaluasi' : 'Jalankan Eligibility Lens' }}</span>
-                                </button>
-                            </form>
-
-                            <!-- Hasil Evaluasi Terbaru Jika Ada -->
-                            @if ($latestEvaluation)
-                                <div class="bg-white p-4 rounded-xl border border-indigo-200 space-y-3">
-                                    <div class="flex items-center justify-between gap-2">
-                                        <span class="text-2xs font-bold text-slate-400 uppercase tracking-wider">Hasil Evaluasi:</span>
-                                        <span class="px-2 py-0.5 rounded text-2xs font-bold border {{ $latestEvaluation->result_badge_class }}">
-                                            {{ $latestEvaluation->result_label }}
-                                        </span>
-                                    </div>
-
-                                    <p class="text-xs text-slate-700 leading-snug font-medium">
-                                        {{ $latestEvaluation->overall_summary }}
-                                    </p>
-
-                                    <!-- Butir-Butir Alasan -->
-                                    <div class="pt-2 border-t border-slate-100 space-y-2">
-                                        @foreach ($latestEvaluation->items as $item)
-                                            <div class="text-2xs bg-slate-50 p-2.5 rounded-lg border border-slate-100">
-                                                <div class="flex items-center justify-between mb-1">
-                                                    <span class="font-bold text-slate-800">{{ $item->rule_label }}</span>
-                                                    <span class="font-bold {{ $item->result === 'pass' ? 'text-emerald-700' : ($item->result === 'fail' ? 'text-rose-700' : 'text-amber-700') }}">
-                                                        {{ strtoupper($item->result) }}
-                                                    </span>
-                                                </div>
-                                                <p class="text-slate-600">{{ $item->reason }}</p>
-                                            </div>
-                                        @endforeach
-                                    </div>
-
-                                    <div class="pt-2 text-3xs text-slate-400 flex items-center justify-between font-mono">
-                                        <span>Versi Aturan: {{ $latestEvaluation->rule_version }}</span>
-                                        <span>{{ $latestEvaluation->evaluated_at->format('d M Y H:i') }}</span>
-                                    </div>
-                                </div>
-                            @endif
-
-                        @else
-                            <div class="p-3 bg-white rounded-xl border border-indigo-100 text-xs text-slate-600">
-                                Anda masuk sebagai <strong>{{ auth()->user()->role_label }}</strong>.
-                            </div>
-                        @endif
-                    @else
-                        <a href="{{ route('login') }}" 
-                            class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 text-indigo-700 font-semibold text-xs text-center border border-indigo-200 shadow-2xs transition block">
-                            Masuk untuk Cek Kelayakan Profil &rarr;
-                        </a>
-                    @endauth
-                </div>
-
-                <!-- Kontak Resmi & Batasan Hukum -->
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs text-xs space-y-4">
+                <!-- Kontak Resmi & Batasan Hasil -->
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs text-xs space-y-3">
                     <div>
-                        <h4 class="font-bold text-slate-900 mb-1">Kontak Penanggung Jawab</h4>
+                        <h4 class="font-bold text-slate-900 mb-0.5">Kontak Penanggung Jawab</h4>
                         <p class="text-slate-600">{{ $opportunity->company->contact_person }}</p>
-                        <p class="font-mono text-indigo-600 mt-0.5">{{ $opportunity->contact_email ?? $opportunity->company->contact_email }}</p>
+                        <p class="font-mono text-indigo-600 mt-0.5 text-2xs">{{ $opportunity->contact_email ?? $opportunity->company->contact_email }}</p>
                     </div>
 
-                    <div class="pt-4 border-t border-slate-100 text-slate-500 leading-relaxed">
-                        <strong class="text-slate-700 block mb-1">Batasan Hasil:</strong>
-                        Kesesuaian pada sistem berarti mahasiswa cocok dengan aturan yang tercatat pada tanggal evaluasi. Hal ini bukan jaminan izin final kampus, jaminan diterima perusahaan, atau konversi kredit otomatis.
+                    <div class="pt-3 border-t border-slate-100 text-slate-400 text-3xs leading-relaxed">
+                        <strong class="text-slate-600 block mb-0.5">Batasan Hasil:</strong>
+                        Kesesuaian pada sistem berarti mahasiswa cocok dengan aturan yang tercatat pada tanggal evaluasi. Bukan jaminan izin final kampus atau jaminan diterima perusahaan.
                     </div>
                 </div>
 

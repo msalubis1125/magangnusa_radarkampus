@@ -1,0 +1,148 @@
+@php
+    $currentRoute = request()->route()?->getName();
+@endphp
+
+@if (auth()->user()->isMahasiswa())
+    <!-- Menu Mahasiswa -->
+    <div class="px-2 pb-1.5 text-3xs font-bold uppercase tracking-wider text-slate-400">
+        Menu Mahasiswa
+    </div>
+
+    <a href="{{ route('mahasiswa.dashboard') }}" 
+        class="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition {{ str_starts_with($currentRoute ?? '', 'mahasiswa.dashboard') ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+        </svg>
+        <span>Dashboard Utama</span>
+    </a>
+
+    <a href="{{ route('peluang.index') }}" 
+        class="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition {{ str_starts_with($currentRoute ?? '', 'peluang.') ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <span>Cari Lowongan Magang</span>
+    </a>
+
+    <a href="{{ route('mahasiswa.lamaran.index') }}" 
+        class="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition {{ str_starts_with($currentRoute ?? '', 'mahasiswa.lamaran.') ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+        </svg>
+        <span>Status Lamaran Saya</span>
+    </a>
+
+    <a href="{{ route('mahasiswa.evaluasi.index') }}" 
+        class="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition {{ str_starts_with($currentRoute ?? '', 'mahasiswa.evaluasi.') ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+        </svg>
+        <span>Cek Kelayakan Akademik</span>
+    </a>
+
+    <a href="{{ route('mahasiswa.profil.edit') }}" 
+        class="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition {{ str_starts_with($currentRoute ?? '', 'mahasiswa.profil.') ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+        </svg>
+        <span>Profil Mahasiswa</span>
+    </a>
+
+@elseif (auth()->user()->isAdminProdi())
+    <!-- Menu Admin Prodi -->
+    <div class="px-2 pb-1.5 text-3xs font-bold uppercase tracking-wider text-slate-400">
+        Menu Program Studi
+    </div>
+
+    <a href="{{ route('admin-prodi.dashboard') }}" 
+        class="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition {{ str_starts_with($currentRoute ?? '', 'admin-prodi.dashboard') ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+        </svg>
+        <span>Dashboard Prodi</span>
+    </a>
+
+    <a href="{{ route('admin-prodi.verifikasi.index') }}" 
+        class="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition {{ str_starts_with($currentRoute ?? '', 'admin-prodi.verifikasi.') ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span>Verifikasi Lowongan</span>
+    </a>
+
+    <a href="{{ route('admin-prodi.aturan.index') }}" 
+        class="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition {{ str_starts_with($currentRoute ?? '', 'admin-prodi.aturan.') && !str_contains($currentRoute ?? '', 'create-ai') ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+        </svg>
+        <span>Aturan Akademik</span>
+    </a>
+
+    <a href="{{ route('admin-prodi.aturan.create-ai') }}" 
+        class="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition {{ str_contains($currentRoute ?? '', 'create-ai') ? 'bg-purple-700 text-white shadow-xs' : 'text-purple-300 hover:bg-slate-800 hover:text-white' }}">
+        <svg class="w-4 h-4 shrink-0 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+        </svg>
+        <span>Ekstraksi AI Gemini</span>
+    </a>
+
+    <a href="{{ route('peluang.index') }}" 
+        class="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition text-slate-300 hover:bg-slate-800 hover:text-white">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <span>Katalog Publik</span>
+    </a>
+
+@elseif (auth()->user()->isPerusahaan())
+    <!-- Menu Perusahaan -->
+    <div class="px-2 pb-1.5 text-3xs font-bold uppercase tracking-wider text-slate-400">
+        Menu Perusahaan Mitra
+    </div>
+
+    <a href="{{ route('perusahaan.dashboard') }}" 
+        class="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition {{ str_starts_with($currentRoute ?? '', 'perusahaan.dashboard') ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+        </svg>
+        <span>Dashboard Perusahaan</span>
+    </a>
+
+    <a href="{{ route('perusahaan.peluang.create') }}" 
+        class="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition {{ str_starts_with($currentRoute ?? '', 'perusahaan.peluang.create') ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+        </svg>
+        <span>Pasang Lowongan Baru</span>
+    </a>
+
+    <a href="{{ route('peluang.index') }}" 
+        class="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition text-slate-300 hover:bg-slate-800 hover:text-white">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <span>Lihat Katalog Publik</span>
+    </a>
+
+@elseif (auth()->user()->isAdminSistem())
+    <!-- Menu Admin Sistem -->
+    <div class="px-2 pb-1.5 text-3xs font-bold uppercase tracking-wider text-slate-400">
+        Menu Sistem
+    </div>
+
+    <a href="{{ route('admin-sistem.dashboard') }}" 
+        class="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition {{ str_starts_with($currentRoute ?? '', 'admin-sistem.dashboard') ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+        </svg>
+        <span>Dashboard & Audit Trail</span>
+    </a>
+
+    <a href="{{ route('peluang.index') }}" 
+        class="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition text-slate-300 hover:bg-slate-800 hover:text-white">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <span>Lihat Katalog Publik</span>
+    </a>
+@endif

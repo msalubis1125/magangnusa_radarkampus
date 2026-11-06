@@ -47,6 +47,20 @@ class DashboardController extends Controller
             ->take(3)
             ->get();
 
+        // Lowongan Rekomendasi Terverifikasi untuk Prodi Mahasiswa
+        $recommendedOpportunities = collect();
+        if ($profile && $profile->program_id) {
+            $recommendedOpportunities = Opportunity::with(['company', 'programs'])
+                ->where('status', Opportunity::STATUS_ACTIVE)
+                ->whereHas('programs', function ($q) use ($profile) {
+                    $q->where('programs.id', $profile->program_id)
+                      ->where('opportunity_programs.verification_status', 'disetujui');
+                })
+                ->latest()
+                ->take(3)
+                ->get();
+        }
+
         return view('dashboard.mahasiswa', [
             'user' => $user,
             'profile' => $profile,
@@ -55,6 +69,7 @@ class DashboardController extends Controller
             'applicationLogs' => $applicationLogs,
             'applicationLogsCount' => $applicationLogsCount,
             'latestEvaluations' => $latestEvaluations,
+            'recommendedOpportunities' => $recommendedOpportunities,
         ]);
     }
 
