@@ -1,4 +1,4 @@
-# MAGANGNUSA — Fondasi Aplikasi (Irisan 0)
+# MAGANGNUSA — Fondasi Aplikasi & Katalog Publik (Irisan 0 & 1)
 
 Platform Jalur Pengalaman Industri Mahasiswa.  
 Pilot: **Program Studi Sistem Informasi, Universitas Islam Negeri Sultan Syarif Kasim Riau**.  
@@ -6,31 +6,38 @@ Dokumen Acuan: `MAGANGNUSA_Spesifikasi_Eksekusi_MVP.md`.
 
 ---
 
-## 1. Ikhtisar & Cakupan Irisan 0
+## 1. Ikhtisar & Cakupan Aplikasi
 
-Irisan 0 menyediakan fondasi teknis dan arsitektur aplikasi menggunakan **Laravel 13, Blade, Livewire 4, dan Tailwind CSS v4**. Pada irisan ini, seluruh akses dan peran diamankan secara ketat di sisi server (server-side authorization).
+Aplikasi dibangun menggunakan **Laravel 13, Blade, Livewire 4, dan Tailwind CSS v4**.
 
-### Komponen yang Tersedia pada Irisan 0:
-1. **Autentikasi & Manajemen Sesi:** Login standar email/password serta fitur **1-Click Quick Login** untuk akun demo sintetis.
-2. **4 Peran Pengguna (RBAC):**
-   - `mahasiswa`: Mahasiswa aktif program studi.
-   - `admin_prodi`: Pengelola akademik program studi.
-   - `perusahaan`: Perwakilan / HR mitra industri.
-   - `admin_sistem`: Administrator platform & tata kelola teknis.
-3. **Pembatasan Akses di Server (Server-Side Scoping):**
-   - Middleware `EnsureRole` (`role:mahasiswa`, `role:admin_prodi`, `role:perusahaan`, `role:admin_sistem`) menolak rute tak berwenang dengan kode status **HTTP 403 Forbidden**.
-   - Otorisasi Gate & Policy memastikan admin prodi hanya mengelola wewenang prodinya sendiri, dan admin perusahaan hanya mengelola perusahaannya sendiri.
-4. **Migrasi Database Awal:**
-   - `users`: Data akun pengguna dan peran aktif.
-   - `institutions`: Kampus / perguruan tinggi pilot.
-   - `programs`: Program studi di bawah institusi.
-   - `companies`: Perusahaan mitra industri.
-   - `memberships`: Pemetaan hak akses pengguna terhadap organisasi/prodi tertentu.
-   - `student_profiles`: Atribut minimum mahasiswa (NIM, semester, SKS, IPK) untuk evaluasi kelayakan.
-5. **Data Demo Sintetis Berlabel:**
-   - Seluruh data pilot diberi penanda transparan `[DATA SIMULASI]`.
-6. **Pengujian Otomatis (Automated Tests):**
-   - 10 test dan 55 assertion mencakup seluruh rute autentikasi, pengalihan peran, dan proteksi server 403.
+### Fitur yang Telah Diimplementasikan:
+
+#### Irisan 0 — Fondasi & Autentikasi
+1. **Autentikasi & Manajemen Sesi:** Login standar email/password serta fitur **1-Click Quick Login** untuk 4 peran demo sintetis.
+2. **4 Peran Pengguna (RBAC) & Server-Side Security:**
+   - `mahasiswa`, `admin_prodi`, `perusahaan`, `admin_sistem`.
+   - Middleware `EnsureRole` menolak akses ilegal antar-peran dengan kode status **HTTP 403 Forbidden**.
+   - Server-side scoping: Admin prodi dibatasi pada institusi & prodinya; Perusahaan dibatasi pada organisasinya sendiri.
+3. **Migrasi Entitas Inti:** `users`, `institutions`, `programs`, `companies`, `memberships`, dan `student_profiles`.
+
+#### Irisan 1 — Katalog Publik & Halaman Detail Lowongan
+1. **Katalog Publik Interaktif (`/peluang`):**
+   - Komponen reaktif Livewire untuk pencarian kata kunci secara instan (judul posisi, teknologi, nama perusahaan).
+   - Filter mode kerja (Semua, Hybrid, WFO, WFH) dan filter program studi (Sistem Informasi, Teknik Informatika).
+   - Filter cepat status kerja sama mitra (`Terverifikasi` vs `Belum Diketahui`).
+2. **Pemisahan Status Transparan (Section 4 Spesifikasi):**
+   - Setiap kartu lowongan memisahkan status kerja sama institusi dari status lowongan itu sendiri.
+3. **Halaman Detail Lowongan (`/peluang/{id}`):**
+   - Rincian deskripsi, kualifikasi perusahaan (`employer_requirements`), nomor surat sumber pengumuman resmi, dan batas tanggal penutupan.
+   - Tautan langsung ke kanal pendaftaran resmi perusahaan.
+   - Teaser pendeteksi profil mahasiswa menuju **Eligibility Lens** (Irisan 3).
+4. **Data Demo Sintetis Lowongan Pilot:**
+   - Junior Backend Developer (PHP & Laravel) — PT Teknologi Nusantara Solusi
+   - System Analyst & Business Process Intern — PT Teknologi Nusantara Solusi
+   - Data Analyst & Business Intelligence Intern — PT Data Rekayasa Digital
+   - Fullstack Web Developer Intern (Status Ditutup untuk uji riwayat)
+5. **Pengujian Otomatis (Automated Tests):**
+   - **15 tests, 78 assertions (100% lolos)** mencakup pengujian autentikasi, otorisasi server 403, pencarian Livewire, dan halaman detail lowongan.
 
 ---
 

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\OpportunityController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -11,8 +12,10 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-// Beranda Publik
+// Beranda & Katalog Publik
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/peluang', [OpportunityController::class, 'index'])->name('peluang.index');
+Route::get('/peluang/{id}', [OpportunityController::class, 'show'])->name('peluang.show');
 
 // Autentikasi
 Route::middleware('guest')->group(function () {

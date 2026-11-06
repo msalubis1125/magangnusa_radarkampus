@@ -3,8 +3,10 @@
 namespace Database\Seeders;
 
 use App\Models\Company;
+use App\Models\EmployerRequirement;
 use App\Models\Institution;
 use App\Models\Membership;
+use App\Models\Opportunity;
 use App\Models\Program;
 use App\Models\StudentProfile;
 use App\Models\User;
@@ -213,5 +215,156 @@ class MagangNusaDemoSeeder extends Seeder
                 'status' => Membership::STATUS_ACTIVE,
             ]
         );
+
+        // 5. Peluang Magang Sintetis & Persyaratan Perusahaan (Irisan 1)
+        
+        // Lowongan 1: Backend Developer di PT Tekno Nusantara (Aktif, Terverifikasi, Hybrid)
+        $oppBackend = Opportunity::updateOrCreate(
+            ['slug' => 'junior-backend-developer-laravel-2026'],
+            [
+                'company_id' => $ptNusantara->id,
+                'title' => 'Junior Backend Developer (PHP & Laravel) [DATA SIMULASI]',
+                'description' => "Bergabunglah dengan tim engineering kami untuk membangun servis backend skala enterprise. Anda akan terlibat dalam pembuatan modul REST API, optimasi query basis data relasional, dan integrasi modul pembayaran di bawah bimbingan Software Architect senior.",
+                'work_mode' => Opportunity::WORK_MODE_HYBRID,
+                'location' => 'Pekanbaru (Tuah Madani) & Remote',
+                'quota' => 2,
+                'official_application_url' => 'https://careers.tekno-nusantara.example.id/internships/backend-2026',
+                'status' => Opportunity::STATUS_ACTIVE,
+                'application_deadline' => now()->addDays(28)->toDateString(),
+                'source_note' => 'Surat Kerja Sama Kemitraan FST UIN Suska No. 042/FST/KS/2026',
+                'contact_email' => 'internship@tekno-nusantara.example.id',
+                'is_simulation' => true,
+            ]
+        );
+        $oppBackend->programs()->sync([$prodiSI->id, $prodiTIF->id]);
+
+        $oppBackend->employerRequirements()->delete();
+        $oppBackend->employerRequirements()->createMany([
+            [
+                'title' => 'Kemampuan Dasar PHP & OOP',
+                'description' => 'Memahami konsep pemrograman berorientasi objek dan sintaks dasar PHP modern (v8+).',
+                'is_mandatory' => true,
+            ],
+            [
+                'title' => 'Arsitektur Framework MVC / Laravel',
+                'description' => 'Pernah membuat proyek mini menggunakan Laravel (Routing, Controller, Eloquent ORM, Blade/Livewire).',
+                'is_mandatory' => true,
+            ],
+            [
+                'title' => 'Database SQL Relasional',
+                'description' => 'Memahami desain skema tabel, normalisasi, dan penulisan query dasar MySQL atau PostgreSQL.',
+                'is_mandatory' => true,
+            ],
+            [
+                'title' => 'Version Control (Git)',
+                'description' => 'Mampu melakukan commit, branching, pull request, dan resolve konflik dasar menggunakan Git.',
+                'is_mandatory' => false,
+            ],
+        ]);
+
+        // Lowongan 2: System Analyst di PT Tekno Nusantara (Aktif, Terverifikasi, WFO)
+        $oppAnalyst = Opportunity::updateOrCreate(
+            ['slug' => 'system-analyst-business-process-intern-2026'],
+            [
+                'company_id' => $ptNusantara->id,
+                'title' => 'System Analyst & Business Process Intern [DATA SIMULASI]',
+                'description' => "Bertanggung jawab menjembatani kebutuhan proses bisnis stakeholder dan tim developer teknis. Peserta magang akan menyusun diagram alir proses (BPMN), use case UML, spesifikasi basis data, serta menyusun Software Requirements Specification (SRS).",
+                'work_mode' => Opportunity::WORK_MODE_WFO,
+                'location' => 'Pekanbaru (Kawasan Industri Riau)',
+                'quota' => 3,
+                'official_application_url' => 'https://careers.tekno-nusantara.example.id/internships/system-analyst-2026',
+                'status' => Opportunity::STATUS_ACTIVE,
+                'application_deadline' => now()->addDays(40)->toDateString(),
+                'source_note' => 'MoU Kerjasama Mitra Industri UIN Suska No. 11/MoU/2025',
+                'contact_email' => 'analyst.hiring@tekno-nusantara.example.id',
+                'is_simulation' => true,
+            ]
+        );
+        $oppAnalyst->programs()->sync([$prodiSI->id]);
+
+        $oppAnalyst->employerRequirements()->delete();
+        $oppAnalyst->employerRequirements()->createMany([
+            [
+                'title' => 'Pemodelan Proses Bisnis (BPMN / Flowchart)',
+                'description' => 'Mampu memetakan rantai nilai dan alur operasional sistem menggunakan standar BPMN.',
+                'is_mandatory' => true,
+            ],
+            [
+                'title' => 'Penyusunan Diagram UML',
+                'description' => 'Memahami perancangan Use Case, Activity Diagram, Sequence Diagram, dan Class Diagram.',
+                'is_mandatory' => true,
+            ],
+            [
+                'title' => 'Dokumentasi Sistem (SRS / PRD)',
+                'description' => 'Memiliki kemampuan menulis deskripsi fungsionalitas dan non-fungsionalitas sistem secara terstruktur.',
+                'is_mandatory' => true,
+            ],
+        ]);
+
+        // Lowongan 3: Data Analyst di PT Data Rekayasa Digital (Aktif, Status Mitra: Belum Diketahui, WFH)
+        $oppData = Opportunity::updateOrCreate(
+            ['slug' => 'data-analyst-business-intelligence-intern-2026'],
+            [
+                'company_id' => $ptDataRekayasa->id,
+                'title' => 'Data Analyst & Business Intelligence Intern [DATA SIMULASI]',
+                'description' => "Peluang riset data terbuka untuk menganalisis data logistik dan perilaku pengguna. Peserta akan membersihkan data mentah, menjalankan agregasi query analitik, dan membangun dashboard visual interaktif untuk manajemen.",
+                'work_mode' => Opportunity::WORK_MODE_WFH,
+                'location' => 'Remote (Seluruh Indonesia)',
+                'quota' => 2,
+                'official_application_url' => 'https://datarekayasa.example.id/career/intern-bi-2026',
+                'status' => Opportunity::STATUS_ACTIVE,
+                'application_deadline' => now()->addDays(15)->toDateString(),
+                'source_note' => 'Portal Terbuka Industri (Status Kemitraan Kampus: Belum Diketahui / Mandiri)',
+                'contact_email' => 'data-intern@datarekayasa.example.id',
+                'is_simulation' => true,
+            ]
+        );
+        $oppData->programs()->sync([$prodiSI->id]);
+
+        $oppData->employerRequirements()->delete();
+        $oppData->employerRequirements()->createMany([
+            [
+                'title' => 'SQL Analitik Menengah',
+                'description' => 'Mampu menggunakan aggregations, GROUP BY, subquery, dan Window Functions.',
+                'is_mandatory' => true,
+            ],
+            [
+                'title' => 'Dashboard Visualisasi Data',
+                'description' => 'Familiar dengan alat seperti PowerBI, Tableau, Google Looker Studio, atau Metabase.',
+                'is_mandatory' => true,
+            ],
+            [
+                'title' => 'Analisis Statistik Dasar',
+                'description' => 'Memahami metrik korelasi, mean/median, tren waktu, dan interpretasi grafik.',
+                'is_mandatory' => false,
+            ],
+        ]);
+
+        // Lowongan 4: Lowongan Ditutup (Status: Ditutup & Tenggat Kedaluwarsa)
+        $oppClosed = Opportunity::updateOrCreate(
+            ['slug' => 'fullstack-web-developer-intern-batch-1'],
+            [
+                'company_id' => $ptNusantara->id,
+                'title' => 'Fullstack Web Developer Intern (Batch 1 Selesai) [DATA SIMULASI]',
+                'description' => "Program magang intensif batch 1 telah berakhir. Peluang ini dipertahankan di database sebagai arsip rekam jejak transparansi.",
+                'work_mode' => Opportunity::WORK_MODE_HYBRID,
+                'location' => 'Pekanbaru',
+                'quota' => 1,
+                'official_application_url' => 'https://careers.tekno-nusantara.example.id/archive/fullstack-batch-1',
+                'status' => Opportunity::STATUS_CLOSED,
+                'application_deadline' => now()->subDays(14)->toDateString(),
+                'source_note' => 'Pengumuman Penutupan Batch 1 Tahun 2026',
+                'contact_email' => 'recruitment@tekno-nusantara.example.id',
+                'is_simulation' => true,
+            ]
+        );
+        $oppClosed->programs()->sync([$prodiSI->id]);
+
+        $oppClosed->employerRequirements()->delete();
+        $oppClosed->employerRequirements()->create([
+            'title' => 'HTML, CSS, JS Modern',
+            'description' => 'Pengalaman membangun halaman landing responsif.',
+            'is_mandatory' => true,
+        ]);
     }
 }

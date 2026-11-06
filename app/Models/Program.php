@@ -43,4 +43,9 @@ class Program extends Model
     {
         return $this->hasMany(Membership::class);
     }
+
+    public function opportunities(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(Opportunity::class, 'opportunity_programs')->withTimestamps();
+    }
 }

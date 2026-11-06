@@ -33,11 +33,14 @@
                         </svg>
                         <span>MAGANG<span class="text-slate-900">NUSA</span></span>
                     </a>
-                    <span class="hidden sm:inline-block text-xs bg-indigo-50 text-indigo-700 font-semibold px-2 py-0.5 rounded-full border border-indigo-200">MVP Irisan 0</span>
+                    <span class="hidden sm:inline-block text-xs bg-indigo-50 text-indigo-700 font-semibold px-2 py-0.5 rounded-full border border-indigo-200">MVP Irisan 1</span>
                 </div>
 
                 <nav class="flex items-center gap-4">
                     <a href="{{ route('home') }}" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition">Beranda</a>
+                    <a href="{{ route('peluang.index') }}" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800 transition flex items-center gap-1">
+                        <span>Cari Magang</span>
+                    </a>
 
                     @auth
                         <div class="flex items-center gap-3 border-l border-slate-200 pl-4">

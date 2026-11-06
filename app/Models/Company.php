@@ -37,4 +37,9 @@ class Company extends Model
     {
         return $this->hasMany(Membership::class);
     }
+
+    public function opportunities(): HasMany
+    {
+        return $this->hasMany(Opportunity::class);
+    }
 }
