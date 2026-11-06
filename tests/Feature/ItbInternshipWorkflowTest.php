@@ -204,4 +204,31 @@ class ItbInternshipWorkflowTest extends TestCase
         $response->assertSee('TANDA TANGAN DIGITAL TERVERIFIKASI');
         $response->assertSee('20 SKS');
     }
+
+    /**
+     * Pengunjung umum dapat memvalidasi keabsahan surat tugas melalui widget pencarian publik di beranda.
+     */
+    public function test_public_document_verification_lookup_widget(): void
+    {
+        $application = ApplicationLog::where('status', ApplicationLog::STATUS_APPROVED_DOSEN)->firstOrFail();
+
+        // 1. Uji dengan token valid
+        $responseValid = $this->post(route('surat.lookup'), [
+            'token_or_number' => $application->verification_token,
+        ]);
+        $responseValid->assertRedirect(route('surat.tugas', $application->verification_token));
+
+        // 2. Uji dengan nomor surat tugas
+        $responseNumber = $this->post(route('surat.lookup'), [
+            'token_or_number' => $application->official_letter_number,
+        ]);
+        $responseNumber->assertRedirect(route('surat.tugas', $application->verification_token));
+
+        // 3. Uji dengan token palsu / tidak valid
+        $responseInvalid = $this->post(route('surat.lookup'), [
+            'token_or_number' => 'token-palsu-99999',
+        ]);
+        $responseInvalid->assertRedirect();
+        $responseInvalid->assertSessionHas('error');
+    }
 }

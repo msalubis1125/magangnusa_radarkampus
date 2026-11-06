@@ -251,26 +251,64 @@
         <!-- ========================================== -->
         <!-- LAYOUT PUBLIK (PENGUNJUNG / TAMU BELUM LOGIN) -->
         <!-- ========================================== -->
-        <div class="min-h-screen flex flex-col justify-between">
-            <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-xs">
+        <div class="min-h-screen flex flex-col justify-between" x-data="{ mobileNav: false }">
+            <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40 shadow-xs">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="flex justify-between h-16 items-center">
-                        <a href="{{ route('home') }}" class="flex items-center gap-2.5 font-extrabold text-xl text-indigo-700 tracking-tight">
-                            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-indigo-400 flex items-center justify-center text-white shadow-md">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-                                </svg>
-                            </div>
-                            <span>MAGANG<span class="text-slate-900">NUSA</span></span>
-                        </a>
+                        <!-- Brand Identity -->
+                        <div class="flex items-center gap-3">
+                            <a href="{{ route('home') }}" class="flex items-center gap-2.5 font-extrabold text-xl text-indigo-700 tracking-tight">
+                                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-700 to-indigo-500 flex items-center justify-center text-white shadow-md">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                                    </svg>
+                                </div>
+                                <span class="text-indigo-900">MAGANG<span class="text-indigo-600">NUSA</span></span>
+                            </a>
+                            <span class="hidden md:inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-3xs font-extrabold bg-indigo-50 text-indigo-800 border border-indigo-200">
+                                <span>STEI ITB</span> · <span>Industri</span>
+                            </span>
+                        </div>
 
-                        <nav class="flex items-center gap-4">
-                            <a href="{{ route('home') }}" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition">Beranda</a>
-                            <a href="{{ route('peluang.index') }}" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800 transition">Cari Magang</a>
-                            <a href="{{ route('login') }}" class="text-xs font-semibold px-4 py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 shadow-xs transition">
-                                Masuk ke Akun
+                        <!-- Navigasi Desktop -->
+                        <nav class="hidden lg:flex items-center gap-6">
+                            <a href="{{ route('home') }}" class="text-xs font-bold text-slate-600 hover:text-indigo-600 transition">Beranda</a>
+                            <a href="{{ route('peluang.index') }}" class="text-xs font-bold text-slate-600 hover:text-indigo-600 transition">Katalog Magang</a>
+                            <a href="{{ route('home') }}#mitra" class="text-xs font-bold text-slate-600 hover:text-indigo-600 transition">Mitra Industri</a>
+                            <a href="{{ route('home') }}#tata-kelola" class="text-xs font-bold text-slate-600 hover:text-indigo-600 transition">Tata Kelola 20 SKS</a>
+                            <a href="{{ route('home') }}#verifikasi-dokumen" class="text-xs font-bold text-slate-600 hover:text-indigo-600 transition flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <span>Cek Surat Tugas</span>
                             </a>
                         </nav>
+
+                        <!-- Action Button & Mobile Toggle -->
+                        <div class="flex items-center gap-3">
+                            <a href="{{ route('login') }}" 
+                                class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs shadow-md shadow-indigo-600/20 transition flex items-center gap-1.5">
+                                <span>Portal SSO / Masuk</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                </svg>
+                            </a>
+
+                            <!-- Mobile Menu Button -->
+                            <button @click="mobileNav = !mobileNav" type="button" class="lg:hidden p-2 text-slate-600 hover:text-slate-900 rounded-lg border border-slate-200">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path x-show="!mobileNav" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                                    <path x-show="mobileNav" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" style="display: none;"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Dropdown Nav -->
+                    <div x-show="mobileNav" x-cloak class="lg:hidden border-t border-slate-100 py-3 space-y-2">
+                        <a href="{{ route('home') }}" class="block px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50">Beranda</a>
+                        <a href="{{ route('peluang.index') }}" class="block px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50">Katalog Magang</a>
+                        <a href="{{ route('home') }}#mitra" class="block px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50">Mitra Industri Terverifikasi</a>
+                        <a href="{{ route('home') }}#tata-kelola" class="block px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50">Tata Kelola & Kurikulum 20 SKS</a>
+                        <a href="{{ route('home') }}#verifikasi-dokumen" class="block px-3 py-2 rounded-lg text-xs font-semibold text-indigo-600 hover:bg-indigo-50">Cek Keaslian Surat Tugas</a>
                     </div>
                 </div>
             </header>
@@ -279,9 +317,54 @@
                 {{ $slot }}
             </main>
 
-            <footer class="bg-white border-t border-slate-200 mt-16 py-8 text-slate-400 text-xs text-center">
-                <p class="font-medium text-slate-600">MAGANGNUSA — Platform Pengalaman Industri Mahasiswa</p>
-                <p class="mt-1">Pilot: Sistem Informasi · UIN Sultan Syarif Kasim Riau</p>
+            <!-- Footer Institusional Publik -->
+            <footer class="bg-white border-t border-slate-200 mt-16 pt-12 pb-8 text-xs text-slate-500">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                        <!-- Kolom 1: Profil Brand & Kampus -->
+                        <div class="md:col-span-2 space-y-3">
+                            <div class="flex items-center gap-2.5 font-extrabold text-lg text-indigo-900">
+                                <div class="w-7 h-7 rounded-lg bg-indigo-900 text-amber-400 font-serif font-bold text-xs flex items-center justify-center">
+                                    ITB
+                                </div>
+                                <span>MAGANG<span class="text-indigo-600">NUSA</span></span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed max-w-md">
+                                Platform Tata Kelola Magang Industri Berkelanjutan. Menghubungkan kurikulum akademik Sekolah Teknik Elektro dan Informatika (STEI) Institut Teknologi Bandung dengan mitra industri terpercaya melalui standar 20 SKS MBKM.
+                            </p>
+                            <p class="text-3xs text-slate-400 font-mono">
+                                Jl. Ganesha No. 10 Bandung 40132 · Hak Belajar Kampus Merdeka
+                            </p>
+                        </div>
+
+                        <!-- Kolom 2: Layanan & Tautan Cepat -->
+                        <div>
+                            <h4 class="font-extrabold text-slate-900 text-xs uppercase tracking-wider mb-3">Tautan Cepat</h4>
+                            <ul class="space-y-2 text-xs">
+                                <li><a href="{{ route('peluang.index') }}" class="hover:text-indigo-600 transition">Katalog Lowongan Magang</a></li>
+                                <li><a href="{{ route('home') }}#mitra" class="hover:text-indigo-600 transition">Mitra Industri Terverifikasi</a></li>
+                                <li><a href="{{ route('home') }}#tata-kelola" class="hover:text-indigo-600 transition">Standar 20 SKS & AI Scheduler</a></li>
+                                <li><a href="{{ route('home') }}#verifikasi-dokumen" class="hover:text-indigo-600 transition">Verifikasi Dokumen Digital</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Kolom 3: Masuk Akun Portal -->
+                        <div>
+                            <h4 class="font-extrabold text-slate-900 text-xs uppercase tracking-wider mb-3">Akses Portal</h4>
+                            <ul class="space-y-2 text-xs">
+                                <li><a href="{{ route('login') }}" class="hover:text-indigo-600 transition">Portal Mahasiswa ITB (NIM)</a></li>
+                                <li><a href="{{ route('login') }}" class="hover:text-indigo-600 transition">Portal Dosen Pembimbing</a></li>
+                                <li><a href="{{ route('login') }}" class="hover:text-indigo-600 transition">Portal Perusahaan Mitra</a></li>
+                                <li><a href="{{ route('login') }}" class="hover:text-indigo-600 transition">Portal Admin Program Studi</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-3xs text-slate-400">
+                        <p>MAGANGNUSA &copy; 2026. Hak cipta dilindungi undang-undang.</p>
+                        <p>Pilot: Sistem Informasi & Teknik Informatika · Institut Teknologi Bandung (STEI ITB) & UIN Sultan Syarif Kasim Riau</p>
+                    </div>
+                </div>
             </footer>
         </div>
     @endauth

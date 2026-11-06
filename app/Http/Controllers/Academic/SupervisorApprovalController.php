@@ -87,4 +87,27 @@ class SupervisorApprovalController extends Controller
             'token' => $token,
         ]);
     }
+
+    /**
+     * Form publik untuk memeriksa keabsahan surat tugas magang via token atau nomor surat.
+     */
+    public function verifyLookup(Request $request): RedirectResponse
+    {
+        $query = trim($request->input('token_or_number', ''));
+
+        if (empty($query)) {
+            return back()->with('error', 'Silakan masukkan nomor surat tugas atau kode token verifikasi.');
+        }
+
+        $application = ApplicationLog::where('verification_token', $query)
+            ->orWhere('official_letter_number', $query)
+            ->orWhere('official_letter_number', 'LIKE', '%' . $query . '%')
+            ->first();
+
+        if (! $application || ! $application->verification_token) {
+            return back()->with('error', "Dokumen tugas magang dengan kode atau nomor '{$query}' tidak ditemukan dalam pangkalan data resmi ITB.");
+        }
+
+        return redirect()->route('surat.tugas', $application->verification_token);
+    }
 }

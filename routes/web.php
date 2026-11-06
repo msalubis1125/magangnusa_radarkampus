@@ -90,3 +90,4 @@ Route::middleware(['auth', 'role:admin_sistem'])->prefix('admin-sistem')->name('
 Route::get('/dosen/persetujuan/{token}', [SupervisorApprovalController::class, 'review'])->name('dosen.review');
 Route::post('/dosen/persetujuan/{token}', [SupervisorApprovalController::class, 'approve'])->name('dosen.approve');
 Route::get('/surat-tugas/{token}', [SupervisorApprovalController::class, 'officialLetter'])->name('surat.tugas');
+Route::post('/verifikasi-surat', [SupervisorApprovalController::class, 'verifyLookup'])->name('surat.lookup');
