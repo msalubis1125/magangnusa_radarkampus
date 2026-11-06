@@ -144,9 +144,9 @@
                                 scrollWheelZoom: false,
                             });
 
-                            // Tile Layer CartoDB Positron (Modern & Bersih)
-                            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-                                attribution: '&copy; <a href=\'https://www.openstreetmap.org/copyright\'>OpenStreetMap</a> &copy; <a href=\'https://carto.com/attributions\'>CARTO</a>',
+                            // Tile Layer OpenStreetMap Standard (100% Gratis, Tanpa API Key & Tanpa Watermark)
+                            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
                                 maxZoom: 19
                             }).addTo(this.map);
 
