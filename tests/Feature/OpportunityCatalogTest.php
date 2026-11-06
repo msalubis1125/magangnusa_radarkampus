@@ -61,6 +61,16 @@ class OpportunityCatalogTest extends TestCase
     }
 
     /**
+     * Katalog publik Livewire TIDAK MENAMPILKAN lowongan yang telah ditutup atau kadaluarsa.
+     */
+    public function test_catalog_livewire_component_does_not_display_closed_or_expired_opportunities(): void
+    {
+        Livewire::test(OpportunityCatalog::class)
+            ->assertDontSee('Fullstack Web Developer Intern (Batch 1 Selesai)')
+            ->assertDontSee('Telah Berakhir');
+    }
+
+    /**
      * Halaman detail peluang menampilkan seluruh informasi, status terpisah, dan syarat perusahaan.
      */
     public function test_opportunity_detail_page_displays_all_required_information(): void

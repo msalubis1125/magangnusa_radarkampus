@@ -14,9 +14,12 @@
                     </p>
                 </div>
 
-                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 max-w-sm text-xs text-amber-800">
-                    <p class="font-semibold mb-0.5">Pedoman Transparansi:</p>
-                    <p>Status kerja sama kampus dan status lowongan dicatat secara terpisah agar tidak menyesatkan mahasiswa.</p>
+                <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 max-w-md text-xs text-indigo-900 flex items-start gap-3">
+                    <span class="text-base shrink-0 mt-0.5">🛡️</span>
+                    <div>
+                        <p class="font-bold mb-0.5">Katalog Aktif &amp; Terverifikasi:</p>
+                        <p class="text-2xs text-indigo-800 leading-relaxed">Seluruh lowongan pada katalog ini aktif dan terbuka. Lowongan yang melewati batas tenggat (deadline) otomatis diarsipkan dari publik guna mencegah informasi yang menyesatkan mahasiswa.</p>
+                    </div>
                 </div>
             </div>
         </div>

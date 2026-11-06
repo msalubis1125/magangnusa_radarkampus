@@ -61,6 +61,7 @@ class OpportunityCatalog extends Component
     public function render()
     {
         $query = Opportunity::with(['company', 'programs'])
+            ->active()
             ->search($this->search)
             ->workMode($this->workMode);
 
@@ -74,8 +75,8 @@ class OpportunityCatalog extends Component
             });
         }
 
-        // Urutkan: yang aktif lebih dahulu, kemudian deadline terdekat
-        $opportunities = (clone $query)->orderByRaw("CASE WHEN status = 'aktif' THEN 1 ELSE 2 END")
+        // Urutkan: deadline terdekat yang masih aktif
+        $opportunities = (clone $query)
             ->orderBy('application_deadline', 'asc')
             ->paginate(6);
 
