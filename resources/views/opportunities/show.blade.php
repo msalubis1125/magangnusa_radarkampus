@@ -220,13 +220,13 @@
                                     <div class="pt-2 border-t border-slate-100 space-y-1.5">
                                         @foreach ($latestEvaluation->items as $item)
                                             <div class="text-2xs bg-slate-50 p-2.5 rounded-xl border border-slate-100">
-                                                <div class="flex items-center justify-between mb-0.5">
-                                                    <span class="font-bold text-slate-900">{{ $item->rule_label }}</span>
-                                                    <span class="font-extrabold {{ $item->result === 'pass' ? 'text-emerald-700' : ($item->result === 'fail' ? 'text-rose-700' : 'text-amber-700') }}">
+                                                <div class="flex items-center justify-between gap-2 mb-0.5">
+                                                    <span class="font-bold text-slate-900 truncate" title="{{ $item->rule_label }}">{{ $item->rule_label }}</span>
+                                                    <span class="shrink-0 font-extrabold {{ $item->result === 'pass' ? 'text-emerald-700' : ($item->result === 'fail' ? 'text-rose-700' : 'text-amber-700') }}">
                                                         {{ strtoupper($item->result) }}
                                                     </span>
                                                 </div>
-                                                <p class="text-slate-600 text-3xs">{{ $item->reason }}</p>
+                                                <p class="text-slate-600 text-3xs leading-relaxed">{{ $item->reason }}</p>
                                             </div>
                                         @endforeach
                                     </div>
@@ -277,9 +277,9 @@
                                 @if ($applicationLog && in_array($applicationLog->status, [\App\Models\ApplicationLog::STATUS_DIAJUKAN, \App\Models\ApplicationLog::STATUS_REVIEW, \App\Models\ApplicationLog::STATUS_WAWANCARA, \App\Models\ApplicationLog::STATUS_DITERIMA, \App\Models\ApplicationLog::STATUS_APPROVED_DOSEN, \App\Models\ApplicationLog::STATUS_DITOLAK]))
                                     <!-- Status Lamaran Terkini -->
                                     <div class="p-4 rounded-2xl border {{ $applicationLog->status === \App\Models\ApplicationLog::STATUS_DITERIMA || $applicationLog->status === \App\Models\ApplicationLog::STATUS_APPROVED_DOSEN ? 'bg-emerald-50/80 border-emerald-200' : ($applicationLog->status === \App\Models\ApplicationLog::STATUS_WAWANCARA ? 'bg-amber-50/80 border-amber-200' : 'bg-slate-50 border-slate-200') }} space-y-2">
-                                        <div class="flex items-center justify-between">
-                                            <span class="text-3xs font-extrabold uppercase tracking-wider text-slate-500">Status Lamaran Anda</span>
-                                            <span class="px-2 py-0.5 rounded-full text-2xs font-extrabold border {{ $applicationLog->status_badge_class }}">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="text-3xs font-extrabold uppercase tracking-wider text-slate-500 truncate">Status Lamaran Anda</span>
+                                            <span class="px-2 py-0.5 rounded-full text-2xs font-extrabold border shrink-0 whitespace-nowrap {{ $applicationLog->status_badge_class }}">
                                                 {{ $applicationLog->status_label }}
                                             </span>
                                         </div>
@@ -367,16 +367,16 @@
                     @if (auth()->user()->isMahasiswa())
                         <!-- LANGKAH 3: Catat Status Lamaran Mandiri -->
                         <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs space-y-4">
-                            <div class="flex items-center justify-between">
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-2xs font-extrabold bg-blue-600 text-white">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-2xs font-extrabold bg-blue-600 text-white shrink-0">
                                     LANGKAH 3
                                 </span>
                                 @if ($applicationLog)
-                                    <span class="px-2.5 py-0.5 rounded-full text-2xs font-bold border {{ $applicationLog->status_badge_class }}">
+                                    <span class="px-2.5 py-0.5 rounded-full text-2xs font-bold border shrink-0 whitespace-nowrap {{ $applicationLog->status_badge_class }}">
                                         {{ $applicationLog->status_label }}
                                     </span>
                                 @else
-                                    <span class="px-2.5 py-0.5 rounded-full text-2xs font-semibold bg-slate-100 text-slate-600">
+                                    <span class="px-2.5 py-0.5 rounded-full text-2xs font-semibold bg-slate-100 text-slate-600 shrink-0 whitespace-nowrap">
                                         Belum Dicatat
                                     </span>
                                 @endif

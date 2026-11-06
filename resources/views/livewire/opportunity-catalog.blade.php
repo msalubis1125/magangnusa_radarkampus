@@ -43,7 +43,7 @@
                     wire:click="resetFilters" 
                     type="button" 
                     title="Reset Semua Filter"
-                    class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center justify-center gap-1">
+                    class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center justify-center gap-1 whitespace-nowrap">
                     <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                     </svg>
@@ -88,26 +88,26 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                             <!-- 1. Status Kerja Sama -->
                             @if ($opp->company->partnership_status === 'terverifikasi')
-                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200" title="Kerja sama institusi telah diverifikasi kampus">
+                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap" title="Kerja sama institusi telah diverifikasi kampus">
                                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Mitra Terverifikasi
                                 </span>
                             @elseif ($opp->company->partnership_status === 'belum_diketahui')
-                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200" title="Status kemitraan institusi belum disahkan">
+                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap" title="Status kemitraan institusi belum disahkan">
                                     <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Kemitraan Belum Diketahui
                                 </span>
                             @else
-                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 whitespace-nowrap">
                                     Kemitraan Kedaluwarsa
                                 </span>
                             @endif
 
                             <!-- 2. Status Lowongan -->
                             @if ($opp->status === 'aktif')
-                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200">
+                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200 whitespace-nowrap">
                                     Aktif
                                 </span>
                             @else
-                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200">
+                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap">
                                     {{ $opp->status_label }}
                                 </span>
                             @endif

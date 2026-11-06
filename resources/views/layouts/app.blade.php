@@ -9,7 +9,7 @@
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800|jetbrains-mono:400,500,600&display=swap" rel="stylesheet" />
 
     <!-- Scripts & Styles via Vite -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -160,19 +160,19 @@
                 <div class="px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
                     
                     <!-- Tombol Hamburger Mobile -->
-                    <div class="flex items-center gap-3">
-                        <button type="button" @click="sidebarOpen = true" class="lg:hidden p-2 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <button type="button" @click="sidebarOpen = true" class="lg:hidden p-2 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100 shrink-0">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                             </svg>
                         </button>
-                        <span class="text-xs font-bold text-slate-700 hidden sm:inline-block">
-                            Portal Pilot: Sistem Informasi UIN Suska Riau
+                        <span class="text-xs font-bold text-slate-700 hidden sm:inline-block truncate max-w-xs md:max-w-md">
+                            Portal Nasional Magang Industri · Skala Lintas Jurusan
                         </span>
                     </div>
 
                     <!-- Shortcut Cepat di Kanan Topbar -->
-                    <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-2xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
                             <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
                             <span>DATA SIMULASI</span>
@@ -242,7 +242,7 @@
             <footer class="bg-white border-t border-slate-200 mt-16 py-6 text-slate-400 text-2xs">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3">
                     <p class="font-medium text-slate-600">MAGANGNUSA &copy; 2026 — Jalur Pengalaman Industri Mahasiswa</p>
-                    <p>Pilot: Prodi Sistem Informasi · UIN Sultan Syarif Kasim Riau</p>
+                    <p>Standardisasi MBKM 20 SKS Nasional · Terbuka Lintas Jurusan Seluruh Indonesia</p>
                 </div>
             </footer>
         </div>

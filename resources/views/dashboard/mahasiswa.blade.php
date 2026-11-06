@@ -81,7 +81,7 @@
                     <div class="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-xs shrink-0">
                         ✓
                     </div>
-                    <div>
+                    <div class="min-w-0 flex-1">
                         <h3 class="text-xs font-bold text-emerald-950">1. Data Profil</h3>
                         <p class="text-2xs text-emerald-800 mt-0.5 leading-relaxed">NIM, SKS ({{ $profile?->sks_completed }}), dan IPK lengkap.</p>
                     </div>
@@ -92,7 +92,7 @@
                     <div class="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-xs shrink-0">
                         ✓
                     </div>
-                    <div>
+                    <div class="min-w-0 flex-1">
                         <h3 class="text-xs font-bold text-emerald-950">2. Cek Syarat Kampus</h3>
                         <p class="text-2xs text-emerald-800 mt-0.5 leading-relaxed">Eligibility Lens aktif memeriksa aturan prodi.</p>
                     </div>
@@ -103,7 +103,7 @@
                     <div class="w-7 h-7 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-xs shrink-0">
                         3
                     </div>
-                    <div>
+                    <div class="min-w-0 flex-1">
                         <h3 class="text-xs font-bold text-indigo-950">3. Pilih & Lamar</h3>
                         <p class="text-2xs text-indigo-800 mt-0.5 leading-relaxed">Buka situs resmi mitra dan catat status Anda.</p>
                     </div>
@@ -114,7 +114,7 @@
                     <div class="w-7 h-7 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-xs shrink-0">
                         4
                     </div>
-                    <div>
+                    <div class="min-w-0 flex-1">
                         <h3 class="text-xs font-bold text-slate-700">4. Konversi 20 SKS</h3>
                         <p class="text-2xs text-slate-400 mt-0.5 leading-relaxed">Pengakuan akademik resmi setelah diterima.</p>
                     </div>
@@ -260,15 +260,15 @@
                 <div class="divide-y divide-slate-100">
                     @foreach ($applicationLogs as $log)
                         <div class="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div>
-                                <div class="flex items-center gap-2 mb-1">
-                                    <span class="px-2.5 py-0.5 rounded-full text-2xs font-bold border {{ $log->status_badge_class }}">
+                            <div class="min-w-0 flex-1 space-y-1">
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="px-2.5 py-0.5 rounded-full text-2xs font-bold border {{ $log->status_badge_class }} whitespace-nowrap">
                                         {{ $log->status_label }}
                                     </span>
                                     <span class="text-2xs text-slate-400">·</span>
                                     <span class="text-2xs font-semibold text-slate-600">{{ $log->opportunity->company->name }}</span>
                                     @if ($log->application_number)
-                                        <span class="text-3xs font-mono bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">ID: {{ $log->application_number }}</span>
+                                        <span class="text-3xs font-mono bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded whitespace-nowrap">ID: {{ $log->application_number }}</span>
                                     @endif
                                 </div>
                                 <h3 class="text-sm font-bold text-slate-900">
@@ -277,17 +277,17 @@
                                     </a>
                                 </h3>
                                 @if ($log->notes)
-                                    <p class="text-2xs text-slate-500 mt-1 italic">"{{ $log->notes }}"</p>
+                                    <p class="text-2xs text-slate-500 mt-1 italic leading-relaxed">"{{ $log->notes }}"</p>
                                 @endif
                             </div>
 
-                            <div class="flex items-center gap-2 shrink-0">
+                            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
                                 <a href="{{ route('peluang.show', $log->opportunity->id) }}" 
-                                    class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">
+                                    class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition whitespace-nowrap">
                                     Update Status
                                 </a>
                                 <a href="{{ $log->opportunity->official_application_url }}" target="_blank" rel="noopener noreferrer"
-                                    class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-xs transition flex items-center gap-1.5">
+                                    class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-xs transition flex items-center gap-1.5 whitespace-nowrap">
                                     <span>Portal Mitra</span>
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />

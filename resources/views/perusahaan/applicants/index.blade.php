@@ -67,7 +67,7 @@
                         <div class="p-6 hover:bg-slate-50/60 transition flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                             
                             <!-- Profil Pelamar -->
-                            <div class="space-y-2">
+                            <div class="space-y-2 min-w-0 flex-1">
                                 <div class="flex items-center gap-2.5 flex-wrap">
                                     <span class="px-2.5 py-0.5 rounded-full text-2xs font-extrabold border {{ $app->status_badge_class }}">
                                         {{ $app->status_label }}
@@ -75,7 +75,7 @@
                                     <span class="text-2xs font-mono text-slate-400">ID: {{ $app->application_number ?? 'APP-' . $app->id }}</span>
                                     @if ($app->verification_token)
                                         <a href="{{ route('surat.tugas', $app->verification_token) }}" target="_blank"
-                                            class="text-3xs text-indigo-600 hover:underline font-semibold bg-indigo-50 px-2 py-0.5 rounded">
+                                            class="text-3xs text-indigo-600 hover:underline font-semibold bg-indigo-50 px-2 py-0.5 rounded whitespace-nowrap">
                                             📄 Dokumen Magang
                                         </a>
                                     @endif
@@ -91,22 +91,22 @@
                                 </div>
 
                                 <!-- Ringkasan Kualifikasi Akademik Mahasiswa -->
-                                <div class="flex items-center gap-3 text-2xs text-slate-500 pt-1">
-                                    <span class="bg-slate-100 px-2 py-0.5 rounded font-medium">Semester {{ $profile?->semester ?? 5 }}</span>
-                                    <span class="bg-slate-100 px-2 py-0.5 rounded font-medium">{{ $profile?->sks_completed ?? 90 }} SKS Lulus</span>
-                                    <span class="bg-emerald-50 text-emerald-800 px-2 py-0.5 rounded font-bold">IPK {{ number_format($profile?->gpa ?? 3.4, 2) }}</span>
-                                    <span>Posisi: <strong class="text-slate-800">{{ $app->opportunity->title }}</strong></span>
+                                <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-2xs text-slate-500 pt-1">
+                                    <span class="bg-slate-100 px-2 py-0.5 rounded font-medium whitespace-nowrap">Semester {{ $profile?->semester ?? 5 }}</span>
+                                    <span class="bg-slate-100 px-2 py-0.5 rounded font-medium whitespace-nowrap">{{ $profile?->sks_completed ?? 90 }} SKS Lulus</span>
+                                    <span class="bg-emerald-50 text-emerald-800 px-2 py-0.5 rounded font-bold whitespace-nowrap">IPK {{ number_format($profile?->gpa ?? 3.4, 2) }}</span>
+                                    <span class="whitespace-nowrap">Posisi: <strong class="text-slate-800">{{ $app->opportunity->title }}</strong></span>
                                 </div>
 
                                 @if ($app->partner_notes)
-                                    <p class="text-2xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-150 inline-block">
+                                    <p class="text-2xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-150 inline-block leading-relaxed">
                                         <strong class="text-slate-700">Catatan Seleksi:</strong> {{ $app->partner_notes }}
                                     </p>
                                 @endif
                             </div>
 
                             <!-- Tombol Aksi Seleksi Mitra -->
-                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
                                 
                                 @if ($app->status !== \App\Models\ApplicationLog::STATUS_DITERIMA && $app->status !== \App\Models\ApplicationLog::STATUS_APPROVED_DOSEN)
                                     <!-- Aksi: Panggil Wawancara -->
@@ -115,7 +115,7 @@
                                         <input type="hidden" name="action" value="wawancara">
                                         <input type="hidden" name="partner_notes" value="Kandidat lolos seleksi berkas awal dan diundang wawancara teknis.">
                                         <button type="submit" 
-                                            class="w-full sm:w-auto px-4 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold text-xs border border-purple-200 transition">
+                                            class="w-full sm:w-auto px-4 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold text-xs border border-purple-200 transition whitespace-nowrap">
                                             Undang Wawancara
                                         </button>
                                     </form>
@@ -127,7 +127,7 @@
                                         <input type="hidden" name="action" value="diterima">
                                         <input type="hidden" name="partner_notes" value="Selamat! Anda resmi diterima magang di perusahaan kami.">
                                         <button type="submit" 
-                                            class="w-full sm:w-auto px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-xs transition">
+                                            class="w-full sm:w-auto px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-xs transition whitespace-nowrap">
                                             ✓ Terima Mahasiswa
                                         </button>
                                     </form>
@@ -139,12 +139,12 @@
                                         <input type="hidden" name="action" value="ditolak">
                                         <input type="hidden" name="partner_notes" value="Mohon maaf, kualifikasi belum memenuhi kuota lowongan ini.">
                                         <button type="submit" 
-                                            class="w-full sm:w-auto px-3 py-2 rounded-xl text-rose-600 hover:bg-rose-50 font-semibold text-xs transition">
+                                            class="w-full sm:w-auto px-3 py-2 rounded-xl text-rose-600 hover:bg-rose-50 font-semibold text-xs transition whitespace-nowrap">
                                             Tolak
                                         </button>
                                     </form>
                                 @else
-                                    <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-center">
+                                    <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-center min-w-[200px]">
                                         <span class="text-xs font-extrabold text-emerald-800 block">Status: Diterima Resmi</span>
                                         @if ($app->status === \App\Models\ApplicationLog::STATUS_APPROVED_DOSEN)
                                             <span class="text-3xs text-emerald-700 font-bold mt-0.5 block">Disahkan Dosen ITB (Surat Terbit)</span>
