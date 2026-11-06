@@ -25,20 +25,92 @@
             </div>
 
             <!-- Kartu Metrik Cakupan Prodi -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-8 pt-6 border-t border-slate-100">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-slate-100">
                 <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
                     <p class="text-xs text-slate-500 font-medium">Mahasiswa Terdata di Prodi</p>
                     <p class="text-xl font-bold text-slate-900 mt-0.5">{{ $studentCount }} Mahasiswa</p>
                 </div>
+                <div class="p-4 bg-amber-50 rounded-xl border border-amber-200">
+                    <p class="text-xs text-amber-800 font-medium">Menunggu Verifikasi</p>
+                    <p class="text-2xl font-bold text-amber-900 mt-0.5">{{ $pendingVerificationCount }}</p>
+                </div>
+                <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200">
+                    <p class="text-xs text-emerald-800 font-medium">Telah Disahkan Prodi</p>
+                    <p class="text-2xl font-bold text-emerald-900 mt-0.5">{{ $approvedCount }}</p>
+                </div>
                 <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
-                    <p class="text-xs text-slate-500 font-medium">Status Kerja Sama Institusi</p>
+                    <p class="text-xs text-slate-500 font-medium">Status Kerja Sama Kampus</p>
                     <p class="text-sm font-bold text-emerald-600 mt-1 capitalize">{{ $institution?->partnership_status ?? 'Terverifikasi' }}</p>
                 </div>
-                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 col-span-2 sm:col-span-1">
-                    <p class="text-xs text-slate-500 font-medium">Status Keanggotaan Akun</p>
-                    <p class="text-sm font-bold text-indigo-600 mt-1 capitalize">{{ $membership?->status ?? 'Active' }}</p>
-                </div>
             </div>
+        </div>
+
+        <!-- Tabel Antrean Verifikasi Cepat -->
+        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs mb-8">
+            <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-6">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">Peluang Magang Menargetkan {{ $program?->name }}</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Tinjau kesesuaian profil kompetensi dan nomor bukti kerja sama industri.</p>
+                </div>
+                <a href="{{ route('admin-prodi.verifikasi.index') }}" 
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs shadow-xs transition">
+                    <span>Kelola Seluruh Antrean Verifikasi &rarr;</span>
+                </a>
+            </div>
+
+            @if ($recentOpportunities->count() > 0)
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs text-slate-600">
+                        <thead class="bg-slate-50 text-slate-700 text-2xs uppercase border-b border-slate-200">
+                            <tr>
+                                <th class="px-4 py-3">Posisi & Perusahaan</th>
+                                <th class="px-4 py-3">Nomor Surat / Bukti</th>
+                                <th class="px-4 py-3">Batas Waktu</th>
+                                <th class="px-4 py-3">Status Verifikasi</th>
+                                <th class="px-4 py-3 text-right">Tindakan</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            @foreach ($recentOpportunities as $opp)
+                                @php
+                                    $pivot = $opp->programs->firstWhere('id', $program->id)?->pivot;
+                                    $vstatus = $pivot->verification_status ?? 'menunggu';
+                                @endphp
+                                <tr class="hover:bg-slate-50/50">
+                                    <td class="px-4 py-3 max-w-xs font-semibold text-slate-900">
+                                        <p class="truncate">{{ $opp->title }}</p>
+                                        <span class="text-2xs font-normal text-slate-500">{{ $opp->company->name }}</span>
+                                    </td>
+                                    <td class="px-4 py-3 max-w-xs">
+                                        <span class="font-mono text-2xs text-slate-700 truncate block">
+                                            {{ $opp->source_note ?? 'Tidak ada surat' }}
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-3 text-2xs">
+                                        {{ $opp->application_deadline->format('d M Y') }}
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        @if ($vstatus === 'disetujui')
+                                            <span class="px-2 py-0.5 rounded text-2xs font-bold bg-emerald-100 text-emerald-800">Disetujui</span>
+                                        @elseif ($vstatus === 'ditolak')
+                                            <span class="px-2 py-0.5 rounded text-2xs font-bold bg-rose-100 text-rose-800">Ditolak</span>
+                                        @else
+                                            <span class="px-2 py-0.5 rounded text-2xs font-bold bg-amber-100 text-amber-900">Menunggu</span>
+                                        @endif
+                                    </td>
+                                    <td class="px-4 py-3 text-right whitespace-nowrap">
+                                        <a href="{{ route('admin-prodi.verifikasi.show', $opp->id) }}" class="text-indigo-600 hover:text-indigo-900 font-semibold text-xs">
+                                            Tinjau &rarr;
+                                        </a>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            @else
+                <p class="text-xs text-slate-500 italic">Belum ada peluang magang yang terdaftar untuk program studi ini.</p>
+            @endif
         </div>
 
         <!-- Modul Admin Prodi yang Akan Datang -->

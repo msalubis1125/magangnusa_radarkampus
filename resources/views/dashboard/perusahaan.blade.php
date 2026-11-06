@@ -25,22 +25,114 @@
             </div>
 
             <!-- Kartu Metrik Perusahaan -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-8 pt-6 border-t border-slate-100">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-slate-100">
                 <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
-                    <p class="text-xs text-slate-500 font-medium">Status Kerja Sama Kemitraan</p>
-                    <p class="text-sm font-bold text-emerald-600 mt-1 capitalize">{{ $company?->partnership_status ?? 'Terverifikasi' }}</p>
+                    <p class="text-xs text-slate-500 font-medium">Lowongan Diterbitkan</p>
+                    <p class="text-2xl font-bold text-indigo-600 mt-0.5">{{ $totalCount }}</p>
                 </div>
                 <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
-                    <p class="text-xs text-slate-500 font-medium">Kontak Person Resmi</p>
-                    <p class="text-sm font-bold text-slate-800 mt-1">{{ $company?->contact_person ?? 'Budi Santoso' }}</p>
+                    <p class="text-xs text-slate-500 font-medium">Lowongan Aktif</p>
+                    <p class="text-2xl font-bold text-emerald-600 mt-0.5">{{ $activeCount }}</p>
                 </div>
-                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 col-span-2 sm:col-span-1">
-                    <p class="text-xs text-slate-500 font-medium">Situs Resmi Perusahaan</p>
-                    <a href="{{ $company?->website ?? '#' }}" target="_blank" class="text-xs font-semibold text-indigo-600 hover:underline mt-1 block truncate">
-                        {{ $company?->website ?? 'https://tekno-nusantara.example.id' }}
-                    </a>
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                    <p class="text-xs text-slate-500 font-medium">Status Kemitraan Kampus</p>
+                    <p class="text-sm font-bold text-slate-800 mt-1 capitalize">{{ $company?->partnership_status ?? 'Terverifikasi' }}</p>
+                </div>
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                    <p class="text-xs text-slate-500 font-medium">Penanggung Jawab</p>
+                    <p class="text-xs font-bold text-slate-800 mt-1 truncate">{{ $company?->contact_person ?? '-' }}</p>
                 </div>
             </div>
+        </div>
+
+        <!-- Tabel Manajemen Lowongan Perusahaan -->
+        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs mb-8">
+            <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-6">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">Daftar Lowongan Magang Perusahaan</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Kelola lowongan, kuota, tenggat, dan pantau status verifikasi program studi.</p>
+                </div>
+                <a href="{{ route('perusahaan.peluang.create') }}" 
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs shadow-xs transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    </svg>
+                    <span>Terbitkan Lowongan Baru</span>
+                </a>
+            </div>
+
+            @if ($opportunities->count() > 0)
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs text-slate-600">
+                        <thead class="bg-slate-50 text-slate-700 text-2xs uppercase border-b border-slate-200">
+                            <tr>
+                                <th class="px-4 py-3">Posisi Magang</th>
+                                <th class="px-4 py-3">Mode & Kuota</th>
+                                <th class="px-4 py-3">Batas Waktu</th>
+                                <th class="px-4 py-3">Status Lowongan</th>
+                                <th class="px-4 py-3">Verifikasi Prodi</th>
+                                <th class="px-4 py-3 text-right">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            @foreach ($opportunities as $opp)
+                                <tr class="hover:bg-slate-50/50">
+                                    <td class="px-4 py-3 font-semibold text-slate-900 max-w-xs">
+                                        <div class="truncate" title="{{ $opp->title }}">{{ $opp->title }}</div>
+                                        <span class="text-2xs text-slate-400 font-mono">{{ $opp->source_note ?? 'Tanpa nomor surat' }}</span>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <span>{{ $opp->work_mode_label }}</span>
+                                        <span class="text-2xs text-slate-400 block">{{ $opp->quota }} orang</span>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <span class="{{ $opp->is_deadline_passed ? 'text-rose-600 font-bold' : 'text-slate-800' }}">
+                                            {{ $opp->application_deadline->format('d M Y') }}
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        @if ($opp->status === 'aktif')
+                                            <span class="px-2 py-0.5 rounded text-2xs font-semibold bg-emerald-100 text-emerald-800">Aktif</span>
+                                        @else
+                                            <span class="px-2 py-0.5 rounded text-2xs font-semibold bg-slate-100 text-slate-700">Ditutup</span>
+                                        @endif
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <div class="space-y-1">
+                                            @foreach ($opp->programs as $prog)
+                                                @php
+                                                    $vstatus = $prog->pivot->verification_status ?? 'menunggu';
+                                                @endphp
+                                                <div class="flex items-center gap-1.5 text-2xs">
+                                                    <span class="font-medium text-slate-700">{{ $prog->code ?? $prog->name }}:</span>
+                                                    @if ($vstatus === 'disetujui')
+                                                        <span class="px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 font-semibold">Disetujui</span>
+                                                    @elseif ($vstatus === 'ditolak')
+                                                        <span class="px-1.5 py-0.2 rounded bg-rose-100 text-rose-800 font-semibold">Ditolak</span>
+                                                    @else
+                                                        <span class="px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 font-semibold">Menunggu</span>
+                                                    @endif
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-3 text-right whitespace-nowrap space-x-2">
+                                        <a href="{{ route('peluang.show', $opp->id) }}" target="_blank" class="text-indigo-600 hover:text-indigo-900 font-semibold">Lihat</a>
+                                        <a href="{{ route('perusahaan.peluang.edit', $opp->id) }}" class="text-slate-600 hover:text-slate-900 font-semibold">Edit</a>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            @else
+                <div class="p-8 text-center bg-slate-50 rounded-xl border border-slate-200">
+                    <p class="text-xs text-slate-500 mb-3">Belum ada lowongan magang yang diterbitkan oleh perusahaan Anda.</p>
+                    <a href="{{ route('perusahaan.peluang.create') }}" class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-xs font-semibold">
+                        Buat Lowongan Pertama
+                    </a>
+                </div>
+            @endif
         </div>
 
         <!-- Ruang Lingkup Wewenang Perusahaan -->

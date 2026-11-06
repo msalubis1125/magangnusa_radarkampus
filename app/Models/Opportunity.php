@@ -55,7 +55,15 @@ class Opportunity extends Model
 
     public function programs(): BelongsToMany
     {
-        return $this->belongsToMany(Program::class, 'opportunity_programs')->withTimestamps();
+        return $this->belongsToMany(Program::class, 'opportunity_programs')
+            ->withPivot([
+                'verification_status',
+                'verified_by_user_id',
+                'verification_notes',
+                'verified_at',
+                'academic_credits',
+            ])
+            ->withTimestamps();
     }
 
     public function employerRequirements(): HasMany

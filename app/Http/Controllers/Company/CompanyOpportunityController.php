@@ -1,0 +1,208 @@
+<?php
+
+namespace App\Http\Controllers\Company;
+
+use App\Http\Controllers\Controller;
+use App\Models\Opportunity;
+use App\Models\Program;
+use App\Models\User;
+use App\Services\AuditService;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Illuminate\View\View;
+
+class CompanyOpportunityController extends Controller
+{
+    /**
+     * Ambil perusahaan aktif yang dinaungi oleh user perusahaan.
+     */
+    protected function getActiveCompany(User $user)
+    {
+        $membership = $user->memberships()
+            ->where('role', User::ROLE_PERUSAHAAN)
+            ->where('status', 'active')
+            ->first();
+
+        if (! $membership || ! $membership->company) {
+            abort(403, 'Akses Ditolak: Anda tidak terdaftar sebagai perwakilan perusahaan aktif.');
+        }
+
+        return $membership->company;
+    }
+
+    /**
+     * Tampilkan formulir pembuatan lowongan baru.
+     */
+    public function create(Request $request): View
+    {
+        $company = $this->getActiveCompany($request->user());
+        $programs = Program::with('institution')->where('is_active', true)->get();
+
+        return view('perusahaan.opportunities.create', [
+            'company' => $company,
+            'programs' => $programs,
+        ]);
+    }
+
+    /**
+     * Simpan peluang magang baru.
+     */
+    public function store(Request $request): RedirectResponse
+    {
+        $company = $this->getActiveCompany($request->user());
+
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'description' => ['required', 'string'],
+            'work_mode' => ['required', 'in:wfo,wfh,hybrid'],
+            'location' => ['required', 'string', 'max:255'],
+            'quota' => ['required', 'integer', 'min:1', 'max:100'],
+            'application_deadline' => ['required', 'date', 'after_or_equal:today'],
+            'official_application_url' => ['required', 'url', 'max:500'],
+            'contact_email' => ['nullable', 'email'],
+            'source_note' => ['nullable', 'string', 'max:500'],
+            'program_ids' => ['required', 'array', 'min:1'],
+            'program_ids.*' => ['exists:programs,id'],
+            'requirements' => ['nullable', 'array'],
+            'requirements.*.title' => ['required_with:requirements', 'string', 'max:255'],
+            'requirements.*.description' => ['nullable', 'string'],
+            'requirements.*.is_mandatory' => ['nullable', 'boolean'],
+        ]);
+
+        $baseSlug = Str::slug($validated['title']);
+        $slug = $baseSlug . '-' . Str::random(5);
+
+        $opportunity = Opportunity::create([
+            'company_id' => $company->id,
+            'title' => $validated['title'],
+            'slug' => $slug,
+            'description' => $validated['description'],
+            'work_mode' => $validated['work_mode'],
+            'location' => $validated['location'],
+            'quota' => $validated['quota'],
+            'application_deadline' => $validated['application_deadline'],
+            'official_application_url' => $validated['official_application_url'],
+            'contact_email' => $validated['contact_email'] ?? $company->contact_email,
+            'source_note' => $validated['source_note'],
+            'status' => Opportunity::STATUS_ACTIVE,
+            'is_simulation' => true,
+        ]);
+
+        // Hubungkan ke program studi target dengan status verifikasi default: menunggu
+        $syncData = [];
+        foreach ($validated['program_ids'] as $pid) {
+            $syncData[$pid] = [
+                'verification_status' => 'menunggu',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ];
+        }
+        $opportunity->programs()->sync($syncData);
+
+        // Simpan persyaratan kualifikasi perusahaan
+        if (! empty($validated['requirements'])) {
+            foreach ($validated['requirements'] as $req) {
+                if (! empty($req['title'])) {
+                    $opportunity->employerRequirements()->create([
+                        'title' => $req['title'],
+                        'description' => $req['description'] ?? null,
+                        'is_mandatory' => isset($req['is_mandatory']) && $req['is_mandatory'] == '1',
+                    ]);
+                }
+            }
+        }
+
+        AuditService::log(
+            'create_opportunity',
+            $opportunity,
+            "Perusahaan {$company->name} mendaftarkan lowongan baru: {$opportunity->title}",
+            ['opportunity_id' => $opportunity->id, 'company_id' => $company->id]
+        );
+
+        return redirect()->route('perusahaan.dashboard')->with('status', 'Peluang magang berhasil diterbitkan dan masuk ke antrean verifikasi prodi.');
+    }
+
+    /**
+     * Tampilkan formulir edit peluang.
+     */
+    public function edit(int $id, Request $request): View
+    {
+        $company = $this->getActiveCompany($request->user());
+        $opportunity = Opportunity::with(['employerRequirements', 'programs'])->findOrFail($id);
+
+        if ($opportunity->company_id !== $company->id) {
+            abort(403, 'Akses Ditolak: Anda hanya diperbolehkan mengelola peluang milik perusahaan Anda sendiri.');
+        }
+
+        $programs = Program::with('institution')->where('is_active', true)->get();
+
+        return view('perusahaan.opportunities.edit', [
+            'company' => $company,
+            'opportunity' => $opportunity,
+            'programs' => $programs,
+        ]);
+    }
+
+    /**
+     * Perbarui lowongan magang.
+     */
+    public function update(Request $request, int $id): RedirectResponse
+    {
+        $company = $this->getActiveCompany($request->user());
+        $opportunity = Opportunity::findOrFail($id);
+
+        if ($opportunity->company_id !== $company->id) {
+            abort(403, 'Akses Ditolak: Anda hanya diperbolehkan mengelola peluang milik perusahaan Anda sendiri.');
+        }
+
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'description' => ['required', 'string'],
+            'work_mode' => ['required', 'in:wfo,wfh,hybrid'],
+            'location' => ['required', 'string', 'max:255'],
+            'quota' => ['required', 'integer', 'min:1', 'max:100'],
+            'application_deadline' => ['required', 'date'],
+            'official_application_url' => ['required', 'url', 'max:500'],
+            'contact_email' => ['nullable', 'email'],
+            'source_note' => ['nullable', 'string', 'max:500'],
+            'status' => ['required', 'in:aktif,ditutup'],
+            'program_ids' => ['required', 'array', 'min:1'],
+            'program_ids.*' => ['exists:programs,id'],
+        ]);
+
+        $opportunity->update([
+            'title' => $validated['title'],
+            'description' => $validated['description'],
+            'work_mode' => $validated['work_mode'],
+            'location' => $validated['location'],
+            'quota' => $validated['quota'],
+            'application_deadline' => $validated['application_deadline'],
+            'official_application_url' => $validated['official_application_url'],
+            'contact_email' => $validated['contact_email'] ?? $company->contact_email,
+            'source_note' => $validated['source_note'],
+            'status' => $validated['status'],
+        ]);
+
+        // Sesuai aturan spesifikasi: mengedit peluang mencabut status verifikasi lama ke 'menunggu'
+        $syncData = [];
+        foreach ($validated['program_ids'] as $pid) {
+            $syncData[$pid] = [
+                'verification_status' => 'menunggu',
+                'verified_by_user_id' => null,
+                'verified_at' => null,
+                'verification_notes' => 'Diperbarui oleh perusahaan mitra, memerlukan peninjauan ulang prodi.',
+            ];
+        }
+        $opportunity->programs()->sync($syncData);
+
+        AuditService::log(
+            'update_opportunity',
+            $opportunity,
+            "Perusahaan {$company->name} memperbarui data lowongan: {$opportunity->title}",
+            ['opportunity_id' => $opportunity->id]
+        );
+
+        return redirect()->route('perusahaan.dashboard')->with('status', 'Peluang magang berhasil diperbarui. Status verifikasi prodi dialihkan ke antrean peninjauan ulang.');
+    }
+}

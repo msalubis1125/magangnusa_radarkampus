@@ -86,6 +86,66 @@
             </div>
         </div>
 
+        <!-- Rekam Jejak Audit Trail (Section 8 Spesifikasi) -->
+        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs mb-8">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">Rekam Jejak Audit Sistem (Audit Trail)</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Merekam setiap tindakan pengesahan, penolakan, dan pembuatan lowongan oleh peran berwenang.</p>
+                </div>
+                <span class="text-xs font-mono bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">
+                    Total: {{ $totalAuditLogs }} aktivitas
+                </span>
+            </div>
+
+            @if ($recentAuditLogs->count() > 0)
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs text-slate-600">
+                        <thead class="bg-slate-50 text-slate-700 text-2xs uppercase border-b border-slate-200">
+                            <tr>
+                                <th class="px-4 py-3">Waktu</th>
+                                <th class="px-4 py-3">Pengguna & Peran</th>
+                                <th class="px-4 py-3">Tindakan (Action)</th>
+                                <th class="px-4 py-3">Keterangan Aktivitas</th>
+                                <th class="px-4 py-3">IP Address</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            @foreach ($recentAuditLogs as $log)
+                                <tr class="hover:bg-slate-50/50">
+                                    <td class="px-4 py-3 whitespace-nowrap text-2xs font-mono text-slate-400">
+                                        {{ $log->created_at->format('d M Y H:i:s') }}
+                                    </td>
+                                    <td class="px-4 py-3 font-semibold text-slate-900">
+                                        <p>{{ $log->user?->name ?? 'Sistem Otomatis' }}</p>
+                                        <span class="text-2xs font-normal text-slate-500">{{ $log->user?->role_label ?? '-' }}</span>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <span class="inline-block px-2 py-0.5 rounded text-2xs font-mono font-bold
+                                            @if(str_contains($log->action, 'verify')) bg-emerald-100 text-emerald-800
+                                            @elseif(str_contains($log->action, 'reject')) bg-rose-100 text-rose-800
+                                            @else bg-blue-100 text-blue-800 @endif">
+                                            {{ $log->action }}
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-3 text-slate-700 max-w-md">
+                                        {{ $log->description }}
+                                    </td>
+                                    <td class="px-4 py-3 font-mono text-2xs text-slate-400">
+                                        {{ $log->ip_address ?? '127.0.0.1' }}
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            @else
+                <div class="p-6 text-center text-xs text-slate-500 bg-slate-50 rounded-xl border border-slate-200">
+                    Belum ada aktivitas audit yang terekam. Aktivitas verifikasi oleh admin prodi dan pembuatan peluang oleh perusahaan akan otomatis dicatat di sini.
+                </div>
+            @endif
+        </div>
+
         <div class="p-4 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-800">
             <strong>Batas Akses Wewenang Admin Sistem:</strong> Mengelola organisasi, akun, konfigurasi, dan audit teknis; tidak mengubah aturan akademik atas nama program studi (harus melalui verifikasi Admin Prodi).
         </div>

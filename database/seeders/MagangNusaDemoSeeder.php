@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\AuditLog;
 use App\Models\Company;
 use App\Models\EmployerRequirement;
 use App\Models\Institution;
@@ -236,7 +237,22 @@ class MagangNusaDemoSeeder extends Seeder
                 'is_simulation' => true,
             ]
         );
-        $oppBackend->programs()->sync([$prodiSI->id, $prodiTIF->id]);
+        $oppBackend->programs()->sync([
+            $prodiSI->id => [
+                'verification_status' => 'disetujui',
+                'verified_by_user_id' => $userAdminProdi->id,
+                'verification_notes' => 'Disetujui untuk profil kompetensi Rekayasa Perangkat Lunak Prodi SI UIN Suska.',
+                'verified_at' => now()->subDays(3),
+                'academic_credits' => 20,
+            ],
+            $prodiTIF->id => [
+                'verification_status' => 'disetujui',
+                'verified_by_user_id' => null,
+                'verification_notes' => 'Disetujui bersama.',
+                'verified_at' => now()->subDays(3),
+                'academic_credits' => 20,
+            ],
+        ]);
 
         $oppBackend->employerRequirements()->delete();
         $oppBackend->employerRequirements()->createMany([
@@ -280,7 +296,15 @@ class MagangNusaDemoSeeder extends Seeder
                 'is_simulation' => true,
             ]
         );
-        $oppAnalyst->programs()->sync([$prodiSI->id]);
+        $oppAnalyst->programs()->sync([
+            $prodiSI->id => [
+                'verification_status' => 'menunggu',
+                'verified_by_user_id' => null,
+                'verification_notes' => null,
+                'verified_at' => null,
+                'academic_credits' => null,
+            ],
+        ]);
 
         $oppAnalyst->employerRequirements()->delete();
         $oppAnalyst->employerRequirements()->createMany([
@@ -319,7 +343,15 @@ class MagangNusaDemoSeeder extends Seeder
                 'is_simulation' => true,
             ]
         );
-        $oppData->programs()->sync([$prodiSI->id]);
+        $oppData->programs()->sync([
+            $prodiSI->id => [
+                'verification_status' => 'menunggu',
+                'verified_by_user_id' => null,
+                'verification_notes' => null,
+                'verified_at' => null,
+                'academic_credits' => null,
+            ],
+        ]);
 
         $oppData->employerRequirements()->delete();
         $oppData->employerRequirements()->createMany([
@@ -365,6 +397,42 @@ class MagangNusaDemoSeeder extends Seeder
             'title' => 'HTML, CSS, JS Modern',
             'description' => 'Pengalaman membangun halaman landing responsif.',
             'is_mandatory' => true,
+        ]);
+
+        // 6. Rekam Jejak Audit Trail Awal (Section 8 Spesifikasi)
+        AuditLog::truncate();
+
+        AuditLog::create([
+            'user_id' => $userPerusahaan->id,
+            'action' => 'create_opportunity',
+            'auditable_type' => Opportunity::class,
+            'auditable_id' => $oppBackend->id,
+            'description' => "PT Teknologi Nusantara Solusi mendaftarkan lowongan baru: {$oppBackend->title}",
+            'details' => ['quota' => 2, 'mode' => 'hybrid'],
+            'ip_address' => '127.0.0.1',
+            'created_at' => now()->subDays(4),
+        ]);
+
+        AuditLog::create([
+            'user_id' => $userAdminProdi->id,
+            'action' => 'verify_opportunity',
+            'auditable_type' => Opportunity::class,
+            'auditable_id' => $oppBackend->id,
+            'description' => "Admin Prodi SI UIN Suska menyetujui peluang: {$oppBackend->title} (20 SKS)",
+            'details' => ['academic_credits' => 20, 'status' => 'disetujui'],
+            'ip_address' => '127.0.0.1',
+            'created_at' => now()->subDays(3),
+        ]);
+
+        AuditLog::create([
+            'user_id' => $userPerusahaan->id,
+            'action' => 'create_opportunity',
+            'auditable_type' => Opportunity::class,
+            'auditable_id' => $oppAnalyst->id,
+            'description' => "PT Teknologi Nusantara Solusi mendaftarkan lowongan baru: {$oppAnalyst->title}",
+            'details' => ['quota' => 3, 'mode' => 'wfo'],
+            'ip_address' => '127.0.0.1',
+            'created_at' => now()->subDays(1),
         ]);
     }
 }

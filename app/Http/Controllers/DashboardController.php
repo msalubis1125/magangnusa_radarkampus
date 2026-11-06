@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AuditLog;
 use App\Models\Company;
 use App\Models\Institution;
 use App\Models\Membership;
+use App\Models\Opportunity;
 use App\Models\Program;
 use App\Models\StudentProfile;
 use App\Models\User;
@@ -48,12 +50,42 @@ class DashboardController extends Controller
             ? StudentProfile::where('program_id', $program->id)->count()
             : 0;
 
+        // Antrean verifikasi lowongan untuk prodi ini
+        $pendingVerificationCount = 0;
+        $approvedCount = 0;
+        $recentOpportunities = collect();
+
+        if ($program) {
+            $pendingVerificationCount = Opportunity::whereHas('programs', function ($q) use ($program) {
+                $q->where('programs.id', $program->id)
+                  ->where('opportunity_programs.verification_status', 'menunggu');
+            })->count();
+
+            $approvedCount = Opportunity::whereHas('programs', function ($q) use ($program) {
+                $q->where('programs.id', $program->id)
+                  ->where('opportunity_programs.verification_status', 'disetujui');
+            })->count();
+
+            $recentOpportunities = Opportunity::with(['company', 'programs' => function ($q) use ($program) {
+                $q->where('programs.id', $program->id);
+            }])
+            ->whereHas('programs', function ($q) use ($program) {
+                $q->where('programs.id', $program->id);
+            })
+            ->latest()
+            ->take(5)
+            ->get();
+        }
+
         return view('dashboard.admin-prodi', [
             'user' => $user,
             'membership' => $membership,
             'program' => $program,
             'institution' => $institution,
             'studentCount' => $studentCount,
+            'pendingVerificationCount' => $pendingVerificationCount,
+            'approvedCount' => $approvedCount,
+            'recentOpportunities' => $recentOpportunities,
         ]);
     }
 
@@ -73,10 +105,23 @@ class DashboardController extends Controller
 
         $company = $membership?->company;
 
+        $opportunities = $company 
+            ? Opportunity::with('programs')
+                ->where('company_id', $company->id)
+                ->latest()
+                ->get()
+            : collect();
+
+        $activeCount = $opportunities->where('status', 'aktif')->count();
+        $totalCount = $opportunities->count();
+
         return view('dashboard.perusahaan', [
             'user' => $user,
             'membership' => $membership,
             'company' => $company,
+            'opportunities' => $opportunities,
+            'activeCount' => $activeCount,
+            'totalCount' => $totalCount,
         ]);
     }
 
@@ -92,8 +137,10 @@ class DashboardController extends Controller
         $totalPrograms = Program::count();
         $totalCompanies = Company::count();
         $totalStudents = StudentProfile::count();
+        $totalAuditLogs = AuditLog::count();
 
         $recentUsers = User::latest()->take(5)->get();
+        $recentAuditLogs = AuditLog::with('user')->latest()->take(8)->get();
 
         return view('dashboard.admin-sistem', [
             'user' => $user,
@@ -102,7 +149,9 @@ class DashboardController extends Controller
             'totalPrograms' => $totalPrograms,
             'totalCompanies' => $totalCompanies,
             'totalStudents' => $totalStudents,
+            'totalAuditLogs' => $totalAuditLogs,
             'recentUsers' => $recentUsers,
+            'recentAuditLogs' => $recentAuditLogs,
         ]);
     }
 }

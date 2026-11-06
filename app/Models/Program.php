@@ -46,6 +46,14 @@ class Program extends Model
 
     public function opportunities(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
     {
-        return $this->belongsToMany(Opportunity::class, 'opportunity_programs')->withTimestamps();
+        return $this->belongsToMany(Opportunity::class, 'opportunity_programs')
+            ->withPivot([
+                'verification_status',
+                'verified_by_user_id',
+                'verification_notes',
+                'verified_at',
+                'academic_credits',
+            ])
+            ->withTimestamps();
     }
 }

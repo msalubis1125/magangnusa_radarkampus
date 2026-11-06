@@ -1,4 +1,4 @@
-# MAGANGNUSA — Fondasi Aplikasi & Katalog Publik (Irisan 0 & 1)
+# MAGANGNUSA — Fondasi, Katalog Publik & Ruang Admin (Irisan 0, 1, & 2)
 
 Platform Jalur Pengalaman Industri Mahasiswa.  
 Pilot: **Program Studi Sistem Informasi, Universitas Islam Negeri Sultan Syarif Kasim Riau**.  
@@ -25,19 +25,29 @@ Aplikasi dibangun menggunakan **Laravel 13, Blade, Livewire 4, dan Tailwind CSS 
    - Komponen reaktif Livewire untuk pencarian kata kunci secara instan (judul posisi, teknologi, nama perusahaan).
    - Filter mode kerja (Semua, Hybrid, WFO, WFH) dan filter program studi (Sistem Informasi, Teknik Informatika).
    - Filter cepat status kerja sama mitra (`Terverifikasi` vs `Belum Diketahui`).
-2. **Pemisahan Status Transparan (Section 4 Spesifikasi):**
+2. **Pemisahan Status Transparan:**
    - Setiap kartu lowongan memisahkan status kerja sama institusi dari status lowongan itu sendiri.
 3. **Halaman Detail Lowongan (`/peluang/{id}`):**
    - Rincian deskripsi, kualifikasi perusahaan (`employer_requirements`), nomor surat sumber pengumuman resmi, dan batas tanggal penutupan.
    - Tautan langsung ke kanal pendaftaran resmi perusahaan.
    - Teaser pendeteksi profil mahasiswa menuju **Eligibility Lens** (Irisan 3).
-4. **Data Demo Sintetis Lowongan Pilot:**
-   - Junior Backend Developer (PHP & Laravel) — PT Teknologi Nusantara Solusi
-   - System Analyst & Business Process Intern — PT Teknologi Nusantara Solusi
-   - Data Analyst & Business Intelligence Intern — PT Data Rekayasa Digital
-   - Fullstack Web Developer Intern (Status Ditutup untuk uji riwayat)
-5. **Pengujian Otomatis (Automated Tests):**
-   - **15 tests, 78 assertions (100% lolos)** mencakup pengujian autentikasi, otorisasi server 403, pencarian Livewire, dan halaman detail lowongan.
+
+#### Irisan 2 — Ruang Admin & Alur Verifikasi
+1. **Manajemen Lowongan Perusahaan (`/perusahaan/peluang/baru` & edit):**
+   - Perusahaan mitra dapat mendaftarkan lowongan baru lengkap dengan kuota, mode kerja, tenggat, tautan resmi, dan bukti surat kerja sama.
+   - Pembatasan server ketat: Perusahaan **hanya dapat mengelola lowongan miliknya sendiri** (akses lowongan perusahaan lain dicegah dengan HTTP 403 Forbidden).
+   - Aturan integritas: Mengedit lowongan yang telah diverifikasi akan otomatis mencabut status lama dan mengembalikannya ke antrean verifikasi prodi.
+2. **Antrean Verifikasi Admin Prodi SI (`/admin-prodi/verifikasi`):**
+   - Admin prodi meninjau lowongan mitra yang menargetkan mahasiswa Sistem Informasi UIN Suska Riau.
+   - Filter status: *Semua*, *Menunggu Verifikasi*, *Disetujui*, *Ditolak*.
+   - Aksi pengesahan: Formulir persetujuan dengan penetapan ekuivalensi SKS (default: 20 SKS) dan catatan akademik.
+   - Aksi penolakan: Formulir penolakan dengan kewajiban mengisi alasan resmi penolakan.
+   - Pembatasan server: Admin prodi hanya dapat memverifikasi lowongan yang menargetkan prodinya sendiri.
+3. **Rekam Jejak Audit Sistem (Audit Trail):**
+   - Tabel `audit_logs` merekam seluruh aksi penting (`create_opportunity`, `update_opportunity`, `verify_opportunity`, `reject_opportunity`) lengkap dengan aktor pengguna, waktu, dan IP address.
+   - Panel audit trail dapat dipantau langsung di Dashboard Admin Sistem.
+4. **Pengujian Otomatis (Automated Tests):**
+   - **20 tests, 104 assertions (100% lolos)** mencakup pengujian autentikasi, otorisasi server 403, pencarian Livewire, manipulasi lowongan perusahaan, antrean verifikasi prodi, dan audit trail.
 
 ---
 
