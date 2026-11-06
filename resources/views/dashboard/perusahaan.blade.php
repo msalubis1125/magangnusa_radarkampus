@@ -20,7 +20,11 @@
                 <div class="p-4 bg-purple-50/70 border border-purple-200 rounded-xl text-left sm:text-right">
                     <p class="text-xs text-purple-800 font-medium">Perusahaan Mitra Terkait (Server Scope)</p>
                     <p class="font-bold text-slate-900 text-sm mt-0.5">{{ $company?->name ?? 'PT Teknologi Nusantara Solusi' }}</p>
-                    <p class="text-xs text-slate-600">{{ $company?->industry ?? 'Teknologi Informasi & Perangkat Lunak' }}</p>
+                    <p class="text-xs text-slate-600 mb-2">{{ $company?->industry ?? 'Teknologi Informasi & Perangkat Lunak' }}</p>
+                    <a href="{{ route('perusahaan.profil.edit') }}" 
+                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-purple-300 bg-white hover:bg-purple-100 text-purple-900 text-3xs font-bold transition">
+                        ⚙️ Atur Profil & Kebijakan
+                    </a>
                 </div>
             </div>
 

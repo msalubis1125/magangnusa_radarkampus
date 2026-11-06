@@ -32,6 +32,45 @@ class CompanyOpportunityController extends Controller
     }
 
     /**
+     * Tampilkan seluruh daftar lowongan milik perusahaan.
+     */
+    public function index(Request $request): View
+    {
+        $company = $this->getActiveCompany($request->user());
+
+        $query = Opportunity::with(['programs.institution'])
+            ->withCount('applicationLogs')
+            ->where('company_id', $company->id);
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        if ($request->filled('q')) {
+            $q = $request->q;
+            $query->where(function ($sub) use ($q) {
+                $sub->where('title', 'like', "%{$q}%")
+                    ->orWhere('location', 'like', "%{$q}%");
+            });
+        }
+
+        $opportunities = $query->latest()->paginate(10)->withQueryString();
+
+        $stats = [
+            'total' => Opportunity::where('company_id', $company->id)->count(),
+            'active' => Opportunity::where('company_id', $company->id)->where('status', 'aktif')->count(),
+            'closed' => Opportunity::where('company_id', $company->id)->where('status', 'tutup')->count(),
+            'all_majors' => Opportunity::where('company_id', $company->id)->where('is_all_majors', true)->count(),
+        ];
+
+        return view('perusahaan.opportunities.index', [
+            'company' => $company,
+            'opportunities' => $opportunities,
+            'stats' => $stats,
+        ]);
+    }
+
+    /**
      * Tampilkan formulir pembuatan lowongan baru.
      */
     public function create(Request $request): View
@@ -223,5 +262,49 @@ class CompanyOpportunityController extends Controller
         );
 
         return redirect()->route('perusahaan.dashboard')->with('status', 'Peluang magang berhasil diperbarui. Status verifikasi prodi dialihkan ke antrean peninjauan ulang.');
+    }
+
+    /**
+     * Buka / tutup status lowongan magang dengan cepat.
+     */
+    public function toggleStatus(Request $request, int $id): RedirectResponse
+    {
+        $company = $this->getActiveCompany($request->user());
+        $opportunity = Opportunity::where('company_id', $company->id)->findOrFail($id);
+
+        $newStatus = $opportunity->status === 'aktif' ? 'tutup' : 'aktif';
+        $opportunity->update(['status' => $newStatus]);
+
+        AuditService::log(
+            'toggle_opportunity_status',
+            $opportunity,
+            "Perusahaan {$company->name} mengubah status lowongan {$opportunity->title} menjadi: {$newStatus}",
+            ['opportunity_id' => $opportunity->id, 'new_status' => $newStatus]
+        );
+
+        $label = $newStatus === 'aktif' ? 'diaktifkan kembali' : 'berhasil ditutup';
+        return back()->with('status', "Status lowongan \"{$opportunity->title}\" {$label}.");
+    }
+
+    /**
+     * Hapus lowongan magang.
+     */
+    public function destroy(Request $request, int $id): RedirectResponse
+    {
+        $company = $this->getActiveCompany($request->user());
+        $opportunity = Opportunity::where('company_id', $company->id)->findOrFail($id);
+        $title = $opportunity->title;
+
+        $opportunity->delete();
+
+        AuditService::log(
+            'delete_opportunity',
+            $company,
+            "Perusahaan {$company->name} menghapus lowongan magang: {$title}",
+            ['deleted_title' => $title]
+        );
+
+        return redirect()->route('perusahaan.peluang.index')
+            ->with('status', "Lowongan \"{$title}\" berhasil dihapus.");
     }
 }

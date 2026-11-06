@@ -23,6 +23,10 @@ class Company extends Model
         'latitude',
         'longitude',
         'city',
+        'address',
+        'default_work_mode',
+        'work_hours_per_week',
+        'selection_method',
         'contact_person',
         'contact_email',
         'contact_phone',
@@ -34,6 +38,7 @@ class Company extends Model
         return [
             'latitude' => 'float',
             'longitude' => 'float',
+            'work_hours_per_week' => 'integer',
             'is_simulation' => 'boolean',
         ];
     }
