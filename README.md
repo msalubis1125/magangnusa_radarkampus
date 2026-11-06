@@ -46,15 +46,29 @@ Irisan 0 menyediakan fondasi teknis dan arsitektur aplikasi menggunakan **Larave
 
 ## 3. Panduan Menjalankan Aplikasi Secara Lokal
 
-### Langkah 1: Buka Terminal PowerShell di Direktori Proyek
-```powershell
+### Cara Cepat Menjalankan Server:
+Cukup jalankan file batch yang telah disediakan:
+```cmd
+serve.bat
+```
+*(Atau klik ganda file `serve.bat` di File Explorer).*
+
+---
+
+### Cara Manual via Terminal:
+
+**Jika menggunakan Command Prompt (CMD):**
+```cmd
 cd "C:\Users\Sayyid Aly\.gemini\antigravity\scratch\magangnusa-laravel"
+set "PATH=C:\laragon\bin\php\php-8.3.30-Win32-vs16-x64;%PATH%"
+php artisan serve
 ```
 
-### Langkah 2: Pastikan PHP 8.3 Masuk ke PATH Sesi
-Jika perintah `php -v` belum terbaca di terminal Anda:
+**Jika menggunakan PowerShell:**
 ```powershell
+cd "C:\Users\Sayyid Aly\.gemini\antigravity\scratch\magangnusa-laravel"
 $env:PATH = "C:\laragon\bin\php\php-8.3.30-Win32-vs16-x64;$env:PATH"
+php artisan serve
 ```
 
 ### Langkah 3: Konfigurasi File Environment
