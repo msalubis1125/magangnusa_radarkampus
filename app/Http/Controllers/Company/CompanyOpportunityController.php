@@ -58,11 +58,12 @@ class CompanyOpportunityController extends Controller
             'work_mode' => ['required', 'in:wfo,wfh,hybrid'],
             'location' => ['required', 'string', 'max:255'],
             'quota' => ['required', 'integer', 'min:1', 'max:100'],
+            'is_all_majors' => ['nullable', 'boolean'],
             'application_deadline' => ['required', 'date', 'after_or_equal:today'],
             'official_application_url' => ['required', 'url', 'max:500'],
             'contact_email' => ['nullable', 'email'],
             'source_note' => ['nullable', 'string', 'max:500'],
-            'program_ids' => ['required', 'array', 'min:1'],
+            'program_ids' => ['required_without:is_all_majors', 'nullable', 'array'],
             'program_ids.*' => ['exists:programs,id'],
             'requirements' => ['nullable', 'array'],
             'requirements.*.title' => ['required_with:requirements', 'string', 'max:255'],
@@ -72,6 +73,7 @@ class CompanyOpportunityController extends Controller
 
         $baseSlug = Str::slug($validated['title']);
         $slug = $baseSlug . '-' . Str::random(5);
+        $isAllMajors = $request->boolean('is_all_majors');
 
         $opportunity = Opportunity::create([
             'company_id' => $company->id,
@@ -81,6 +83,7 @@ class CompanyOpportunityController extends Controller
             'work_mode' => $validated['work_mode'],
             'location' => $validated['location'],
             'quota' => $validated['quota'],
+            'is_all_majors' => $isAllMajors,
             'application_deadline' => $validated['application_deadline'],
             'official_application_url' => $validated['official_application_url'],
             'contact_email' => $validated['contact_email'] ?? $company->contact_email,
@@ -89,14 +92,16 @@ class CompanyOpportunityController extends Controller
             'is_simulation' => true,
         ]);
 
-        // Hubungkan ke program studi target dengan status verifikasi default: menunggu
+        // Hubungkan ke program studi target jika dipilih
         $syncData = [];
-        foreach ($validated['program_ids'] as $pid) {
-            $syncData[$pid] = [
-                'verification_status' => 'menunggu',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ];
+        if (! empty($validated['program_ids'])) {
+            foreach ($validated['program_ids'] as $pid) {
+                $syncData[$pid] = [
+                    'verification_status' => 'menunggu',
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ];
+            }
         }
         $opportunity->programs()->sync($syncData);
 
@@ -162,14 +167,17 @@ class CompanyOpportunityController extends Controller
             'work_mode' => ['required', 'in:wfo,wfh,hybrid'],
             'location' => ['required', 'string', 'max:255'],
             'quota' => ['required', 'integer', 'min:1', 'max:100'],
+            'is_all_majors' => ['nullable', 'boolean'],
             'application_deadline' => ['required', 'date'],
             'official_application_url' => ['required', 'url', 'max:500'],
             'contact_email' => ['nullable', 'email'],
             'source_note' => ['nullable', 'string', 'max:500'],
             'status' => ['required', 'in:aktif,ditutup'],
-            'program_ids' => ['required', 'array', 'min:1'],
+            'program_ids' => ['required_without:is_all_majors', 'nullable', 'array'],
             'program_ids.*' => ['exists:programs,id'],
         ]);
+
+        $isAllMajors = $request->boolean('is_all_majors');
 
         $opportunity->update([
             'title' => $validated['title'],
@@ -177,6 +185,7 @@ class CompanyOpportunityController extends Controller
             'work_mode' => $validated['work_mode'],
             'location' => $validated['location'],
             'quota' => $validated['quota'],
+            'is_all_majors' => $isAllMajors,
             'application_deadline' => $validated['application_deadline'],
             'official_application_url' => $validated['official_application_url'],
             'contact_email' => $validated['contact_email'] ?? $company->contact_email,
@@ -186,13 +195,15 @@ class CompanyOpportunityController extends Controller
 
         // Sesuai aturan spesifikasi: mengedit peluang mencabut status verifikasi lama ke 'menunggu'
         $syncData = [];
-        foreach ($validated['program_ids'] as $pid) {
-            $syncData[$pid] = [
-                'verification_status' => 'menunggu',
-                'verified_by_user_id' => null,
-                'verified_at' => null,
-                'verification_notes' => 'Diperbarui oleh perusahaan mitra, memerlukan peninjauan ulang prodi.',
-            ];
+        if (! empty($validated['program_ids'])) {
+            foreach ($validated['program_ids'] as $pid) {
+                $syncData[$pid] = [
+                    'verification_status' => 'menunggu',
+                    'verified_by_user_id' => null,
+                    'verified_at' => null,
+                    'verification_notes' => 'Diperbarui oleh perusahaan mitra, memerlukan peninjauan ulang prodi.',
+                ];
+            }
         }
         $opportunity->programs()->sync($syncData);
 

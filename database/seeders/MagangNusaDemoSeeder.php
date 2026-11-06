@@ -124,6 +124,63 @@ class MagangNusaDemoSeeder extends Seeder
             ]
         );
 
+        // Program Studi Non-IT untuk Bukti Skala Nasional Multi-Jurusan
+        $prodiManajemen = Program::updateOrCreate(
+            [
+                'institution_id' => $itb->id,
+                'code' => 'MN-ITB',
+            ],
+            [
+                'name' => 'Manajemen Bisnis (S1) [DATA SIMULASI]',
+                'degree_level' => 'S1',
+                'faculty' => 'Sekolah Bisnis dan Manajemen (SBM)',
+                'is_active' => true,
+                'is_simulation' => true,
+            ]
+        );
+
+        $prodiDKV = Program::updateOrCreate(
+            [
+                'institution_id' => $itb->id,
+                'code' => 'DKV-ITB',
+            ],
+            [
+                'name' => 'Desain Komunikasi Visual (S1) [DATA SIMULASI]',
+                'degree_level' => 'S1',
+                'faculty' => 'Fakultas Seni Rupa dan Desain (FSRD)',
+                'is_active' => true,
+                'is_simulation' => true,
+            ]
+        );
+
+        $prodiIlkom = Program::updateOrCreate(
+            [
+                'institution_id' => $uinSuska->id,
+                'code' => 'ILKOM-UIN',
+            ],
+            [
+                'name' => 'Ilmu Komunikasi (S1) [DATA SIMULASI]',
+                'degree_level' => 'S1',
+                'faculty' => 'Fakultas Dakwah dan Komunikasi',
+                'is_active' => true,
+                'is_simulation' => true,
+            ]
+        );
+
+        $prodiAkuntansi = Program::updateOrCreate(
+            [
+                'institution_id' => $uinSuska->id,
+                'code' => 'AKT-UIN',
+            ],
+            [
+                'name' => 'Akuntansi (S1) [DATA SIMULASI]',
+                'degree_level' => 'S1',
+                'faculty' => 'Fakultas Ekonomi dan Ilmu Sosial',
+                'is_active' => true,
+                'is_simulation' => true,
+            ]
+        );
+
         // 3. Perusahaan Mitra
         $ptNusantara = Company::updateOrCreate(
             ['name' => 'PT Teknologi Nusantara Solusi [DATA SIMULASI]'],
@@ -667,6 +724,44 @@ class MagangNusaDemoSeeder extends Seeder
             ]
         );
         $oppClosed->programs()->sync([$prodiSI->id]);
+
+        // Lowongan 5: Terbuka untuk Semua Jurusan (Lintas Disiplin Nasional)
+        $oppGrowth = Opportunity::updateOrCreate(
+            ['slug' => 'product-operations-growth-intern-2026'],
+            [
+                'company_id' => $ptNusantara->id,
+                'title' => 'Product Operations & Digital Growth Intern (Semua Jurusan) [DATA SIMULASI]',
+                'description' => "Posisi magang strategis terbuka untuk seluruh mahasiswa tanpa memandang jurusan (Teknik, Ekonomi, Komunikasi, Ilmu Sosial, Desain, dll). Berperan menganalisis adopsi pengguna, menyusun materi komunikasi produk, serta berkolaborasi lintas tim dalam operasional ekosistem digital nasional.",
+                'work_mode' => Opportunity::WORK_MODE_HYBRID,
+                'location' => 'Jakarta / Bandung / Remote (Nasional)',
+                'quota' => 5,
+                'is_all_majors' => true,
+                'official_application_url' => 'https://careers.tekno-nusantara.example.id/internships/growth-all-majors-2026',
+                'status' => Opportunity::STATUS_ACTIVE,
+                'application_deadline' => now()->addDays(35)->toDateString(),
+                'source_note' => 'Program Magang Lintas Disiplin MBKM Nasional No. 89/MBKM/2026',
+                'contact_email' => 'growth.intern@tekno-nusantara.example.id',
+                'is_simulation' => true,
+            ]
+        );
+        $oppGrowth->employerRequirements()->delete();
+        $oppGrowth->employerRequirements()->createMany([
+            [
+                'title' => 'Komunikasi & Kolaborasi Antar-Tim',
+                'description' => 'Mampu menyampaikan gagasan secara jelas, menyusun laporan tertulis, dan bekerja sama secara proaktif.',
+                'is_mandatory' => true,
+            ],
+            [
+                'title' => 'Kreativitas & Portofolio Proyek',
+                'description' => 'Memiliki inisiatif pemecahan masalah serta portofolio kegiatan organisasi atau proyek akademik.',
+                'is_mandatory' => true,
+            ],
+            [
+                'title' => 'Familiaritas Alat Produktivitas Digital',
+                'description' => 'Terbiasa menggunakan spreadsheet (Excel/Google Sheets), tools presentasi, dan media kolaborasi.',
+                'is_mandatory' => false,
+            ],
+        ]);
 
         // 7. Reset data dinamis
         AuditLog::truncate();

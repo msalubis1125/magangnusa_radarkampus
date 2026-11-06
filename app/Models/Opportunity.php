@@ -31,6 +31,7 @@ class Opportunity extends Model
         'work_mode',
         'location',
         'quota',
+        'is_all_majors',
         'official_application_url',
         'status',
         'application_deadline',
@@ -43,6 +44,7 @@ class Opportunity extends Model
     {
         return [
             'quota' => 'integer',
+            'is_all_majors' => 'boolean',
             'application_deadline' => 'date',
             'is_simulation' => 'boolean',
         ];
@@ -121,7 +123,7 @@ class Opportunity extends Model
     }
 
     /**
-     * Scope: Filter berdasarkan program studi
+     * Scope: Filter berdasarkan program studi / jurusan (termasuk lowongan terbuka semua jurusan)
      */
     public function scopeForProgram(Builder $query, ?int $programId): Builder
     {
@@ -129,8 +131,11 @@ class Opportunity extends Model
             return $query;
         }
 
-        return $query->whereHas('programs', function ($q) use ($programId) {
-            $q->where('programs.id', $programId);
+        return $query->where(function ($q) use ($programId) {
+            $q->where('is_all_majors', true)
+              ->orWhereHas('programs', function ($progQ) use ($programId) {
+                  $progQ->where('programs.id', $programId);
+              });
         });
     }
 

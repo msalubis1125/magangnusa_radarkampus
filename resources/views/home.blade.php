@@ -182,14 +182,21 @@
 
                             <!-- Target Jurusan -->
                             <div class="flex flex-wrap gap-1">
-                                @php
-                                    $cardJurusans = $opp->programs->map(fn($p) => preg_replace('/\s*\[.*?\]/', '', $p->name))->unique();
-                                @endphp
-                                @foreach ($cardJurusans as $jName)
-                                    <span class="text-3xs font-bold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-100">
-                                        Jurusan {{ $jName }}
+                                @if ($opp->is_all_majors)
+                                    <span class="text-3xs font-extrabold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center gap-1">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                        <span>Terbuka Semua Jurusan</span>
                                     </span>
-                                @endforeach
+                                @else
+                                    @php
+                                        $cardJurusans = $opp->programs->map(fn($p) => preg_replace('/\s*\[.*?\]/', '', $p->name))->unique();
+                                    @endphp
+                                    @foreach ($cardJurusans as $jName)
+                                        <span class="text-3xs font-bold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-100">
+                                            Jurusan {{ $jName }}
+                                        </span>
+                                    @endforeach
+                                @endif
                             </div>
 
                             <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">

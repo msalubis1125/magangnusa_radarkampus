@@ -146,16 +146,23 @@
                         <div class="mt-4">
                             <p class="text-2xs text-slate-400 font-medium uppercase tracking-wider mb-1">Target Jurusan:</p>
                             <div class="flex flex-wrap gap-1">
-                                @php
-                                    $cardJurusans = $opp->programs->map(fn($p) => preg_replace('/\s*\[.*?\]/', '', $p->name))->unique();
-                                @endphp
-                                @forelse ($cardJurusans as $jName)
-                                    <span class="text-2xs font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-100">
-                                        Jurusan {{ $jName }}
+                                @if ($opp->is_all_majors)
+                                    <span class="text-2xs font-extrabold px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-300 flex items-center gap-1">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                        <span>Terbuka Semua Jurusan</span>
                                     </span>
-                                @empty
-                                    <span class="text-2xs text-slate-400">Semua Jurusan</span>
-                                @endforelse
+                                @else
+                                    @php
+                                        $cardJurusans = $opp->programs->map(fn($p) => preg_replace('/\s*\[.*?\]/', '', $p->name))->unique();
+                                    @endphp
+                                    @forelse ($cardJurusans as $jName)
+                                        <span class="text-2xs font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-100">
+                                            Jurusan {{ $jName }}
+                                        </span>
+                                    @empty
+                                        <span class="text-2xs text-slate-400">Semua Jurusan</span>
+                                    @endforelse
+                                @endif
                             </div>
                         </div>
 

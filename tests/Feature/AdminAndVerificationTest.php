@@ -186,4 +186,34 @@ class AdminAndVerificationTest extends TestCase
             ])
             ->assertStatus(403);
     }
+
+    /**
+     * Admin Perusahaan dapat menerbitkan lowongan magang terbuka untuk semua jurusan tanpa wajib memilih program studi spesifik.
+     */
+    public function test_company_admin_can_create_opportunity_open_for_all_majors(): void
+    {
+        $perusahaan = User::where('email', 'perusahaan@demo.magangnusa.id')->firstOrFail();
+
+        $response = $this->actingAs($perusahaan)->post('/perusahaan/peluang', [
+            'title' => 'Digital Brand Ambassador & Content Strategist Intern [DATA SIMULASI]',
+            'work_mode' => 'wfh',
+            'location' => 'Remote (Nasional)',
+            'quota' => 4,
+            'is_all_majors' => 1,
+            'application_deadline' => now()->addDays(25)->toDateString(),
+            'description' => 'Membangun kampanye digital dan konten media sosial. Terbuka bebas untuk seluruh jurusan.',
+            'official_application_url' => 'https://careers.tekno-nusantara.example.id/content-intern',
+            'source_note' => 'Inisiatif Program Magang MBKM Mandiri Terbuka',
+            'requirements' => [
+                ['title' => 'Kemampuan Komunikasi & Kreativitas', 'is_mandatory' => 1],
+            ],
+        ]);
+
+        $response->assertRedirect('/perusahaan/dashboard');
+        $this->assertDatabaseHas('opportunities', [
+            'title' => 'Digital Brand Ambassador & Content Strategist Intern [DATA SIMULASI]',
+            'is_all_majors' => 1,
+            'quota' => 4,
+        ]);
+    }
 }

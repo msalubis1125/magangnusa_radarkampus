@@ -95,4 +95,23 @@ class OpportunityCatalogTest extends TestCase
         $response->assertSee('Fulan Mahasiswa');
         $response->assertSee('12250110001');
     }
+
+    /**
+     * Peluang yang terbuka untuk semua jurusan memiliki badge inklusif dan muncul di filter jurusan apapun.
+     */
+    public function test_opportunity_open_to_all_majors_is_accessible_and_filterable(): void
+    {
+        $opportunity = Opportunity::where('slug', 'product-operations-growth-intern-2026')->firstOrFail();
+        $this->assertTrue($opportunity->is_all_majors);
+
+        // Akses halaman detail publik
+        $response = $this->get('/peluang/' . $opportunity->id);
+        $response->assertStatus(200);
+        $response->assertSee('Terbuka untuk Semua Jurusan (Nasional)');
+
+        // Akses via katalog livewire
+        Livewire::test(OpportunityCatalog::class)
+            ->assertSee('Product Operations & Digital Growth Intern')
+            ->assertSee('Terbuka Semua Jurusan');
+    }
 }

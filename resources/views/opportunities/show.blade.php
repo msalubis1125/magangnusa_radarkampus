@@ -87,19 +87,26 @@
 
                     <!-- Cakupan Jurusan Sasaran (Skala Nasional) -->
                     <div class="mt-6">
-                        <p class="text-xs font-bold text-slate-700 mb-2">Jurusan yang Ditargetkan (Terbuka Nasional):</p>
+                        <p class="text-xs font-bold text-slate-700 mb-2">Jurusan yang Ditargetkan oleh Mitra Industri:</p>
                         <div class="flex flex-wrap gap-2">
-                            @php
-                                $uniqueJurusan = $opportunity->programs->map(fn($p) => preg_replace('/\s*\[.*?\]/', '', $p->name))->unique();
-                            @endphp
-                            @forelse ($uniqueJurusan as $jurusanName)
-                                <div class="px-3.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-900 flex items-center gap-1.5 shadow-2xs">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
-                                    <span>Jurusan {{ $jurusanName }}</span>
+                            @if ($opportunity->is_all_majors)
+                                <div class="px-3.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-300 text-xs font-extrabold text-emerald-900 flex items-center gap-1.5 shadow-2xs">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                    <span>✨ Terbuka untuk Semua Jurusan (Nasional)</span>
                                 </div>
-                            @empty
-                                <span class="text-xs text-slate-500">Terbuka untuk semua Jurusan secara Nasional</span>
-                            @endforelse
+                            @else
+                                @php
+                                    $uniqueJurusan = $opportunity->programs->map(fn($p) => preg_replace('/\s*\[.*?\]/', '', $p->name))->unique();
+                                @endphp
+                                @forelse ($uniqueJurusan as $jurusanName)
+                                    <div class="px-3.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-900 flex items-center gap-1.5 shadow-2xs">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
+                                        <span>Jurusan {{ $jurusanName }}</span>
+                                    </div>
+                                @empty
+                                    <span class="text-xs text-slate-500">Terbuka untuk semua Jurusan secara Nasional</span>
+                                @endforelse
+                            @endif
                         </div>
                     </div>
 

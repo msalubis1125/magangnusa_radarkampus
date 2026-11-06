@@ -100,24 +100,43 @@
                 </div>
 
                 <!-- Target Jurusan Sasaran (Nasional) -->
-                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
-                    <label class="block text-xs font-bold text-slate-900 mb-1">Target Jurusan Sasaran <span class="text-rose-500">*</span></label>
-                    <p class="text-2xs text-slate-500 mb-3">Pilihlah Jurusan yang memenuhi kriteria lowongan ini (berlaku secara nasional):</p>
-                    <div class="grid sm:grid-cols-2 gap-3">
-                        @php
-                            $selectedPrograms = $opportunity->programs->pluck('id')->toArray();
-                        @endphp
-                        @foreach ($programs as $prog)
-                            <label class="flex items-start gap-2.5 p-3 rounded-lg bg-white border border-slate-200 hover:border-indigo-300 cursor-pointer text-xs">
-                                <input type="checkbox" name="program_ids[]" value="{{ $prog->id }}" 
-                                    {{ in_array($prog->id, old('program_ids', $selectedPrograms)) ? 'checked' : '' }}
-                                    class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 mt-0.5">
-                                <div>
-                                    <span class="font-bold text-slate-900 block">Jurusan {{ str_replace(' [DATA SIMULASI]', '', $prog->name) }}</span>
-                                    <span class="text-3xs text-indigo-600 font-medium">Rumpun {{ $prog->faculty ?? 'Keteknikan & Komputasi' }}</span>
-                                </div>
-                            </label>
-                        @endforeach
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200" x-data="{ isAllMajors: {{ old('is_all_majors', $opportunity->is_all_majors ? 1 : 0) ? 'true' : 'false' }} }">
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="block text-xs font-bold text-slate-900">Target Jurusan Sasaran <span class="text-rose-500">*</span></label>
+                        <span class="text-3xs font-semibold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">Skala Nasional</span>
+                    </div>
+                    <p class="text-2xs text-slate-500 mb-3">Tentukan apakah lowongan ini terbuka untuk seluruh jurusan atau memerlukan jurusan spesifik:</p>
+
+                    <!-- Kartu Sakelar Terbuka untuk Semua Jurusan -->
+                    <div class="mb-4 p-3.5 rounded-xl border-2 transition" :class="isAllMajors ? 'bg-emerald-50 border-emerald-400' : 'bg-white border-slate-200'">
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" name="is_all_majors" value="1" x-model="isAllMajors"
+                                class="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+                            <div>
+                                <span class="font-extrabold text-xs text-slate-900 block">✨ Terbuka untuk Semua Jurusan (Nasional)</span>
+                                <span class="text-2xs text-slate-500 block">Centang jika posisi ini terbuka untuk seluruh disiplin ilmu mahasiswa tanpa memandang jurusannya.</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div x-show="!isAllMajors" x-transition>
+                        <p class="text-2xs font-semibold text-slate-700 mb-2">Pilih Satu atau Beberapa Jurusan Spesifik yang Dibutuhkan:</p>
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            @php
+                                $selectedPrograms = $opportunity->programs->pluck('id')->toArray();
+                            @endphp
+                            @foreach ($programs as $prog)
+                                <label class="flex items-start gap-2.5 p-3 rounded-lg bg-white border border-slate-200 hover:border-indigo-300 cursor-pointer text-xs">
+                                    <input type="checkbox" name="program_ids[]" value="{{ $prog->id }}" 
+                                        {{ in_array($prog->id, old('program_ids', $selectedPrograms)) ? 'checked' : '' }}
+                                        class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 mt-0.5">
+                                    <div>
+                                        <span class="font-bold text-slate-900 block">Jurusan {{ str_replace(' [DATA SIMULASI]', '', $prog->name) }}</span>
+                                        <span class="text-3xs text-indigo-600 font-medium">Rumpun {{ $prog->faculty ?? 'Keteknikan & Komputasi' }}</span>
+                                    </div>
+                                </label>
+                            @endforeach
+                        </div>
                     </div>
                 </div>
 
