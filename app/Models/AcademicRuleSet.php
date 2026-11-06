@@ -47,4 +47,24 @@ class AcademicRuleSet extends Model
     {
         return $this->hasMany(AcademicRule::class);
     }
+
+    public function getStatusLabelAttribute(): string
+    {
+        return match ($this->status) {
+            self::STATUS_APPROVED => 'Disahkan & Aktif',
+            self::STATUS_DRAFT => 'Draf AI (Menunggu Persetujuan)',
+            self::STATUS_EXPIRED => 'Kedaluwarsa / Arsip',
+            default => ucfirst($this->status),
+        };
+    }
+
+    public function getStatusBadgeClassAttribute(): string
+    {
+        return match ($this->status) {
+            self::STATUS_APPROVED => 'bg-emerald-50 text-emerald-700 border-emerald-300',
+            self::STATUS_DRAFT => 'bg-amber-50 text-amber-700 border-amber-300',
+            self::STATUS_EXPIRED => 'bg-slate-100 text-slate-600 border-slate-300',
+            default => 'bg-slate-100 text-slate-700 border-slate-300',
+        };
+    }
 }

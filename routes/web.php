@@ -56,6 +56,13 @@ Route::middleware(['auth', 'role:admin_prodi'])->prefix('admin-prodi')->name('ad
     Route::get('/aturan', [AdminProdiRuleController::class, 'index'])->name('aturan.index');
     Route::get('/aturan/baru', [AdminProdiRuleController::class, 'create'])->name('aturan.create');
     Route::post('/aturan', [AdminProdiRuleController::class, 'store'])->name('aturan.store');
+
+    // Irisan 5: Gemini AI Adapter Ekstraksi Regulasi & Human-in-the-Loop Review
+    Route::get('/aturan/ekstrak-ai', [AdminProdiRuleController::class, 'createWithAi'])->name('aturan.create-ai');
+    Route::post('/aturan/ekstrak-ai', [AdminProdiRuleController::class, 'extractAi'])->name('aturan.extract-ai');
+    Route::get('/aturan/draf/{id}', [AdminProdiRuleController::class, 'reviewDraft'])->name('aturan.review-draft');
+    Route::post('/aturan/draf/{id}/sahkan', [AdminProdiRuleController::class, 'approveDraft'])->name('aturan.approve-draft');
+    Route::delete('/aturan/draf/{id}', [AdminProdiRuleController::class, 'rejectDraft'])->name('aturan.reject-draft');
 });
 
 // 3. Modul Perusahaan / Mitra Industri

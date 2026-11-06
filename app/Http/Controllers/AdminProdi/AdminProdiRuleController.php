@@ -7,8 +7,10 @@ use App\Models\AcademicRule;
 use App\Models\AcademicRuleSet;
 use App\Models\User;
 use App\Services\AuditService;
+use App\Services\GeminiRuleExtractorService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class AdminProdiRuleController extends Controller
@@ -36,19 +38,35 @@ class AdminProdiRuleController extends Controller
     public function index(Request $request): View
     {
         $program = $this->getActiveProgram($request->user());
-        $ruleSets = AcademicRuleSet::with(['rules', 'approvedBy'])
+        
+        $activeRuleSet = AcademicRuleSet::with(['rules', 'approvedBy'])
             ->where('program_id', $program->id)
+            ->where('status', AcademicRuleSet::STATUS_APPROVED)
+            ->latest('effective_date')
+            ->first();
+
+        $draftRuleSets = AcademicRuleSet::with(['rules', 'approvedBy'])
+            ->where('program_id', $program->id)
+            ->where('status', AcademicRuleSet::STATUS_DRAFT)
+            ->latest('updated_at')
+            ->get();
+
+        $historyRuleSets = AcademicRuleSet::with(['rules', 'approvedBy'])
+            ->where('program_id', $program->id)
+            ->where('status', AcademicRuleSet::STATUS_EXPIRED)
             ->latest('effective_date')
             ->get();
 
         return view('admin-prodi.rules.index', [
             'program' => $program,
-            'ruleSets' => $ruleSets,
+            'activeRuleSet' => $activeRuleSet,
+            'draftRuleSets' => $draftRuleSets,
+            'historyRuleSets' => $historyRuleSets,
         ]);
     }
 
     /**
-     * Tampilkan formulir penetapan versi aturan baru.
+     * Tampilkan formulir penetapan versi aturan baru (Manual).
      */
     public function create(Request $request): View
     {
@@ -60,7 +78,7 @@ class AdminProdiRuleController extends Controller
     }
 
     /**
-     * Simpan versi kumpulan aturan akademik baru.
+     * Simpan versi kumpulan aturan akademik baru secara manual.
      */
     public function store(Request $request): RedirectResponse
     {
@@ -139,5 +157,190 @@ class AdminProdiRuleController extends Controller
         );
 
         return redirect()->route('admin-prodi.aturan.index')->with('status', 'Aturan akademik versi baru berhasil disahkan dan aktif untuk evaluasi.');
+    }
+
+    /**
+     * Tampilkan formulir ekstraksi aturan menggunakan Gemini AI Adapter (Irisan 5).
+     */
+    public function createWithAi(Request $request): View
+    {
+        $program = $this->getActiveProgram($request->user());
+
+        return view('admin-prodi.rules.ai-extract', [
+            'program' => $program,
+        ]);
+    }
+
+    /**
+     * Proses ekstraksi aturan dari dokumen menjadi DRAF (Wajib review admin manusia).
+     */
+    public function extractAi(Request $request, GeminiRuleExtractorService $extractor): RedirectResponse
+    {
+        $program = $this->getActiveProgram($request->user());
+
+        $request->validate([
+            'source_text' => 'nullable|string|max:50000',
+            'document_file' => 'nullable|file|max:2048|mimes:txt,md',
+            'version_name' => 'nullable|string|max:50',
+        ]);
+
+        $text = $request->input('source_text');
+
+        if ($request->hasFile('document_file')) {
+            $fileContent = file_get_contents($request->file('document_file')->getRealPath());
+            $text = trim($fileContent . "\n\n" . ($text ?? ''));
+        }
+
+        if (empty(trim($text))) {
+            return back()->with('error', 'Silakan tempel teks dokumen pedoman atau unggah berkas teks panduan akademik.');
+        }
+
+        $result = $extractor->extractRulesFromText($text);
+
+        if (! $result['success'] || empty($result['rules'])) {
+            return back()->with('error', $result['error'] ?? 'Gagal mengekstrak kandidat aturan dari dokumen.');
+        }
+
+        // Simpan sebagai Rule Set berstatus DRAF (TIDAK BOLEH auto-publish!)
+        $version = $request->input('version_name') ?: $result['version_suggestion'];
+
+        $draftRuleSet = AcademicRuleSet::create([
+            'program_id' => $program->id,
+            'version' => $version,
+            'status' => AcademicRuleSet::STATUS_DRAFT,
+            'effective_date' => now()->toDateString(),
+            'approved_by_user_id' => null, // Explicitly null: Menunggu persetujuan manusia
+            'notes' => "Draf kandidat diekstrak melalui Gemini Adapter ({$result['source_type']}).\nRingkasan: {$result['summary']}\n\nSumber Dokumen:\n" . Str::limit($text, 3000),
+            'is_simulation' => true,
+        ]);
+
+        foreach ($result['rules'] as $ruleData) {
+            $draftRuleSet->rules()->create([
+                'rule_type' => $ruleData['rule_type'],
+                'label' => $ruleData['label'],
+                'operator' => $ruleData['operator'] ?? '>=',
+                'expected_value' => (string) $ruleData['expected_value'],
+                'is_mandatory' => $ruleData['is_mandatory'] ?? true,
+                'source_reference' => $ruleData['source_reference'] ?? 'Diekstrak dari teks pedoman',
+            ]);
+        }
+
+        AuditService::log(
+            'ai_rule_draft_extracted',
+            $draftRuleSet,
+            "Admin Prodi {$program->name} mengekstrak kandidat aturan akademik dari dokumen via Gemini Adapter [{$result['source_type']}]. Status: DRAF, menunggu persetujuan admin.",
+            [
+                'rule_count' => count($result['rules']),
+                'source_type' => $result['source_type'],
+            ]
+        );
+
+        return redirect()->route('admin-prodi.aturan.review-draft', $draftRuleSet->id)
+            ->with('status', 'Kandidat aturan berhasil diekstrak menjadi Draf. Silakan tinjau bukti sumber, sesuaikan nilai jika diperlukan, lalu sahkan.');
+    }
+
+    /**
+     * Tampilan perbandingan Draft-versus-Source (Human-in-the-Loop Review).
+     */
+    public function reviewDraft(int $id, Request $request): View
+    {
+        $program = $this->getActiveProgram($request->user());
+
+        $draft = AcademicRuleSet::with('rules')
+            ->where('program_id', $program->id)
+            ->where('status', AcademicRuleSet::STATUS_DRAFT)
+            ->findOrFail($id);
+
+        return view('admin-prodi.rules.review-draft', [
+            'program' => $program,
+            'draft' => $draft,
+        ]);
+    }
+
+    /**
+     * Sahkan Rule Set Draf menjadi Rule Set Aktif (Human Approval Gate).
+     */
+    public function approveDraft(int $id, Request $request): RedirectResponse
+    {
+        $program = $this->getActiveProgram($request->user());
+
+        $draft = AcademicRuleSet::with('rules')
+            ->where('program_id', $program->id)
+            ->where('status', AcademicRuleSet::STATUS_DRAFT)
+            ->findOrFail($id);
+
+        $validated = $request->validate([
+            'version' => 'required|string|max:50',
+            'effective_date' => 'required|date',
+            'notes' => 'nullable|string|max:1000',
+            'rules' => 'required|array',
+            'rules.*.expected_value' => 'required|string|max:50',
+            'rules.*.operator' => 'required|string|in:>=,<=,==,!=',
+            'rules.*.source_reference' => 'nullable|string|max:255',
+        ]);
+
+        // 1. Arsipkan versi aktif sebelumnya
+        AcademicRuleSet::where('program_id', $program->id)
+            ->where('status', AcademicRuleSet::STATUS_APPROVED)
+            ->update(['status' => AcademicRuleSet::STATUS_EXPIRED]);
+
+        // 2. Perbarui data masing-masing aturan yang dikoreksi admin
+        foreach ($validated['rules'] as $ruleId => $ruleInputs) {
+            $rule = $draft->rules()->find($ruleId);
+            if ($rule) {
+                $rule->update([
+                    'operator' => $ruleInputs['operator'],
+                    'expected_value' => $ruleInputs['expected_value'],
+                    'source_reference' => $ruleInputs['source_reference'] ?? $rule->source_reference,
+                ]);
+            }
+        }
+
+        // 3. Sahkan Rule Set
+        $draft->update([
+            'version' => $validated['version'],
+            'status' => AcademicRuleSet::STATUS_APPROVED,
+            'effective_date' => $validated['effective_date'],
+            'approved_by_user_id' => $request->user()->id,
+            'notes' => $validated['notes'] ?? $draft->notes,
+        ]);
+
+        AuditService::log(
+            'approve_rule_set',
+            $draft,
+            "Admin Prodi {$program->name} resmi mengesahkan Draf Aturan Akademik Versi {$draft->version} menjadi aturan aktif evaluasi.",
+            [
+                'approved_by' => $request->user()->name,
+                'version' => $draft->version,
+                'effective_date' => $draft->effective_date->format('Y-m-d'),
+            ]
+        );
+
+        return redirect()->route('admin-prodi.aturan.index')
+            ->with('status', "Draf aturan akademik versi {$draft->version} berhasil disahkan dan resmi menjadi aturan aktif!");
+    }
+
+    /**
+     * Batalkan / Hapus Draf Rule Set yang tidak disetujui.
+     */
+    public function rejectDraft(int $id, Request $request): RedirectResponse
+    {
+        $program = $this->getActiveProgram($request->user());
+
+        $draft = AcademicRuleSet::where('program_id', $program->id)
+            ->where('status', AcademicRuleSet::STATUS_DRAFT)
+            ->findOrFail($id);
+
+        $version = $draft->version;
+        $draft->delete();
+
+        AuditService::log(
+            'reject_rule_draft',
+            $program,
+            "Admin Prodi {$program->name} membatalkan / menghapus Draf Aturan Akademik Versi {$version}."
+        );
+
+        return redirect()->route('admin-prodi.aturan.index')
+            ->with('status', "Draf aturan versi {$version} berhasil dibatalkan dan dihapus.");
     }
 }

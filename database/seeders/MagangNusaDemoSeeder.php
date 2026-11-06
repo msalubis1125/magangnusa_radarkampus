@@ -508,5 +508,63 @@ class MagangNusaDemoSeeder extends Seeder
             'ip_address' => '127.0.0.1',
             'created_at' => now()->subDays(1),
         ]);
+
+        // 8. Draf Aturan Akademik Hasil Ekstraksi Gemini AI (Irisan 5 - Human-in-the-Loop Showcase)
+        $draftAiSet = AcademicRuleSet::create([
+            'program_id' => $prodiSI->id,
+            'version' => 'Draf AI - MBKM SI UIN Suska 2026.2 [SIMULASI]',
+            'status' => AcademicRuleSet::STATUS_DRAFT,
+            'effective_date' => now()->toDateString(),
+            'approved_by_user_id' => null, // Wajib null sebelum disahkan manusia!
+            'notes' => "[DOKUMEN SIMULASI RESMI] BUKU PEDOMAN MBKM PRODI SI UIN SUSKA RIAU 2026\n\nPasal 4: Syarat Akademik Minimum\n1. Mahasiswa terdaftar sebagai mahasiswa aktif.\n2. Telah menempuh minimal semester 5.\n3. Telah lulus sekurang-kurangnya 85 SKS kumulatif.\n4. Memiliki Indeks Prestasi Kumulatif (IPK) minimal 3.20.",
+            'is_simulation' => true,
+        ]);
+
+        $draftAiSet->rules()->create([
+            'rule_type' => AcademicRule::TYPE_SKS_MIN,
+            'label' => 'SKS Kumulatif Lulus Minimal',
+            'operator' => '>=',
+            'expected_value' => '85',
+            'is_mandatory' => true,
+            'source_reference' => 'Buku Pedoman MBKM Bab 3 Pasal 4 ayat 3',
+        ]);
+
+        $draftAiSet->rules()->create([
+            'rule_type' => AcademicRule::TYPE_SEMESTER_MIN,
+            'label' => 'Semester Aktif Perkuliahan Minimal',
+            'operator' => '>=',
+            'expected_value' => '5',
+            'is_mandatory' => true,
+            'source_reference' => 'Buku Pedoman MBKM Bab 3 Pasal 4 ayat 2',
+        ]);
+
+        $draftAiSet->rules()->create([
+            'rule_type' => AcademicRule::TYPE_GPA_MIN,
+            'label' => 'Indeks Prestasi Kumulatif (IPK) Minimal',
+            'operator' => '>=',
+            'expected_value' => '3.20',
+            'is_mandatory' => true,
+            'source_reference' => 'Buku Pedoman MBKM Bab 3 Pasal 4 ayat 4',
+        ]);
+
+        $draftAiSet->rules()->create([
+            'rule_type' => AcademicRule::TYPE_ACADEMIC_STATUS,
+            'label' => 'Status Kemahasiswaan Aktif',
+            'operator' => '==',
+            'expected_value' => 'aktif',
+            'is_mandatory' => true,
+            'source_reference' => 'Buku Pedoman MBKM Bab 3 Pasal 4 ayat 1',
+        ]);
+
+        AuditLog::create([
+            'user_id' => $userAdminProdi->id,
+            'action' => 'ai_rule_draft_extracted',
+            'auditable_type' => AcademicRuleSet::class,
+            'auditable_id' => $draftAiSet->id,
+            'description' => "Gemini AI Adapter mengekstrak kandidat aturan dari naskah pedoman MBKM (Status: DRAF, menunggu persetujuan admin)",
+            'details' => ['rules_extracted' => 4, 'source_type' => 'gemini_adapter'],
+            'ip_address' => '127.0.0.1',
+            'created_at' => now()->subHours(2),
+        ]);
     }
 }
