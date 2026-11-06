@@ -127,6 +127,14 @@
                                         <span class="font-semibold text-slate-700">Catatan Mahasiswa:</span> {{ $log->notes }}
                                     </p>
                                 @endif
+                                @if ($log->partner_notes)
+                                    <p class="text-xs text-indigo-900 bg-indigo-50/70 p-2.5 rounded-lg border border-indigo-200 inline-block max-w-2xl">
+                                        <span class="font-bold text-indigo-950">Catatan/Wawancara Mitra:</span> {{ $log->partner_notes }}
+                                        @if ($log->interview_scheduled_at)
+                                            · <span class="font-semibold">Jadwal: {{ $log->interview_scheduled_at->format('d M Y H:i') }} WIB</span>
+                                        @endif
+                                    </p>
+                                @endif
                                 <div class="flex items-center gap-4 text-2xs text-slate-400">
                                     @if ($log->applied_at)
                                         <span>Tanggal Submit: <strong class="text-slate-600">{{ $log->applied_at->format('d M Y') }}</strong></span>
@@ -135,7 +143,18 @@
                                 </div>
                             </div>
 
-                            <div class="flex items-center gap-2 shrink-0">
+                            <div class="flex items-center gap-2 shrink-0 flex-wrap">
+                                @if ($log->status === \App\Models\ApplicationLog::STATUS_APPROVED_DOSEN && $log->verification_token)
+                                    <a href="{{ route('surat.tugas', $log->verification_token) }}" 
+                                        class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-xs">
+                                        <span>📄 Surat Tugas Resmi (E-Signature)</span>
+                                    </a>
+                                @elseif ($log->status === \App\Models\ApplicationLog::STATUS_DITERIMA && $log->verification_token)
+                                    <a href="{{ route('dosen.review', $log->verification_token) }}" 
+                                        class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-xs">
+                                        <span>Pengesahan Dosen Pembimbing &rarr;</span>
+                                    </a>
+                                @endif
                                 <a href="{{ route('peluang.show', $log->opportunity->id) }}" 
                                     class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">
                                     Detail / Ubah Status

@@ -1,0 +1,166 @@
+<x-app-layout title="Kelola Pelamar Magang — Perusahaan">
+    <div class="py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        
+        <!-- Header -->
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="px-2.5 py-0.5 rounded-full text-2xs font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                        {{ $company->name }}
+                    </span>
+                    <span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded">
+                        Mitra Resmi Kampus
+                    </span>
+                </div>
+                <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Daftar Pelamar Magang Masuk</h1>
+                <p class="text-xs text-slate-500 mt-1">
+                    Kelola seleksi kandidat mahasiswa ITB, jadwalkan wawancara, dan konfirmasi penerimaan magang industri.
+                </p>
+            </div>
+            <a href="{{ route('perusahaan.peluang.create') }}" 
+                class="px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-xs transition flex items-center gap-2 shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                </svg>
+                <span>Pasang Lowongan Baru</span>
+            </a>
+        </div>
+
+        <!-- 4 Kartu Metrik Ringkas -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                <span class="text-3xs font-bold uppercase tracking-wider text-slate-400 block">Total Pelamar</span>
+                <span class="text-2xl font-black text-slate-900 mt-1 block">{{ $stats['total'] }}</span>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                <span class="text-3xs font-bold uppercase tracking-wider text-slate-400 block">Perlu Ditinjau</span>
+                <span class="text-2xl font-black text-blue-600 mt-1 block">{{ $stats['diajukan'] }}</span>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                <span class="text-3xs font-bold uppercase tracking-wider text-slate-400 block">Tahap Wawancara</span>
+                <span class="text-2xl font-black text-purple-600 mt-1 block">{{ $stats['wawancara'] }}</span>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                <span class="text-3xs font-bold uppercase tracking-wider text-slate-400 block">Diterima / Resmi</span>
+                <span class="text-2xl font-black text-emerald-600 mt-1 block">{{ $stats['diterima'] }}</span>
+            </div>
+        </div>
+
+        <!-- Tabel Daftar Pelamar -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+                <h2 class="text-base font-bold text-slate-900">Kandidat Mahasiswa Pelamar</h2>
+                <span class="text-xs text-slate-500">{{ $applications->count() }} Berkas</span>
+            </div>
+
+            @if ($applications->isEmpty())
+                <div class="p-12 text-center">
+                    <p class="text-xs text-slate-500">Belum ada pelamar yang mengajukan berkas ke lowongan perusahaan Anda.</p>
+                </div>
+            @else
+                <div class="divide-y divide-slate-100">
+                    @foreach ($applications as $app)
+                        @php
+                            $mhs = $app->user;
+                            $profile = $mhs->studentProfile;
+                        @endphp
+                        <div class="p-6 hover:bg-slate-50/60 transition flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                            
+                            <!-- Profil Pelamar -->
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2.5 flex-wrap">
+                                    <span class="px-2.5 py-0.5 rounded-full text-2xs font-extrabold border {{ $app->status_badge_class }}">
+                                        {{ $app->status_label }}
+                                    </span>
+                                    <span class="text-2xs font-mono text-slate-400">ID: {{ $app->application_number ?? 'APP-' . $app->id }}</span>
+                                    @if ($app->verification_token)
+                                        <a href="{{ route('surat.tugas', $app->verification_token) }}" target="_blank"
+                                            class="text-3xs text-indigo-600 hover:underline font-semibold bg-indigo-50 px-2 py-0.5 rounded">
+                                            📄 Dokumen Magang
+                                        </a>
+                                    @endif
+                                </div>
+
+                                <div>
+                                    <h3 class="text-base font-extrabold text-slate-900">{{ $mhs->name }}</h3>
+                                    <p class="text-xs text-slate-600">
+                                        NIM: <strong class="font-mono text-slate-800">{{ $profile?->nim ?? '-' }}</strong> · 
+                                        <span>{{ $profile?->program?->name ?? 'Teknik Informatika (S1)' }}</span> · 
+                                        <span class="font-bold text-indigo-700">{{ $profile?->program?->institution?->name ?? 'Institut Teknologi Bandung' }}</span>
+                                    </p>
+                                </div>
+
+                                <!-- Ringkasan Kualifikasi Akademik Mahasiswa -->
+                                <div class="flex items-center gap-3 text-2xs text-slate-500 pt-1">
+                                    <span class="bg-slate-100 px-2 py-0.5 rounded font-medium">Semester {{ $profile?->semester ?? 5 }}</span>
+                                    <span class="bg-slate-100 px-2 py-0.5 rounded font-medium">{{ $profile?->sks_completed ?? 90 }} SKS Lulus</span>
+                                    <span class="bg-emerald-50 text-emerald-800 px-2 py-0.5 rounded font-bold">IPK {{ number_format($profile?->gpa ?? 3.4, 2) }}</span>
+                                    <span>Posisi: <strong class="text-slate-800">{{ $app->opportunity->title }}</strong></span>
+                                </div>
+
+                                @if ($app->partner_notes)
+                                    <p class="text-2xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-150 inline-block">
+                                        <strong class="text-slate-700">Catatan Seleksi:</strong> {{ $app->partner_notes }}
+                                    </p>
+                                @endif
+                            </div>
+
+                            <!-- Tombol Aksi Seleksi Mitra -->
+                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+                                
+                                @if ($app->status !== \App\Models\ApplicationLog::STATUS_DITERIMA && $app->status !== \App\Models\ApplicationLog::STATUS_APPROVED_DOSEN)
+                                    <!-- Aksi: Panggil Wawancara -->
+                                    <form action="{{ route('perusahaan.pelamar.update-status', $app->id) }}" method="POST">
+                                        @csrf
+                                        <input type="hidden" name="action" value="wawancara">
+                                        <input type="hidden" name="partner_notes" value="Kandidat lolos seleksi berkas awal dan diundang wawancara teknis.">
+                                        <button type="submit" 
+                                            class="w-full sm:w-auto px-4 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold text-xs border border-purple-200 transition">
+                                            Undang Wawancara
+                                        </button>
+                                    </form>
+
+                                    <!-- Aksi: Terima Mahasiswa -->
+                                    <form action="{{ route('perusahaan.pelamar.update-status', $app->id) }}" method="POST"
+                                        onsubmit="return confirm('Konfirmasi penerimaan magang mahasiswa ini? Sistem akan memicu audit jadwal AI dan meneruskan ke Dosen Pembimbing ITB.');">
+                                        @csrf
+                                        <input type="hidden" name="action" value="diterima">
+                                        <input type="hidden" name="partner_notes" value="Selamat! Anda resmi diterima magang di perusahaan kami.">
+                                        <button type="submit" 
+                                            class="w-full sm:w-auto px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-xs transition">
+                                            ✓ Terima Mahasiswa
+                                        </button>
+                                    </form>
+
+                                    <!-- Aksi: Tolak -->
+                                    <form action="{{ route('perusahaan.pelamar.update-status', $app->id) }}" method="POST"
+                                        onsubmit="return confirm('Apakah Anda yakin ingin menolak pelamar ini?');">
+                                        @csrf
+                                        <input type="hidden" name="action" value="ditolak">
+                                        <input type="hidden" name="partner_notes" value="Mohon maaf, kualifikasi belum memenuhi kuota lowongan ini.">
+                                        <button type="submit" 
+                                            class="w-full sm:w-auto px-3 py-2 rounded-xl text-rose-600 hover:bg-rose-50 font-semibold text-xs transition">
+                                            Tolak
+                                        </button>
+                                    </form>
+                                @else
+                                    <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-center">
+                                        <span class="text-xs font-extrabold text-emerald-800 block">Status: Diterima Resmi</span>
+                                        @if ($app->status === \App\Models\ApplicationLog::STATUS_APPROVED_DOSEN)
+                                            <span class="text-3xs text-emerald-700 font-bold mt-0.5 block">Disahkan Dosen ITB (Surat Terbit)</span>
+                                        @else
+                                            <span class="text-3xs text-amber-700 font-semibold mt-0.5 block">Menunggu Konfirmasi Dosen</span>
+                                        @endif
+                                    </div>
+                                @endif
+
+                            </div>
+
+                        </div>
+                    @endforeach
+                </div>
+            @endif
+        </div>
+
+    </div>
+</x-app-layout>

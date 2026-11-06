@@ -21,13 +21,26 @@ use Illuminate\Support\Facades\Hash;
 class MagangNusaDemoSeeder extends Seeder
 {
     /**
-     * Jalankan seed data simulasi berlabel untuk pilot awal MAGANGNUSA.
+     * Jalankan seed data simulasi berlabel untuk ekosistem magang ITB & pilot awal MAGANGNUSA.
      */
     public function run(): void
     {
         $password = Hash::make('password');
 
-        // 1. Institusi Pilot & Kampus Pembanding
+        // 1. Institusi Target Utama: Institut Teknologi Bandung (ITB)
+        $itb = Institution::updateOrCreate(
+            ['code' => 'ITB'],
+            [
+                'name' => 'Institut Teknologi Bandung [DATA SIMULASI]',
+                'type' => 'universitas',
+                'partnership_status' => Institution::STATUS_VERIFIED,
+                'address' => 'Jl. Ganesha No. 10, Lebak Siliwangi, Coblong, Kota Bandung, Jawa Barat 40132',
+                'website' => 'https://itb.ac.id',
+                'contact_email' => 'stei@itb.ac.id',
+                'is_simulation' => true,
+            ]
+        );
+
         $uinSuska = Institution::updateOrCreate(
             ['code' => 'UIN-SUSKA'],
             [
@@ -54,7 +67,35 @@ class MagangNusaDemoSeeder extends Seeder
             ]
         );
 
-        // 2. Program Studi Pilot (Sistem Informasi UIN Suska)
+        // 2. Program Studi STEI ITB & UIN Suska
+        $prodiIF_ITB = Program::updateOrCreate(
+            [
+                'institution_id' => $itb->id,
+                'code' => 'IF-ITB',
+            ],
+            [
+                'name' => 'Teknik Informatika (S1) [DATA SIMULASI]',
+                'degree_level' => 'S1',
+                'faculty' => 'Sekolah Teknik Elektro dan Informatika (STEI)',
+                'is_active' => true,
+                'is_simulation' => true,
+            ]
+        );
+
+        $prodiSTI_ITB = Program::updateOrCreate(
+            [
+                'institution_id' => $itb->id,
+                'code' => 'STI-ITB',
+            ],
+            [
+                'name' => 'Sistem dan Teknologi Informasi (S1) [DATA SIMULASI]',
+                'degree_level' => 'S1',
+                'faculty' => 'Sekolah Teknik Elektro dan Informatika (STEI)',
+                'is_active' => true,
+                'is_simulation' => true,
+            ]
+        );
+
         $prodiSI = Program::updateOrCreate(
             [
                 'institution_id' => $uinSuska->id,
@@ -83,12 +124,12 @@ class MagangNusaDemoSeeder extends Seeder
             ]
         );
 
-        // 3. Perusahaan Mitra Pilot
+        // 3. Perusahaan Mitra
         $ptNusantara = Company::updateOrCreate(
             ['name' => 'PT Teknologi Nusantara Solusi [DATA SIMULASI]'],
             [
                 'industry' => 'Teknologi Informasi & Perangkat Lunak',
-                'description' => 'Perusahaan pengembangan solusi digital enterprise dan sistem automasi industri.',
+                'description' => 'Perusahaan pengembangan solusi digital enterprise dan sistem automasi industri mitra resmi STEI ITB.',
                 'partnership_status' => Company::STATUS_VERIFIED,
                 'website' => 'https://tekno-nusantara.example.id',
                 'contact_person' => 'Budi Santoso',
@@ -112,9 +153,47 @@ class MagangNusaDemoSeeder extends Seeder
             ]
         );
 
-        // 4. Akun Demo Sintetis & Keanggotaan
+        // 4. Akun Pengguna ITB & Akun Demo
 
-        // A. Akun Mahasiswa
+        // A. Akun Mahasiswa ITB (NIM: 13521001)
+        $userMahasiswaITB = User::updateOrCreate(
+            ['email' => '13521001@mahasiswa.itb.ac.id'],
+            [
+                'name' => 'Ahmad Fauzan [DATA SIMULASI]',
+                'password' => $password,
+                'role' => User::ROLE_MAHASISWA,
+                'is_active' => true,
+                'phone' => '0812-7000-1351',
+            ]
+        );
+
+        Membership::updateOrCreate(
+            [
+                'user_id' => $userMahasiswaITB->id,
+                'role' => User::ROLE_MAHASISWA,
+            ],
+            [
+                'institution_id' => $itb->id,
+                'program_id' => $prodiIF_ITB->id,
+                'status' => Membership::STATUS_ACTIVE,
+            ]
+        );
+
+        StudentProfile::updateOrCreate(
+            ['user_id' => $userMahasiswaITB->id],
+            [
+                'program_id' => $prodiIF_ITB->id,
+                'nim' => '13521001',
+                'semester' => 5,
+                'sks_completed' => 94,
+                'gpa' => 3.65,
+                'academic_status' => 'aktif',
+                'notes' => 'Mahasiswa Teknik Informatika STEI ITB peminatan Software Engineering MBKM 20 SKS.',
+                'is_simulation' => true,
+            ]
+        );
+
+        // Akun Mahasiswa Legacy untuk kompatibilitas test lama
         $userMahasiswa = User::updateOrCreate(
             ['email' => 'mahasiswa@demo.magangnusa.id'],
             [
@@ -152,7 +231,54 @@ class MagangNusaDemoSeeder extends Seeder
             ]
         );
 
-        // B. Akun Admin Prodi
+        // B. Akun Dosen Pembimbing ITB
+        $userDosenITB = User::updateOrCreate(
+            ['email' => 'pembimbing@itb.ac.id'],
+            [
+                'name' => 'Dr. Eng. Dosen Pembimbing, S.T., M.T. [DATA SIMULASI]',
+                'password' => $password,
+                'role' => User::ROLE_DOSEN,
+                'is_active' => true,
+                'phone' => '0812-7000-1355',
+            ]
+        );
+
+        Membership::updateOrCreate(
+            [
+                'user_id' => $userDosenITB->id,
+                'role' => User::ROLE_DOSEN,
+            ],
+            [
+                'institution_id' => $itb->id,
+                'program_id' => $prodiIF_ITB->id,
+                'status' => Membership::STATUS_ACTIVE,
+            ]
+        );
+
+        // C. Akun Admin Prodi STEI ITB & Legacy
+        $userAdminProdiITB = User::updateOrCreate(
+            ['email' => 'prodi-stei@itb.ac.id'],
+            [
+                'name' => 'Koordinator Magang STEI ITB [DATA SIMULASI]',
+                'password' => $password,
+                'role' => User::ROLE_ADMIN_PRODI,
+                'is_active' => true,
+                'phone' => '0812-7000-1359',
+            ]
+        );
+
+        Membership::updateOrCreate(
+            [
+                'user_id' => $userAdminProdiITB->id,
+                'role' => User::ROLE_ADMIN_PRODI,
+            ],
+            [
+                'institution_id' => $itb->id,
+                'program_id' => $prodiIF_ITB->id,
+                'status' => Membership::STATUS_ACTIVE,
+            ]
+        );
+
         $userAdminProdi = User::updateOrCreate(
             ['email' => 'adminprodi@demo.magangnusa.id'],
             [
@@ -176,7 +302,145 @@ class MagangNusaDemoSeeder extends Seeder
             ]
         );
 
-        // Kumpulan Aturan Akademik Pilot untuk Prodi Sistem Informasi (Irisan 3)
+        // D. Akun Perusahaan (hr@tekno-nusantara.example.id & legacy)
+        $userPerusahaanITB = User::updateOrCreate(
+            ['email' => 'hr@tekno-nusantara.example.id'],
+            [
+                'name' => 'Budi Santoso (HR Lead) [DATA SIMULASI]',
+                'password' => $password,
+                'role' => User::ROLE_PERUSAHAAN,
+                'is_active' => true,
+                'phone' => '0812-7000-0003',
+            ]
+        );
+
+        Membership::updateOrCreate(
+            [
+                'user_id' => $userPerusahaanITB->id,
+                'role' => User::ROLE_PERUSAHAAN,
+            ],
+            [
+                'company_id' => $ptNusantara->id,
+                'status' => Membership::STATUS_ACTIVE,
+            ]
+        );
+
+        $userPerusahaan = User::updateOrCreate(
+            ['email' => 'perusahaan@demo.magangnusa.id'],
+            [
+                'name' => 'Budi Santoso (HR Lead Demo) [DATA SIMULASI]',
+                'password' => $password,
+                'role' => User::ROLE_PERUSAHAAN,
+                'is_active' => true,
+                'phone' => '0812-7000-0003',
+            ]
+        );
+
+        Membership::updateOrCreate(
+            [
+                'user_id' => $userPerusahaan->id,
+                'role' => User::ROLE_PERUSAHAAN,
+            ],
+            [
+                'company_id' => $ptNusantara->id,
+                'status' => Membership::STATUS_ACTIVE,
+            ]
+        );
+
+        // E. Akun Admin Sistem
+        $userAdminSistemITB = User::updateOrCreate(
+            ['email' => 'admin@itb.ac.id'],
+            [
+                'name' => 'Administrator MAGANGNUSA ITB [DATA SIMULASI]',
+                'password' => $password,
+                'role' => User::ROLE_ADMIN_SISTEM,
+                'is_active' => true,
+                'phone' => '0812-7000-0004',
+            ]
+        );
+
+        Membership::updateOrCreate(
+            [
+                'user_id' => $userAdminSistemITB->id,
+                'role' => User::ROLE_ADMIN_SISTEM,
+            ],
+            [
+                'status' => Membership::STATUS_ACTIVE,
+            ]
+        );
+
+        $userAdminSistem = User::updateOrCreate(
+            ['email' => 'admin@demo.magangnusa.id'],
+            [
+                'name' => 'Administrator Platform MAGANGNUSA [DATA SIMULASI]',
+                'password' => $password,
+                'role' => User::ROLE_ADMIN_SISTEM,
+                'is_active' => true,
+                'phone' => '0812-7000-0004',
+            ]
+        );
+
+        Membership::updateOrCreate(
+            [
+                'user_id' => $userAdminSistem->id,
+                'role' => User::ROLE_ADMIN_SISTEM,
+            ],
+            [
+                'status' => Membership::STATUS_ACTIVE,
+            ]
+        );
+
+        // 5. Aturan Akademik (Rule Sets) untuk STEI ITB & UIN Suska
+        $ruleSetITB = AcademicRuleSet::updateOrCreate(
+            [
+                'program_id' => $prodiIF_ITB->id,
+                'version' => '2026.1 - Kurikulum MBKM IF ITB',
+            ],
+            [
+                'status' => AcademicRuleSet::STATUS_APPROVED,
+                'effective_date' => '2026-01-01',
+                'approved_by_user_id' => $userAdminProdiITB->id,
+                'notes' => 'Aturan akademik kelayakan magang 20 SKS MBKM Program Studi Teknik Informatika STEI ITB.',
+                'is_simulation' => true,
+            ]
+        );
+
+        $ruleSetITB->rules()->delete();
+        $ruleSetITB->rules()->createMany([
+            [
+                'rule_type' => AcademicRule::TYPE_SKS_MIN,
+                'label' => 'SKS Kumulatif Lulus Minimal',
+                'operator' => '>=',
+                'expected_value' => '90',
+                'is_mandatory' => true,
+                'source_reference' => 'Buku Panduan Akademik STEI ITB 2026, Bab 4',
+            ],
+            [
+                'rule_type' => AcademicRule::TYPE_SEMESTER_MIN,
+                'label' => 'Semester Aktif Perkuliahan Minimal',
+                'operator' => '>=',
+                'expected_value' => '5',
+                'is_mandatory' => true,
+                'source_reference' => 'Buku Panduan Akademik STEI ITB 2026, Bab 4',
+            ],
+            [
+                'rule_type' => AcademicRule::TYPE_GPA_MIN,
+                'label' => 'Indeks Prestasi Kumulatif (IPK) Minimal',
+                'operator' => '>=',
+                'expected_value' => '3.00',
+                'is_mandatory' => true,
+                'source_reference' => 'Buku Panduan Akademik STEI ITB 2026, Bab 4',
+            ],
+            [
+                'rule_type' => AcademicRule::TYPE_ACADEMIC_STATUS,
+                'label' => 'Status Kemahasiswaan Aktif',
+                'operator' => '==',
+                'expected_value' => 'aktif',
+                'is_mandatory' => true,
+                'source_reference' => 'SIAKAD ITB',
+            ],
+        ]);
+
         $ruleSetSI = AcademicRuleSet::updateOrCreate(
             [
                 'program_id' => $prodiSI->id,
@@ -227,52 +491,7 @@ class MagangNusaDemoSeeder extends Seeder
             ],
         ]);
 
-        // C. Akun Perusahaan
-        $userPerusahaan = User::updateOrCreate(
-            ['email' => 'perusahaan@demo.magangnusa.id'],
-            [
-                'name' => 'Budi Santoso (HR Lead) [DATA SIMULASI]',
-                'password' => $password,
-                'role' => User::ROLE_PERUSAHAAN,
-                'is_active' => true,
-                'phone' => '0812-7000-0003',
-            ]
-        );
-
-        Membership::updateOrCreate(
-            [
-                'user_id' => $userPerusahaan->id,
-                'role' => User::ROLE_PERUSAHAAN,
-            ],
-            [
-                'company_id' => $ptNusantara->id,
-                'status' => Membership::STATUS_ACTIVE,
-            ]
-        );
-
-        // D. Akun Admin Sistem
-        $userAdminSistem = User::updateOrCreate(
-            ['email' => 'admin@demo.magangnusa.id'],
-            [
-                'name' => 'Administrator Platform MAGANGNUSA [DATA SIMULASI]',
-                'password' => $password,
-                'role' => User::ROLE_ADMIN_SISTEM,
-                'is_active' => true,
-                'phone' => '0812-7000-0004',
-            ]
-        );
-
-        Membership::updateOrCreate(
-            [
-                'user_id' => $userAdminSistem->id,
-                'role' => User::ROLE_ADMIN_SISTEM,
-            ],
-            [
-                'status' => Membership::STATUS_ACTIVE,
-            ]
-        );
-
-        // 5. Peluang Magang Sintetis & Persyaratan Perusahaan (Irisan 1)
+        // 6. Peluang Magang Sintetis
         
         // Lowongan 1: Backend Developer di PT Tekno Nusantara (Aktif, Terverifikasi, Hybrid)
         $oppBackend = Opportunity::updateOrCreate(
@@ -282,17 +501,31 @@ class MagangNusaDemoSeeder extends Seeder
                 'title' => 'Junior Backend Developer (PHP & Laravel) [DATA SIMULASI]',
                 'description' => "Bergabunglah dengan tim engineering kami untuk membangun servis backend skala enterprise. Anda akan terlibat dalam pembuatan modul REST API, optimasi query basis data relasional, dan integrasi modul pembayaran di bawah bimbingan Software Architect senior.",
                 'work_mode' => Opportunity::WORK_MODE_HYBRID,
-                'location' => 'Pekanbaru (Tuah Madani) & Remote',
+                'location' => 'Bandung (Dago) & Hybrid Remote',
                 'quota' => 2,
                 'official_application_url' => 'https://careers.tekno-nusantara.example.id/internships/backend-2026',
                 'status' => Opportunity::STATUS_ACTIVE,
                 'application_deadline' => now()->addDays(28)->toDateString(),
-                'source_note' => 'Surat Kerja Sama Kemitraan FST UIN Suska No. 042/FST/KS/2026',
+                'source_note' => 'Surat Kerja Sama Kemitraan FST UIN Suska & STEI ITB No. 042/IT1.C01/KS/2026',
                 'contact_email' => 'internship@tekno-nusantara.example.id',
                 'is_simulation' => true,
             ]
         );
         $oppBackend->programs()->sync([
+            $prodiIF_ITB->id => [
+                'verification_status' => 'disetujui',
+                'verified_by_user_id' => $userAdminProdiITB->id,
+                'verification_notes' => 'Disetujui untuk ekuivalensi 20 SKS MBKM STEI ITB.',
+                'verified_at' => now()->subDays(3),
+                'academic_credits' => 20,
+            ],
+            $prodiSTI_ITB->id => [
+                'verification_status' => 'disetujui',
+                'verified_by_user_id' => $userAdminProdiITB->id,
+                'verification_notes' => 'Disetujui untuk ekuivalensi 20 SKS MBKM STI ITB.',
+                'verified_at' => now()->subDays(3),
+                'academic_credits' => 20,
+            ],
             $prodiSI->id => [
                 'verification_status' => 'disetujui',
                 'verified_by_user_id' => $userAdminProdi->id,
@@ -341,17 +574,24 @@ class MagangNusaDemoSeeder extends Seeder
                 'title' => 'System Analyst & Business Process Intern [DATA SIMULASI]',
                 'description' => "Bertanggung jawab menjembatani kebutuhan proses bisnis stakeholder dan tim developer teknis. Peserta magang akan menyusun diagram alir proses (BPMN), use case UML, spesifikasi basis data, serta menyusun Software Requirements Specification (SRS).",
                 'work_mode' => Opportunity::WORK_MODE_WFO,
-                'location' => 'Pekanbaru (Kawasan Industri Riau)',
+                'location' => 'Bandung (Gedung Pasupati Tech)',
                 'quota' => 3,
                 'official_application_url' => 'https://careers.tekno-nusantara.example.id/internships/system-analyst-2026',
                 'status' => Opportunity::STATUS_ACTIVE,
                 'application_deadline' => now()->addDays(40)->toDateString(),
-                'source_note' => 'MoU Kerjasama Mitra Industri UIN Suska No. 11/MoU/2025',
+                'source_note' => 'MoU Kerjasama Kemitraan STEI ITB No. 11/MoU/ITB/2026',
                 'contact_email' => 'analyst.hiring@tekno-nusantara.example.id',
                 'is_simulation' => true,
             ]
         );
         $oppAnalyst->programs()->sync([
+            $prodiIF_ITB->id => [
+                'verification_status' => 'disetujui',
+                'verified_by_user_id' => $userAdminProdiITB->id,
+                'verification_notes' => 'Disetujui 20 SKS.',
+                'verified_at' => now()->subDays(2),
+                'academic_credits' => 20,
+            ],
             $prodiSI->id => [
                 'verification_status' => 'menunggu',
                 'verified_by_user_id' => null,
@@ -380,7 +620,7 @@ class MagangNusaDemoSeeder extends Seeder
             ],
         ]);
 
-        // Lowongan 3: Data Analyst di PT Data Rekayasa Digital (Aktif, Status Mitra: Belum Diketahui, WFH)
+        // Lowongan 3: Data Analyst di PT Data Rekayasa Digital
         $oppData = Opportunity::updateOrCreate(
             ['slug' => 'data-analyst-business-intelligence-intern-2026'],
             [
@@ -408,26 +648,7 @@ class MagangNusaDemoSeeder extends Seeder
             ],
         ]);
 
-        $oppData->employerRequirements()->delete();
-        $oppData->employerRequirements()->createMany([
-            [
-                'title' => 'SQL Analitik Menengah',
-                'description' => 'Mampu menggunakan aggregations, GROUP BY, subquery, dan Window Functions.',
-                'is_mandatory' => true,
-            ],
-            [
-                'title' => 'Dashboard Visualisasi Data',
-                'description' => 'Familiar dengan alat seperti PowerBI, Tableau, Google Looker Studio, atau Metabase.',
-                'is_mandatory' => true,
-            ],
-            [
-                'title' => 'Analisis Statistik Dasar',
-                'description' => 'Memahami metrik korelasi, mean/median, tren waktu, dan interpretasi grafik.',
-                'is_mandatory' => false,
-            ],
-        ]);
-
-        // Lowongan 4: Lowongan Ditutup (Status: Ditutup & Tenggat Kedaluwarsa)
+        // Lowongan 4: Lowongan Ditutup
         $oppClosed = Opportunity::updateOrCreate(
             ['slug' => 'fullstack-web-developer-intern-batch-1'],
             [
@@ -435,7 +656,7 @@ class MagangNusaDemoSeeder extends Seeder
                 'title' => 'Fullstack Web Developer Intern (Batch 1 Selesai) [DATA SIMULASI]',
                 'description' => "Program magang intensif batch 1 telah berakhir. Peluang ini dipertahankan di database sebagai arsip rekam jejak transparansi.",
                 'work_mode' => Opportunity::WORK_MODE_HYBRID,
-                'location' => 'Pekanbaru',
+                'location' => 'Bandung',
                 'quota' => 1,
                 'official_application_url' => 'https://careers.tekno-nusantara.example.id/archive/fullstack-batch-1',
                 'status' => Opportunity::STATUS_CLOSED,
@@ -447,19 +668,83 @@ class MagangNusaDemoSeeder extends Seeder
         );
         $oppClosed->programs()->sync([$prodiSI->id]);
 
-        $oppClosed->employerRequirements()->delete();
-        $oppClosed->employerRequirements()->create([
-            'title' => 'HTML, CSS, JS Modern',
-            'description' => 'Pengalaman membangun halaman landing responsif.',
-            'is_mandatory' => true,
-        ]);
-
-        // 6. Rekam Jejak Audit Trail Awal (Section 8 Spesifikasi)
+        // 7. Reset data dinamis
         AuditLog::truncate();
         SavedOpportunity::truncate();
         ApplicationLog::truncate();
 
-        // 7. Data Simulasi Simpanan & Log Lamaran Mahasiswa (Irisan 4)
+        // 8. Seeding Data Pelacakan & Ekosistem Magang ITB
+        
+        // A. Mahasiswa ITB - Lamaran 1 (STATUS: DISAHKAN DOSEN & SURAT TUGAS DIGITAL TERBIT)
+        $aiMilestonesSample = [
+            [
+                'phase' => 'Fase 1: Onboarding, Orientasi Arsitektur & Lingkungan Rekayasa',
+                'weeks' => 'Minggu 1-4',
+                'activities' => 'Pengenalan codebase repository GitLab enterprise, setup docker staging environment, code review standards, dan penguasaan domain bisnis sistem.',
+                'deliverables' => 'Laporan audit arsitektur sistem awal, setup local environment siap pakai, dan kelulusan modul keamanan data perusahaan.',
+            ],
+            [
+                'phase' => 'Fase 2: Implementasi Layanan Backend & Modul Basis Data',
+                'weeks' => 'Minggu 5-10',
+                'activities' => 'Pengembangan endpoint RESTful API terstandarisasi, migrasi skema tabel, indexing query kompleks, dan penulisan unit test otomatis.',
+                'deliverables' => '4 Service API baru terintegrasi, dokumentasi OpenAPI/Swagger, serta 85% code coverage PHPUnit.',
+            ],
+            [
+                'phase' => 'Fase 3: Integrasi Sistem Pihak Ketiga & Midterm Review MBKM',
+                'weeks' => 'Minggu 11-16',
+                'activities' => 'Integrasi gateway pembayaran dan webhook event-driven architecture, serta presentasi progres tengah semester ke Dosen Pembimbing ITB.',
+                'deliverables' => 'Modul integrasi pembayaran live staging dan draf Laporan Kemajuan Magang STEI ITB.',
+            ],
+            [
+                'phase' => 'Fase 4: Optimasi Performa, Stress Testing & Pipeline CI/CD',
+                'weeks' => 'Minggu 17-20',
+                'activities' => 'Caching Redis, query profiling, load testing dengan k6/JMeter, dan otomatisasi deployment pipeline.',
+                'deliverables' => 'Laporan uji beban performa dan throughput 500 RPS dengan latency di bawah 200ms.',
+            ],
+            [
+                'phase' => 'Fase 5: Final Handover, Diseminasi Ilmiah & Sidang Magang',
+                'weeks' => 'Minggu 21-24',
+                'activities' => 'Penyusunan dokumentasi teknis sistem lengkap, handover tugas ke tim internal, dan penyusunan naskah sidang magang 20 SKS.',
+                'deliverables' => 'Buku Laporan Akhir Magang Resmi STEI ITB dan lembar penilaian industri dari mentor lapangan.',
+            ],
+        ];
+
+        ApplicationLog::create([
+            'user_id' => $userMahasiswaITB->id,
+            'opportunity_id' => $oppBackend->id,
+            'status' => ApplicationLog::STATUS_APPROVED_DOSEN,
+            'applied_at' => now()->subDays(10),
+            'interview_scheduled_at' => now()->subDays(7),
+            'application_number' => 'ITB-APP-2611-A812',
+            'partner_notes' => 'Kandidat lulus interview teknis algoritma dan arsitektur database dengan nilai memuaskan A.',
+            'supervisor_id' => $userDosenITB->id,
+            'supervisor_approved_at' => now()->subDays(2),
+            'supervisor_notes' => 'Disetujui untuk ekuivalensi penuh 20 SKS MBKM Magang Industri STEI ITB.',
+            'verification_token' => 'itb-letter-sample-token-2026',
+            'official_letter_number' => 'No. 342/IT1.C01/PP/2026',
+            'schedule_ai_summary' => 'Jadwal 24 minggu terstruktur (960 jam) diselaraskan oleh Gemini AI Scheduler dengan beban 20 SKS MBKM STEI ITB dan kalender akademik semester ganjil.',
+            'schedule_milestones' => $aiMilestonesSample,
+            'notes' => 'Lamaran jalur resmi STEI ITB ke PT Teknologi Nusantara Solusi.',
+            'external_application_url' => $oppBackend->official_application_url,
+        ]);
+
+        // B. Mahasiswa ITB - Lamaran 2 (STATUS: DITERIMA MITRA, MENUNGGU PERSETUJUAN DOSEN)
+        ApplicationLog::create([
+            'user_id' => $userMahasiswaITB->id,
+            'opportunity_id' => $oppAnalyst->id,
+            'status' => ApplicationLog::STATUS_DITERIMA,
+            'applied_at' => now()->subDays(6),
+            'interview_scheduled_at' => now()->subDays(3),
+            'application_number' => 'ITB-APP-2611-B904',
+            'partner_notes' => 'Kandidat memenuhi kualifikasi pemodelan proses bisnis BPMN dan diagram UML.',
+            'verification_token' => 'itb-pending-dosen-token-2026',
+            'schedule_ai_summary' => 'Jadwal analisis sistem 24 minggu diaudit oleh Gemini AI Scheduler, siap ditinjau dosen pembimbing.',
+            'schedule_milestones' => $aiMilestonesSample,
+            'notes' => 'Pendaftaran magang analis sistem.',
+            'external_application_url' => $oppAnalyst->official_application_url,
+        ]);
+
+        // C. Legacy Mahasiswa Log & Simpanan
         SavedOpportunity::create([
             'user_id' => $userMahasiswa->id,
             'opportunity_id' => $oppAnalyst->id,
@@ -476,47 +761,14 @@ class MagangNusaDemoSeeder extends Seeder
             'external_application_url' => 'https://tekno-nusantara.example.id/karir/junior-backend-intern',
         ]);
 
-        AuditLog::create([
-            'user_id' => $userPerusahaan->id,
-            'action' => 'create_opportunity',
-            'auditable_type' => Opportunity::class,
-            'auditable_id' => $oppBackend->id,
-            'description' => "PT Teknologi Nusantara Solusi mendaftarkan lowongan baru: {$oppBackend->title}",
-            'details' => ['quota' => 2, 'mode' => 'hybrid'],
-            'ip_address' => '127.0.0.1',
-            'created_at' => now()->subDays(4),
-        ]);
-
-        AuditLog::create([
-            'user_id' => $userAdminProdi->id,
-            'action' => 'verify_opportunity',
-            'auditable_type' => Opportunity::class,
-            'auditable_id' => $oppBackend->id,
-            'description' => "Admin Prodi SI UIN Suska menyetujui peluang: {$oppBackend->title} (20 SKS)",
-            'details' => ['academic_credits' => 20, 'status' => 'disetujui'],
-            'ip_address' => '127.0.0.1',
-            'created_at' => now()->subDays(3),
-        ]);
-
-        AuditLog::create([
-            'user_id' => $userPerusahaan->id,
-            'action' => 'create_opportunity',
-            'auditable_type' => Opportunity::class,
-            'auditable_id' => $oppAnalyst->id,
-            'description' => "PT Teknologi Nusantara Solusi mendaftarkan lowongan baru: {$oppAnalyst->title}",
-            'details' => ['quota' => 3, 'mode' => 'wfo'],
-            'ip_address' => '127.0.0.1',
-            'created_at' => now()->subDays(1),
-        ]);
-
-        // 8. Draf Aturan Akademik Hasil Ekstraksi Gemini AI (Irisan 5 - Human-in-the-Loop Showcase)
+        // 9. Draf Aturan Akademik Hasil Ekstraksi Gemini AI
         $draftAiSet = AcademicRuleSet::create([
-            'program_id' => $prodiSI->id,
-            'version' => 'Draf AI - MBKM SI UIN Suska 2026.2 [SIMULASI]',
+            'program_id' => $prodiIF_ITB->id,
+            'version' => 'Draf AI - MBKM STEI ITB 2026.2 [SIMULASI]',
             'status' => AcademicRuleSet::STATUS_DRAFT,
             'effective_date' => now()->toDateString(),
-            'approved_by_user_id' => null, // Wajib null sebelum disahkan manusia!
-            'notes' => "[DOKUMEN SIMULASI RESMI] BUKU PEDOMAN MBKM PRODI SI UIN SUSKA RIAU 2026\n\nPasal 4: Syarat Akademik Minimum\n1. Mahasiswa terdaftar sebagai mahasiswa aktif.\n2. Telah menempuh minimal semester 5.\n3. Telah lulus sekurang-kurangnya 85 SKS kumulatif.\n4. Memiliki Indeks Prestasi Kumulatif (IPK) minimal 3.20.",
+            'approved_by_user_id' => null,
+            'notes' => "[DOKUMEN SIMULASI RESMI] PANDUAN MBKM MAGANG INDUSTRI STEI ITB 2026\n\nPasal 4: Syarat Akademik Minimum\n1. Mahasiswa terdaftar sebagai mahasiswa aktif ITB.\n2. Telah menempuh minimal semester 5.\n3. Telah lulus sekurang-kurangnya 90 SKS kumulatif.\n4. Memiliki Indeks Prestasi Kumulatif (IPK) minimal 3.00.",
             'is_simulation' => true,
         ]);
 
@@ -524,9 +776,9 @@ class MagangNusaDemoSeeder extends Seeder
             'rule_type' => AcademicRule::TYPE_SKS_MIN,
             'label' => 'SKS Kumulatif Lulus Minimal',
             'operator' => '>=',
-            'expected_value' => '85',
+            'expected_value' => '90',
             'is_mandatory' => true,
-            'source_reference' => 'Buku Pedoman MBKM Bab 3 Pasal 4 ayat 3',
+            'source_reference' => 'Buku Pedoman MBKM ITB Bab 3 Pasal 4 ayat 3',
         ]);
 
         $draftAiSet->rules()->create([
@@ -535,16 +787,16 @@ class MagangNusaDemoSeeder extends Seeder
             'operator' => '>=',
             'expected_value' => '5',
             'is_mandatory' => true,
-            'source_reference' => 'Buku Pedoman MBKM Bab 3 Pasal 4 ayat 2',
+            'source_reference' => 'Buku Pedoman MBKM ITB Bab 3 Pasal 4 ayat 2',
         ]);
 
         $draftAiSet->rules()->create([
             'rule_type' => AcademicRule::TYPE_GPA_MIN,
             'label' => 'Indeks Prestasi Kumulatif (IPK) Minimal',
             'operator' => '>=',
-            'expected_value' => '3.20',
+            'expected_value' => '3.00',
             'is_mandatory' => true,
-            'source_reference' => 'Buku Pedoman MBKM Bab 3 Pasal 4 ayat 4',
+            'source_reference' => 'Buku Pedoman MBKM ITB Bab 3 Pasal 4 ayat 4',
         ]);
 
         $draftAiSet->rules()->create([
@@ -553,15 +805,15 @@ class MagangNusaDemoSeeder extends Seeder
             'operator' => '==',
             'expected_value' => 'aktif',
             'is_mandatory' => true,
-            'source_reference' => 'Buku Pedoman MBKM Bab 3 Pasal 4 ayat 1',
+            'source_reference' => 'Buku Pedoman MBKM ITB Bab 3 Pasal 4 ayat 1',
         ]);
 
         AuditLog::create([
-            'user_id' => $userAdminProdi->id,
+            'user_id' => $userAdminProdiITB->id,
             'action' => 'ai_rule_draft_extracted',
             'auditable_type' => AcademicRuleSet::class,
             'auditable_id' => $draftAiSet->id,
-            'description' => "Gemini AI Adapter mengekstrak kandidat aturan dari naskah pedoman MBKM (Status: DRAF, menunggu persetujuan admin)",
+            'description' => "Gemini AI Adapter mengekstrak kandidat aturan dari naskah pedoman MBKM STEI ITB (Status: DRAF, menunggu persetujuan koordinator magang)",
             'details' => ['rules_extracted' => 4, 'source_type' => 'gemini_adapter'],
             'ip_address' => '127.0.0.1',
             'created_at' => now()->subHours(2),

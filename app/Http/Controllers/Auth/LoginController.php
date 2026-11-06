@@ -58,19 +58,20 @@ class LoginController extends Controller
      */
     public function demoLogin(string $role): RedirectResponse
     {
-        $email = match ($role) {
-            'mahasiswa' => 'mahasiswa@demo.magangnusa.id',
-            'admin_prodi' => 'adminprodi@demo.magangnusa.id',
-            'perusahaan' => 'perusahaan@demo.magangnusa.id',
-            'admin_sistem' => 'admin@demo.magangnusa.id',
-            default => null,
+        $emails = match ($role) {
+            'mahasiswa' => ['13521001@mahasiswa.itb.ac.id', 'mahasiswa@demo.magangnusa.id'],
+            'admin_prodi' => ['prodi-stei@itb.ac.id', 'adminprodi@demo.magangnusa.id'],
+            'dosen' => ['pembimbing@itb.ac.id', 'dosen@demo.magangnusa.id'],
+            'perusahaan' => ['hr@tekno-nusantara.example.id', 'perusahaan@demo.magangnusa.id'],
+            'admin_sistem' => ['admin@itb.ac.id', 'admin@demo.magangnusa.id'],
+            default => [],
         };
 
-        if (! $email) {
+        if (empty($emails)) {
             return redirect()->route('login')->with('error', 'Peran demo tidak ditemukan.');
         }
 
-        $user = User::where('email', $email)->first();
+        $user = User::whereIn('email', $emails)->first();
 
         if (! $user) {
             return redirect()->route('login')->with('error', 'Data demo belum di-seed. Silakan jalankan `php artisan db:seed`.');

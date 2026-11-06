@@ -16,6 +16,7 @@ class User extends Authenticatable
 
     public const ROLE_MAHASISWA = 'mahasiswa';
     public const ROLE_ADMIN_PRODI = 'admin_prodi';
+    public const ROLE_DOSEN = 'dosen_pembimbing';
     public const ROLE_PERUSAHAAN = 'perusahaan';
     public const ROLE_ADMIN_SISTEM = 'admin_sistem';
 
@@ -119,6 +120,11 @@ class User extends Authenticatable
         return $this->role === self::ROLE_ADMIN_PRODI;
     }
 
+    public function isDosen(): bool
+    {
+        return $this->role === self::ROLE_DOSEN;
+    }
+
     public function isPerusahaan(): bool
     {
         return $this->role === self::ROLE_PERUSAHAAN;
@@ -149,8 +155,9 @@ class User extends Authenticatable
     public function getRoleLabelAttribute(): string
     {
         return match ($this->role) {
-            self::ROLE_MAHASISWA => 'Mahasiswa',
-            self::ROLE_ADMIN_PRODI => 'Admin Program Studi',
+            self::ROLE_MAHASISWA => 'Mahasiswa ITB',
+            self::ROLE_ADMIN_PRODI => 'Admin Program Studi ITB',
+            self::ROLE_DOSEN => 'Dosen Pembimbing ITB',
             self::ROLE_PERUSAHAAN => 'Perusahaan / Mitra Industri',
             self::ROLE_ADMIN_SISTEM => 'Admin Sistem',
             default => ucfirst(str_replace('_', ' ', $this->role)),

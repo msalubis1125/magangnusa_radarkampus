@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Controllers\Academic\SupervisorApprovalController;
 use App\Http\Controllers\AdminProdi\AdminProdiRuleController;
 use App\Http\Controllers\AdminProdi\AdminProdiVerificationController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Company\CompanyApplicantController;
 use App\Http\Controllers\Company\CompanyOpportunityController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
@@ -39,6 +41,7 @@ Route::middleware(['auth', 'role:mahasiswa'])->prefix('mahasiswa')->name('mahasi
     Route::put('/profil', [StudentProfileController::class, 'update'])->name('profil.update');
     Route::get('/evaluasi', [StudentProfileController::class, 'evaluations'])->name('evaluasi.index');
     Route::get('/lamaran', [StudentApplicationController::class, 'index'])->name('lamaran.index');
+    Route::post('/peluang/{opportunity}/lamar-langsung', [StudentApplicationController::class, 'applyDirect'])->name('peluang.apply-direct');
     Route::post('/peluang/{opportunity}/simpan', [StudentApplicationController::class, 'toggleSave'])->name('peluang.toggle-save');
     Route::post('/peluang/{opportunity}/catat-lamaran', [StudentApplicationController::class, 'logApplication'])->name('peluang.log-application');
     Route::delete('/peluang/{opportunity}/catat-lamaran', [StudentApplicationController::class, 'destroyLog'])->name('peluang.destroy-log');
@@ -72,9 +75,18 @@ Route::middleware(['auth', 'role:perusahaan'])->prefix('perusahaan')->name('peru
     Route::post('/peluang', [CompanyOpportunityController::class, 'store'])->name('peluang.store');
     Route::get('/peluang/{id}/edit', [CompanyOpportunityController::class, 'edit'])->name('peluang.edit');
     Route::put('/peluang/{id}', [CompanyOpportunityController::class, 'update'])->name('peluang.update');
+
+    // Manajemen Seleksi Pelamar Magang oleh Mitra
+    Route::get('/pelamar', [CompanyApplicantController::class, 'index'])->name('pelamar.index');
+    Route::match(['post', 'patch'], '/pelamar/{id}/status', [CompanyApplicantController::class, 'updateStatus'])->name('pelamar.update-status');
 });
 
 // 4. Modul Admin Sistem
 Route::middleware(['auth', 'role:admin_sistem'])->prefix('admin-sistem')->name('admin-sistem.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'adminSistem'])->name('dashboard');
 });
+
+// 5. Alur Persetujuan Dosen Pembimbing ITB & Surat Tugas Resmi (Akses Token Kriptografis / Magic Link)
+Route::get('/dosen/persetujuan/{token}', [SupervisorApprovalController::class, 'review'])->name('dosen.review');
+Route::post('/dosen/persetujuan/{token}', [SupervisorApprovalController::class, 'approve'])->name('dosen.approve');
+Route::get('/surat-tugas/{token}', [SupervisorApprovalController::class, 'officialLetter'])->name('surat.tugas');

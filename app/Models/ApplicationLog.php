@@ -11,7 +11,13 @@ class ApplicationLog extends Model
     use HasFactory;
 
     public const STATUS_BELUM_MELAMAR = 'belum_melamar';
+    public const STATUS_DIAJUKAN = 'diajukan';
     public const STATUS_DICATAT = 'dicatat_mahasiswa';
+    public const STATUS_REVIEW = 'dalam_review';
+    public const STATUS_WAWANCARA = 'wawancara';
+    public const STATUS_DITERIMA = 'diterima';
+    public const STATUS_DITOLAK = 'ditolak';
+    public const STATUS_APPROVED_DOSEN = 'disetujui_dosen';
     public const STATUS_PROSES = 'proses';
     public const STATUS_SELESAI = 'selesai';
 
@@ -23,12 +29,24 @@ class ApplicationLog extends Model
         'application_number',
         'notes',
         'external_application_url',
+        'partner_notes',
+        'interview_scheduled_at',
+        'supervisor_id',
+        'supervisor_approved_at',
+        'supervisor_notes',
+        'verification_token',
+        'official_letter_number',
+        'schedule_ai_summary',
+        'schedule_milestones',
     ];
 
     protected function casts(): array
     {
         return [
             'applied_at' => 'date',
+            'interview_scheduled_at' => 'datetime',
+            'supervisor_approved_at' => 'datetime',
+            'schedule_milestones' => 'array',
         ];
     }
 
@@ -42,13 +60,24 @@ class ApplicationLog extends Model
         return $this->belongsTo(Opportunity::class);
     }
 
+    public function supervisor(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'supervisor_id');
+    }
+
     public function getStatusLabelAttribute(): string
     {
         return match ($this->status) {
             self::STATUS_BELUM_MELAMAR => 'Belum Melamar',
+            self::STATUS_DIAJUKAN => 'Lamaran Terkirim (Menunggu Review)',
             self::STATUS_DICATAT => 'Dicatat Mahasiswa',
+            self::STATUS_REVIEW => 'Sedang Direview HR Mitra',
+            self::STATUS_WAWANCARA => 'Tahap Wawancara / Seleksi',
+            self::STATUS_DITERIMA => 'Diterima Mitra (Menunggu Persetujuan Dosen)',
+            self::STATUS_DITOLAK => 'Belum Lolos Seleksi',
+            self::STATUS_APPROVED_DOSEN => 'Disahkan Resmi Dosen ITB (Surat Terbit)',
             self::STATUS_PROSES => 'Sedang Diproses Mitra',
-            self::STATUS_SELESAI => 'Selesai / Terkonfirmasi',
+            self::STATUS_SELESAI => 'Selesai Magang',
             default => ucfirst(str_replace('_', ' ', $this->status)),
         };
     }
@@ -57,9 +86,15 @@ class ApplicationLog extends Model
     {
         return match ($this->status) {
             self::STATUS_BELUM_MELAMAR => 'bg-slate-100 text-slate-700 border-slate-300',
-            self::STATUS_DICATAT => 'bg-blue-50 text-blue-700 border-blue-300',
+            self::STATUS_DIAJUKAN => 'bg-blue-50 text-blue-700 border-blue-300 font-semibold',
+            self::STATUS_DICATAT => 'bg-slate-100 text-slate-700 border-slate-300',
+            self::STATUS_REVIEW => 'bg-indigo-50 text-indigo-700 border-indigo-300 font-semibold',
+            self::STATUS_WAWANCARA => 'bg-purple-50 text-purple-700 border-purple-300 font-bold',
+            self::STATUS_DITERIMA => 'bg-emerald-100 text-emerald-900 border-emerald-400 font-extrabold',
+            self::STATUS_DITOLAK => 'bg-rose-50 text-rose-700 border-rose-300 font-medium',
+            self::STATUS_APPROVED_DOSEN => 'bg-emerald-600 text-white border-emerald-700 font-extrabold shadow-2xs',
             self::STATUS_PROSES => 'bg-amber-50 text-amber-700 border-amber-300',
-            self::STATUS_SELESAI => 'bg-emerald-50 text-emerald-700 border-emerald-300',
+            self::STATUS_SELESAI => 'bg-slate-800 text-white border-slate-900 font-bold',
             default => 'bg-slate-100 text-slate-700 border-slate-300',
         };
     }

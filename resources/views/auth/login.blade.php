@@ -61,33 +61,53 @@
                 </p>
 
                 <div class="grid sm:grid-cols-2 gap-4">
-                    <!-- Demo 1: Mahasiswa -->
+                    <!-- Demo 1: Mahasiswa ITB -->
                     <div class="bg-white p-5 rounded-xl border border-slate-200 hover:border-indigo-300 shadow-2xs transition flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-2">
-                                <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-800">Mahasiswa</span>
-                                <span class="text-2xs text-slate-400 font-mono">UIN Suska</span>
+                                <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-800">Mahasiswa ITB</span>
+                                <span class="text-2xs text-indigo-700 font-mono font-bold">STEI ITB</span>
                             </div>
-                            <h3 class="font-bold text-slate-900 text-sm">Fulan Mahasiswa</h3>
-                            <p class="text-xs text-slate-500 font-mono mt-0.5">mahasiswa@demo.magangnusa.id</p>
-                            <p class="text-xs text-slate-600 mt-2">Profil S1 Sistem Informasi (Semester 5, 94 SKS).</p>
+                            <h3 class="font-bold text-slate-900 text-sm">Ahmad Fauzan (13521001)</h3>
+                            <p class="text-xs text-slate-500 font-mono mt-0.5">13521001@mahasiswa.itb.ac.id</p>
+                            <p class="text-3xs text-slate-400 font-mono">Alias: mahasiswa@demo.magangnusa.id</p>
+                            <p class="text-xs text-slate-600 mt-2">Teknik Informatika S1 (Semester 5, 94 SKS, IPK 3.65).</p>
                         </div>
                         <a href="{{ route('demo.login', 'mahasiswa') }}"
                             class="mt-4 text-center py-2 px-3 rounded-lg bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-700 font-semibold text-xs transition border border-blue-200 hover:border-transparent">
-                            Masuk sebagai Mahasiswa &rarr;
+                            Masuk sebagai Mahasiswa ITB &rarr;
                         </a>
                     </div>
 
-                    <!-- Demo 2: Admin Prodi -->
+                    <!-- Demo 2: Dosen Pembimbing ITB -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 hover:border-indigo-300 shadow-2xs transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-900">Dosen Pembimbing</span>
+                                <span class="text-2xs text-indigo-700 font-mono font-bold">STEI ITB</span>
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-sm">Dr. Eng. Dosen Pembimbing, S.T., M.T.</h3>
+                            <p class="text-xs text-slate-500 font-mono mt-0.5">pembimbing@itb.ac.id</p>
+                            <p class="text-3xs text-slate-400 font-mono">Dosen STEI ITB</p>
+                            <p class="text-xs text-slate-600 mt-2">Persetujuan akademik magang 20 SKS & Surat Tugas Digital.</p>
+                        </div>
+                        <a href="{{ route('demo.login', 'dosen') }}"
+                            class="mt-4 text-center py-2 px-3 rounded-lg bg-amber-50 hover:bg-amber-600 hover:text-white text-amber-800 font-semibold text-xs transition border border-amber-200 hover:border-transparent">
+                            Masuk sebagai Dosen Pembimbing &rarr;
+                        </a>
+                    </div>
+
+                    <!-- Demo 3: Admin Prodi STEI ITB -->
                     <div class="bg-white p-5 rounded-xl border border-slate-200 hover:border-indigo-300 shadow-2xs transition flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-2">
                                 <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Admin Prodi</span>
-                                <span class="text-2xs text-slate-400 font-mono">SI UIN Suska</span>
+                                <span class="text-2xs text-indigo-700 font-mono font-bold">STEI ITB</span>
                             </div>
-                            <h3 class="font-bold text-slate-900 text-sm">Dr. Ahmad Pengelola, M.Kom</h3>
-                            <p class="text-xs text-slate-500 font-mono mt-0.5">adminprodi@demo.magangnusa.id</p>
-                            <p class="text-xs text-slate-600 mt-2">Wewenang verifikasi aturan & peluang prodi.</p>
+                            <h3 class="font-bold text-slate-900 text-sm">Koordinator Magang STEI ITB</h3>
+                            <p class="text-xs text-slate-500 font-mono mt-0.5">prodi-stei@itb.ac.id</p>
+                            <p class="text-3xs text-slate-400 font-mono">Alias: adminprodi@demo.magangnusa.id</p>
+                            <p class="text-xs text-slate-600 mt-2">Wewenang verifikasi lowongan industri & aturan MBKM.</p>
                         </div>
                         <a href="{{ route('demo.login', 'admin_prodi') }}"
                             class="mt-4 text-center py-2 px-3 rounded-lg bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 font-semibold text-xs transition border border-emerald-200 hover:border-transparent">
@@ -95,36 +115,38 @@
                         </a>
                     </div>
 
-                    <!-- Demo 3: Perusahaan -->
+                    <!-- Demo 4: Perusahaan Mitra -->
                     <div class="bg-white p-5 rounded-xl border border-slate-200 hover:border-indigo-300 shadow-2xs transition flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-2">
                                 <span class="text-xs font-semibold px-2 py-0.5 rounded bg-purple-100 text-purple-800">Perusahaan</span>
-                                <span class="text-2xs text-slate-400 font-mono">PT Tekno Solusi</span>
+                                <span class="text-2xs text-slate-400 font-mono">Mitra Industri</span>
                             </div>
                             <h3 class="font-bold text-slate-900 text-sm">Budi Santoso (HR Lead)</h3>
-                            <p class="text-xs text-slate-500 font-mono mt-0.5">perusahaan@demo.magangnusa.id</p>
-                            <p class="text-xs text-slate-600 mt-2">Pengelola lowongan internal perusahaan mitra.</p>
+                            <p class="text-xs text-slate-500 font-mono mt-0.5">hr@tekno-nusantara.example.id</p>
+                            <p class="text-3xs text-slate-400 font-mono">Alias: perusahaan@demo.magangnusa.id</p>
+                            <p class="text-xs text-slate-600 mt-2">Review berkas mahasiswa, wawancara & audit jadwal AI.</p>
                         </div>
                         <a href="{{ route('demo.login', 'perusahaan') }}"
                             class="mt-4 text-center py-2 px-3 rounded-lg bg-purple-50 hover:bg-purple-600 hover:text-white text-purple-700 font-semibold text-xs transition border border-purple-200 hover:border-transparent">
-                            Masuk sebagai Perusahaan &rarr;
+                            Masuk sebagai Perusahaan Mitra &rarr;
                         </a>
                     </div>
 
-                    <!-- Demo 4: Admin Sistem -->
-                    <div class="bg-white p-5 rounded-xl border border-slate-200 hover:border-indigo-300 shadow-2xs transition flex flex-col justify-between">
+                    <!-- Demo 5: Admin Sistem -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 hover:border-indigo-300 shadow-2xs transition flex flex-col justify-between sm:col-span-2">
                         <div>
                             <div class="flex items-center justify-between mb-2">
                                 <span class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-800">Admin Sistem</span>
-                                <span class="text-2xs text-slate-400 font-mono">Platform</span>
+                                <span class="text-2xs text-slate-400 font-mono">Platform MAGANGNUSA</span>
                             </div>
-                            <h3 class="font-bold text-slate-900 text-sm">Administrator MAGANGNUSA</h3>
-                            <p class="text-xs text-slate-500 font-mono mt-0.5">admin@demo.magangnusa.id</p>
-                            <p class="text-xs text-slate-600 mt-2">Pengelola akun, organisasi, dan audit teknis.</p>
+                            <h3 class="font-bold text-slate-900 text-sm">Administrator MAGANGNUSA ITB</h3>
+                            <p class="text-xs text-slate-500 font-mono mt-0.5">admin@itb.ac.id</p>
+                            <p class="text-3xs text-slate-400 font-mono">Alias: admin@demo.magangnusa.id</p>
+                            <p class="text-xs text-slate-600 mt-1">Pengelola integritas data sistem, organisasi, dan audit trail.</p>
                         </div>
                         <a href="{{ route('demo.login', 'admin_sistem') }}"
-                            class="mt-4 text-center py-2 px-3 rounded-lg bg-slate-100 hover:bg-slate-800 hover:text-white text-slate-700 font-semibold text-xs transition border border-slate-200 hover:border-transparent">
+                            class="mt-3 text-center py-2 px-3 rounded-lg bg-slate-100 hover:bg-slate-800 hover:text-white text-slate-700 font-semibold text-xs transition border border-slate-200 hover:border-transparent">
                             Masuk sebagai Admin Sistem &rarr;
                         </a>
                     </div>

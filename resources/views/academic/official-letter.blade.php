@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Surat Tugas Magang Industri — {{ $application->user->name }} ({{ $application->user->studentProfile?->nim ?? '13521001' }})</title>
+
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700,800|jetbrains-mono:400,500,600,700" rel="stylesheet" />
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <style>
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+            .print-border {
+                border-color: #000 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 font-sans text-slate-800 antialiased p-4 sm:p-8">
+
+    <!-- Top Action Bar (Screen Only) -->
+    <div class="max-w-4xl mx-auto mb-6 no-print">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <a href="{{ route('mahasiswa.lamaran.index') }}" 
+                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition">
+                    &larr; Kembali ke Pelacak Lamaran
+                </a>
+                <span class="text-xs text-slate-400">|</span>
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Dokumen Sah & Terverifikasi Digital
+                </span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button onclick="navigator.clipboard.writeText(window.location.href); alert('Tautan publik verifikasi surat tugas berhasil disalin!');"
+                        class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition">
+                    📋 Salin Tautan Verifikasi
+                </button>
+                <button onclick="window.print()" 
+                        class="px-4 py-2 rounded-xl bg-indigo-900 hover:bg-indigo-950 text-white text-xs font-bold shadow-md shadow-indigo-900/20 transition flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                    </svg>
+                    <span>Cetak / Unduh PDF</span>
+                </button>
+            </div>
+        </div>
+
+        @if (session('success'))
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold flex items-center gap-2">
+                <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span>{{ session('success') }}</span>
+            </div>
+        @endif
+    </div>
+
+    <!-- Official Paper Container -->
+    <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-lg border border-slate-200 p-8 sm:p-12 text-slate-900 relative">
+        
+        <!-- Watermark E-Signature ITB -->
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03] select-none">
+            <span class="text-9xl font-black text-slate-900 transform -rotate-12 tracking-widest">ITB VALID</span>
+        </div>
+
+        <!-- KOP SURAT RESMI ITB STEI -->
+        <div class="flex items-center gap-6 pb-6 border-b-4 border-double border-slate-900">
+            <!-- Lambang ITB -->
+            <div class="w-20 h-20 rounded-2xl bg-indigo-950 text-amber-400 font-serif font-black text-2xl flex flex-col items-center justify-center shrink-0 border-2 border-amber-400 shadow-sm">
+                <span>ITB</span>
+                <span class="text-4xs font-sans tracking-widest font-bold text-white">1920</span>
+            </div>
+            
+            <div class="flex-1 text-center sm:text-left">
+                <h3 class="text-xs uppercase tracking-widest font-extrabold text-slate-600">
+                    Kementerian Pendidikan Tinggi, Sains, dan Teknologi
+                </h3>
+                <h1 class="text-lg sm:text-xl font-black text-slate-950 uppercase tracking-tight">
+                    INSTITUT TEKNOLOGI BANDUNG
+                </h1>
+                <h2 class="text-sm sm:text-base font-extrabold text-indigo-900 uppercase">
+                    SEKOLAH TEKNIK ELEKTRO DAN INFORMATIKA (STEI)
+                </h2>
+                <p class="text-2xs text-slate-500 mt-1 leading-snug">
+                    Jl. Ganesha No. 10, Bandung 40132 Jawa Barat — Indonesia<br>
+                    Website: <a href="https://stei.itb.ac.id" target="_blank" class="text-indigo-800 underline">https://stei.itb.ac.id</a> · Pos-el: stei@itb.ac.id · Sistem MAGANGNUSA
+                </p>
+            </div>
+        </div>
+
+        <!-- Nomor & Perihal Surat -->
+        <div class="mt-8 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between text-xs gap-2">
+                <div class="space-y-1">
+                    <p><span class="inline-block w-24 text-slate-500 font-semibold">Nomor</span>: <strong class="font-mono text-slate-950">{{ $application->official_letter_number ?? 'No. 342/IT1.C01/PP/2026' }}</strong></p>
+                    <p><span class="inline-block w-24 text-slate-500 font-semibold">Lampiran</span>: 1 (Satu) Berkas Rencana & Jadwal Magang AI</p>
+                    <p><span class="inline-block w-24 text-slate-500 font-semibold">Perihal</span>: <strong class="text-slate-950 underline decoration-indigo-300">Surat Tugas dan Rekomendasi Magang Industri (20 SKS MBKM)</strong></p>
+                </div>
+                <div class="text-right text-slate-600">
+                    <p>Bandung, {{ $application->supervisor_approved_at ? $application->supervisor_approved_at->translatedFormat('d F Y') : now()->translatedFormat('d F Y') }}</p>
+                </div>
+            </div>
+
+            <!-- Kepada Yth -->
+            <div class="pt-4 text-xs space-y-1">
+                <p>Kepada Yang Terhormat,</p>
+                <p class="font-extrabold text-slate-950">{{ $application->opportunity->company->name }}</p>
+                <p class="text-slate-600">Divisi Talent Acquisition / Human Capital Management</p>
+                <p class="text-slate-600">{{ $application->opportunity->company->address ?? 'Indonesia' }}</p>
+            </div>
+        </div>
+
+        <!-- Isi Surat -->
+        <div class="mt-6 text-xs text-slate-800 leading-relaxed space-y-4">
+            <p>
+                Dengan hormat,
+            </p>
+            <p class="text-justify">
+                Pimpinan Sekolah Teknik Elektro dan Informatika (STEI) Institut Teknologi Bandung dengan ini menerangkan dan menugaskan mahasiswa di bawah ini untuk melaksanakan kegiatan <strong>Program Magang Industri Merdeka Belajar Kampus Merdeka (MBKM)</strong> yang telah disetujui ekuivalensinya sebesar <strong>20 SKS (960 jam kerja)</strong>:
+            </p>
+
+            <!-- Tabel Identitas Mahasiswa -->
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div>
+                        <span class="text-slate-400 font-medium block text-3xs uppercase">Nama Lengkap Mahasiswa</span>
+                        <span class="font-extrabold text-slate-900 text-sm">{{ $application->user->name }}</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 font-medium block text-3xs uppercase">Nomor Induk Mahasiswa (NIM ITB)</span>
+                        <span class="font-mono font-bold text-slate-900">{{ $application->user->studentProfile?->nim ?? '13521001' }}</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 font-medium block text-3xs uppercase">Program Studi / Jalur</span>
+                        <span class="font-bold text-slate-900">{{ $application->user->studentProfile?->program?->name ?? 'Teknik Informatika (S1)' }}</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 font-medium block text-3xs uppercase">Pos-el Akademik Resmi</span>
+                        <span class="font-mono text-indigo-700 font-semibold">{{ $application->user->email }}</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 font-medium block text-3xs uppercase">Capaian Akademik</span>
+                        <span class="font-medium text-slate-800">
+                            Semester {{ $application->user->studentProfile?->semester ?? 5 }} · SKS Lulus: <strong>{{ $application->user->studentProfile?->sks_completed ?? 94 }}</strong> · IPK: <strong class="text-emerald-700">{{ number_format($application->user->studentProfile?->gpa ?? 3.45, 2) }}</strong>
+                        </span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 font-medium block text-3xs uppercase">Perusahaan Mitra & Posisi</span>
+                        <span class="font-bold text-slate-900">{{ $application->opportunity->title }} — {{ $application->opportunity->company->name }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-justify">
+                Kegiatan magang ini dilaksanakan selama <strong>24 minggu (6 bulan)</strong> terhitung sejak jadwal yang disepakati bersama pihak mitra industri. Segala kegiatan teknis, logbook harian, dan capaian pembelajaran mahasiswa disupervisi langsung oleh Dosen Pembimbing Akademik STEI ITB bersama Mentor Lapangan dari {{ $application->opportunity->company->name }}.
+            </p>
+
+            <!-- Lampiran Rencana Jadwal AI -->
+            <div class="pt-2 space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-1.5 h-4 bg-indigo-700 rounded-full"></span>
+                    <h4 class="font-extrabold text-slate-900 text-xs uppercase tracking-wider">
+                        Rencana & Runtutan Milestone Magang (Hasil Audit AI Scheduler MBKM 20 SKS)
+                    </h4>
+                </div>
+
+                @if ($application->schedule_ai_summary)
+                    <p class="text-2xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200 italic">
+                        "{{ $application->schedule_ai_summary }}"
+                    </p>
+                @endif
+
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse text-2xs">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                                <th class="p-2.5 w-24">Minggu Ke-</th>
+                                <th class="p-2.5">Fase & Aktivitas Pembelajaran</th>
+                                <th class="p-2.5">Target Luaran / Deliverables</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            @if (is_array($application->schedule_milestones) && count($application->schedule_milestones) > 0)
+                                @foreach ($application->schedule_milestones as $ms)
+                                    <tr class="hover:bg-slate-50/50">
+                                        <td class="p-2.5 font-mono font-bold text-slate-900 align-top">{{ $ms['weeks'] ?? '-' }}</td>
+                                        <td class="p-2.5 align-top">
+                                            <strong class="text-slate-900 block">{{ $ms['phase'] ?? '-' }}</strong>
+                                            <span class="text-slate-600 mt-0.5 block leading-normal">{{ $ms['activities'] ?? '-' }}</span>
+                                        </td>
+                                        <td class="p-2.5 font-semibold text-indigo-900 align-top">{{ $ms['deliverables'] ?? '-' }}</td>
+                                    </tr>
+                                @endforeach
+                            @else
+                                <tr>
+                                    <td colspan="3" class="p-3 text-center text-slate-400 italic">Jadwal standar 24 minggu MBKM 20 SKS.</td>
+                                </tr>
+                            @endif
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Arahan Dosen Pembimbing -->
+            <div class="p-3.5 rounded-xl bg-indigo-50/50 border border-indigo-200 text-2xs space-y-1">
+                <span class="text-3xs uppercase font-extrabold text-indigo-800 tracking-wider">Catatan Pengesahan Dosen Pembimbing ITB</span>
+                <p class="text-slate-700 italic">"{{ $application->supervisor_notes ?? 'Disetujui untuk ekuivalensi 20 SKS MBKM Magang Industri.' }}"</p>
+            </div>
+
+            <p class="text-justify pt-2">
+                Demikian surat tugas ini diterbitkan untuk dipergunakan sebagaimana mestinya dengan penuh rasa tanggung jawab demi kelancaran kolaborasi pendidikan tinggi dan industri nasional.
+            </p>
+        </div>
+
+        <!-- Kolom Pengesahan & Tanda Tangan Digital -->
+        <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <!-- QR Code & Digital Verification Proof -->
+            <div class="p-3 rounded-2xl border-2 border-dashed border-emerald-500/60 bg-emerald-50/40 max-w-sm flex items-center gap-3">
+                <div class="w-16 h-16 bg-white p-1 rounded-xl border border-emerald-300 shrink-0 flex flex-col items-center justify-center text-center">
+                    <!-- SVG QR Code Icon Graphic -->
+                    <svg class="w-12 h-12 text-slate-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                        <path d="M7 7h.01M17 7h.01M7 17h.01M17 17h.01"></path>
+                    </svg>
+                    <span class="text-4xs font-mono font-bold text-slate-600">STEI-ITB</span>
+                </div>
+                <div class="text-3xs text-slate-600 leading-tight">
+                    <span class="font-extrabold text-emerald-900 block mb-0.5">TANDA TANGAN DIGITAL TERVERIFIKASI</span>
+                    <p>Dokumen ini ditandatangani secara elektronik berdasar UU ITE No. 11/2008 & Peraturan Rektor ITB.</p>
+                    <p class="font-mono text-4xs text-slate-400 mt-1 truncate max-w-[200px]">Token: {{ $application->verification_token }}</p>
+                </div>
+            </div>
+
+            <!-- Tanda Tangan Pembimbing -->
+            <div class="text-center sm:text-right space-y-1">
+                <p class="text-2xs text-slate-600">An. Dekan STEI ITB,</p>
+                <p class="text-2xs font-bold text-slate-800">Dosen Pembimbing Akademik Magang</p>
+                
+                <div class="py-4">
+                    <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-950 font-bold text-3xs font-mono rounded border border-emerald-300">
+                        [DIGITALLY SIGNED VIA MAGANGNUSA]
+                    </span>
+                </div>
+
+                <p class="text-xs font-extrabold text-slate-950 underline">
+                    {{ $application->supervisor?->name ?? 'Dr. Eng. Dosen Pembimbing, S.T., M.T.' }}
+                </p>
+                <p class="text-2xs text-slate-500 font-mono">NIP. 198008172005011002 · STEI ITB</p>
+            </div>
+        </div>
+
+        <!-- Footer Verification Link -->
+        <div class="mt-8 pt-4 border-t border-slate-100 text-center text-3xs text-slate-400 font-mono">
+            Verifikasi keaslian surat: {{ route('surat.tugas', $application->verification_token) }}
+        </div>
+
+    </div>
+
+</body>
+</html>

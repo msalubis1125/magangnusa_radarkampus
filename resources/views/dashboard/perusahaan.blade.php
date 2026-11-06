@@ -50,15 +50,24 @@
             <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-6">
                 <div>
                     <h2 class="text-lg font-bold text-slate-900">Daftar Lowongan Magang Perusahaan</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">Kelola lowongan, kuota, tenggat, dan pantau status verifikasi program studi.</p>
+                    <p class="text-xs text-slate-500 mt-0.5">Kelola lowongan, seleksi pelamar masuk, dan pantau status verifikasi program studi.</p>
                 </div>
-                <a href="{{ route('perusahaan.peluang.create') }}" 
-                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs shadow-xs transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                    </svg>
-                    <span>Terbitkan Lowongan Baru</span>
-                </a>
+                <div class="flex items-center gap-3">
+                    <a href="{{ route('perusahaan.pelamar.index') }}" 
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-semibold text-xs shadow-xs transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <span>Kelola Pelamar Masuk</span>
+                    </a>
+                    <a href="{{ route('perusahaan.peluang.create') }}" 
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs shadow-xs transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg>
+                        <span>Terbitkan Lowongan Baru</span>
+                    </a>
+                </div>
             </div>
 
             @if ($opportunities->count() > 0)

@@ -247,7 +247,7 @@
                     @endauth
                 </div>
 
-                <!-- LANGKAH 2: Buka Kanal Lamaran Resmi Mitra & Simpan -->
+                <!-- LANGKAH 2: Lamar ke Mitra (Jalur Resmi ITB & Portal Mitra) -->
                 <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs space-y-4">
                     <div class="flex items-center justify-between">
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-2xs font-extrabold bg-slate-900 text-white">
@@ -259,7 +259,7 @@
                     <div>
                         <h3 class="text-base font-extrabold text-slate-900">Pendaftaran Resmi Mitra</h3>
                         <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">
-                            Pendaftaran dilakukan langsung pada portal resmi mitra perusahaan.
+                            Ajukan lamaran langsung melalui sistem kemitraan ITB atau kunjungi portal resmi mitra.
                         </p>
                     </div>
 
@@ -268,10 +268,68 @@
                             Pendaftaran lowongan ini telah ditutup.
                         </div>
                     @else
+                        @auth
+                            @if (auth()->user()->isMahasiswa())
+                                @if ($applicationLog && in_array($applicationLog->status, [\App\Models\ApplicationLog::STATUS_DIAJUKAN, \App\Models\ApplicationLog::STATUS_REVIEW, \App\Models\ApplicationLog::STATUS_WAWANCARA, \App\Models\ApplicationLog::STATUS_DITERIMA, \App\Models\ApplicationLog::STATUS_APPROVED_DOSEN, \App\Models\ApplicationLog::STATUS_DITOLAK]))
+                                    <!-- Status Lamaran Terkini -->
+                                    <div class="p-4 rounded-2xl border {{ $applicationLog->status === \App\Models\ApplicationLog::STATUS_DITERIMA || $applicationLog->status === \App\Models\ApplicationLog::STATUS_APPROVED_DOSEN ? 'bg-emerald-50/80 border-emerald-200' : ($applicationLog->status === \App\Models\ApplicationLog::STATUS_WAWANCARA ? 'bg-amber-50/80 border-amber-200' : 'bg-slate-50 border-slate-200') }} space-y-2">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-3xs font-extrabold uppercase tracking-wider text-slate-500">Status Lamaran Anda</span>
+                                            <span class="px-2 py-0.5 rounded-full text-2xs font-extrabold border {{ $applicationLog->status_badge_class }}">
+                                                {{ $applicationLog->status_label }}
+                                            </span>
+                                        </div>
+
+                                        <p class="text-2xs font-mono text-slate-600">No. Registrasi: <strong>{{ $applicationLog->application_number ?? '-' }}</strong></p>
+
+                                        @if ($applicationLog->status === \App\Models\ApplicationLog::STATUS_WAWANCARA)
+                                            <div class="p-2.5 bg-amber-100/70 rounded-xl text-2xs text-amber-950 space-y-1">
+                                                <strong>Undangan Wawancara Mitra:</strong>
+                                                <p>Jadwal: {{ $applicationLog->interview_scheduled_at ? $applicationLog->interview_scheduled_at->format('d M Y H:i') : 'Menunggu konfirmasi waktu' }} WIB</p>
+                                                @if ($applicationLog->partner_notes)
+                                                    <p class="italic text-3xs">"{{ $applicationLog->partner_notes }}"</p>
+                                                @endif
+                                            </div>
+                                        @elseif ($applicationLog->status === \App\Models\ApplicationLog::STATUS_DITERIMA)
+                                            <div class="p-3 bg-emerald-100 rounded-xl text-2xs text-emerald-950 space-y-2">
+                                                <p class="font-extrabold">🎉 Selamat! Anda DITERIMA oleh {{ $opportunity->company->name }}.</p>
+                                                <p class="text-3xs">Jadwal magang 24 minggu telah diaudit oleh Gemini AI Scheduler. Silakan minta pengesahan Dosen Pembimbing ITB.</p>
+                                                <a href="{{ route('dosen.review', $applicationLog->verification_token) }}" 
+                                                    class="block text-center py-2 px-3 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs transition shadow-xs">
+                                                    Lihat Alur Persetujuan Dosen Pembimbing &rarr;
+                                                </a>
+                                            </div>
+                                        @elseif ($applicationLog->status === \App\Models\ApplicationLog::STATUS_APPROVED_DOSEN)
+                                            <div class="p-3 bg-emerald-100 rounded-xl text-2xs text-emerald-950 space-y-2">
+                                                <p class="font-extrabold">✓ Magang Resmi Disetujui Dosen Pembimbing ITB!</p>
+                                                <p class="text-3xs font-mono">Surat Tugas: {{ $applicationLog->official_letter_number }}</p>
+                                                <a href="{{ route('surat.tugas', $applicationLog->verification_token) }}" 
+                                                    class="block text-center py-2 px-3 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs transition shadow-xs">
+                                                    Lihat & Cetak Surat Tugas Resmi (E-Signature) 📄
+                                                </a>
+                                            </div>
+                                        @endif
+                                    </div>
+                                @else
+                                    <!-- Form Lamar Langsung Jalur Resmi ITB -->
+                                    <form action="{{ route('mahasiswa.peluang.apply-direct', $opportunity->id) }}" method="POST">
+                                        @csrf
+                                        <button type="submit" 
+                                            class="w-full py-3.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs text-center shadow-md shadow-indigo-600/25 transition flex items-center justify-center gap-2">
+                                            <span>🚀 Ajukan Lamaran ke Mitra Ini (Jalur Resmi ITB)</span>
+                                        </button>
+                                    </form>
+                                    <p class="text-3xs text-slate-500 text-center">
+                                        Maksimal 3 lamaran aktif bersamaan. Berkas langsung dipantau oleh HR Mitra & Prodi.
+                                    </p>
+                                @endif
+                            @endif
+                        @endauth
+
                         <a href="{{ $opportunity->official_application_url }}" target="_blank" rel="noopener noreferrer"
-                            class="w-full py-3.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs text-center shadow-md shadow-indigo-600/20 transition flex items-center justify-center gap-2">
-                            <span>Buka Kanal Lamaran Resmi Mitra</span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            class="w-full py-2.5 px-4 rounded-2xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs text-center transition flex items-center justify-center gap-2">
+                            <span>Buka Kanal Lamaran Resmi Mitra (Eksternal)</span>
+                            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                             </svg>
                         </a>
@@ -283,7 +341,7 @@
                             <form action="{{ route('mahasiswa.peluang.toggle-save', $opportunity->id) }}" method="POST">
                                 @csrf
                                 <button type="submit" 
-                                    class="w-full py-2.5 px-4 rounded-2xl border text-xs font-semibold transition flex items-center justify-center gap-2 {{ $isSaved ? 'bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100' }}">
+                                    class="w-full py-2 px-4 rounded-2xl border text-xs font-semibold transition flex items-center justify-center gap-2 {{ $isSaved ? 'bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100' }}">
                                     @if ($isSaved)
                                         <svg class="w-4 h-4 text-amber-500 fill-current" viewBox="0 0 24 24">
                                             <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>

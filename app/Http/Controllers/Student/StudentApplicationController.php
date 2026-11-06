@@ -9,6 +9,7 @@ use App\Models\SavedOpportunity;
 use App\Services\AuditService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class StudentApplicationController extends Controller
@@ -46,6 +47,58 @@ class StudentApplicationController extends Controller
             'applicationLogs' => $applicationLogs,
             'stats' => $stats,
         ]);
+    }
+
+    /**
+     * Mahasiswa mengajukan lamaran magang langsung ke instansi mitra melalui sistem MAGANGNUSA.
+     */
+    public function applyDirect(Opportunity $opportunity, Request $request): RedirectResponse
+    {
+        $user = $request->user();
+
+        // Batasi maksimal 3 lamaran aktif secara bersamaan agar kuota mitra tidak tertahan
+        $activeApplicationsCount = ApplicationLog::where('user_id', $user->id)
+            ->whereIn('status', [
+                ApplicationLog::STATUS_DIAJUKAN,
+                ApplicationLog::STATUS_REVIEW,
+                ApplicationLog::STATUS_WAWANCARA,
+            ])
+            ->count();
+
+        if ($activeApplicationsCount >= 3) {
+            return back()->with('error', 'Anda telah mencapai batas maksimal 3 lamaran aktif yang sedang berjalan. Tunggu keputusan mitra sebelum mengajukan kembali.');
+        }
+
+        $appNumber = 'ITB-APP-' . date('ym') . '-' . strtoupper(Str::random(4));
+        $token = (string) Str::uuid();
+
+        $log = ApplicationLog::updateOrCreate(
+            [
+                'user_id' => $user->id,
+                'opportunity_id' => $opportunity->id,
+            ],
+            [
+                'status' => ApplicationLog::STATUS_DIAJUKAN,
+                'applied_at' => now(),
+                'application_number' => $appNumber,
+                'verification_token' => $token,
+                'notes' => $request->input('notes', 'Mengajukan lamaran magang industri jalur MBKM STEI ITB.'),
+                'external_application_url' => $opportunity->official_application_url,
+            ]
+        );
+
+        AuditService::log(
+            'student_direct_applied',
+            $log,
+            "Mahasiswa ITB {$user->name} resmi mengajukan lamaran ke [{$opportunity->title}] di {$opportunity->company->name}",
+            [
+                'opportunity_id' => $opportunity->id,
+                'application_number' => $appNumber,
+            ],
+            $user
+        );
+
+        return back()->with('success', "Lamaran resmi Anda ({$appNumber}) berhasil diajukan ke {$opportunity->company->name}! Tim HR mitra akan meninjau berkas Anda.");
     }
 
     /**
