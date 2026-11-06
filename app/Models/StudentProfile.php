@@ -18,6 +18,11 @@ class StudentProfile extends Model
         'sks_completed',
         'gpa',
         'academic_status',
+        'cv_url',
+        'linkedin_url',
+        'portfolio_url',
+        'domicile_city',
+        'career_interest',
         'notes',
         'is_simulation',
     ];

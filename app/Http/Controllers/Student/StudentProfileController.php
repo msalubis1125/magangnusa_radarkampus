@@ -28,7 +28,9 @@ class StudentProfileController extends Controller
     }
 
     /**
-     * Perbarui atribut minimum mahasiswa untuk evaluasi kelayakan.
+     * Perbarui data portofolio dan kontak mandiri mahasiswa.
+     * Atribut akademik (NIM, Semester, SKS, IPK, Status) TERKUNCI (Read-Only)
+     * demi integritas Single Source of Truth dari SIAKAD / PDDIKTI.
      */
     public function update(Request $request): RedirectResponse
     {
@@ -36,23 +38,40 @@ class StudentProfileController extends Controller
         $profile = StudentProfile::where('user_id', $user->id)->firstOrFail();
 
         $validated = $request->validate([
-            'nim' => ['required', 'string', 'max:30', 'unique:student_profiles,nim,' . $profile->id],
-            'semester' => ['required', 'integer', 'min:1', 'max:14'],
-            'sks_completed' => ['required', 'integer', 'min:0', 'max:160'],
-            'gpa' => ['required', 'numeric', 'min:0.00', 'max:4.00'],
-            'academic_status' => ['required', 'in:aktif,cuti,lulus'],
-            'notes' => ['nullable', 'string', 'max:500'],
+            'phone' => ['required', 'string', 'max:50'],
+            'domicile_city' => ['nullable', 'string', 'max:100'],
+            'cv_url' => ['nullable', 'url', 'max:500'],
+            'linkedin_url' => ['nullable', 'url', 'max:255'],
+            'portfolio_url' => ['nullable', 'url', 'max:255'],
+            'career_interest' => ['nullable', 'string', 'max:255'],
+            'notes' => ['nullable', 'string', 'max:1000'],
         ]);
 
-        $profile->update($validated);
+        // Perbarui nomor kontak pada User
+        $user->update([
+            'phone' => $validated['phone'],
+        ]);
+
+        // Perbarui portofolio mahasiswa
+        // Catatan: Parameter akademik sengaja tidak dimasukkan ke dalam update payload
+        // agar tidak dapat dimanipulasi oleh mahasiswa via inspect element maupun API request.
+        $profile->update([
+            'cv_url' => $validated['cv_url'] ?? null,
+            'linkedin_url' => $validated['linkedin_url'] ?? null,
+            'portfolio_url' => $validated['portfolio_url'] ?? null,
+            'domicile_city' => $validated['domicile_city'] ?? null,
+            'career_interest' => $validated['career_interest'] ?? null,
+            'notes' => $validated['notes'] ?? null,
+        ]);
 
         AuditService::log(
             'update_profile',
             $profile,
-            "Mahasiswa {$user->name} memperbarui data profil akademik (Semester {$validated['semester']}, {$validated['sks_completed']} SKS, IPK {$validated['gpa']})"
+            "Mahasiswa {$user->name} memperbarui data portofolio & kontak pribadi (Domisili: {$profile->domicile_city}, Kontak: {$user->phone})",
+            ['user_id' => $user->id]
         );
 
-        return redirect()->route('mahasiswa.dashboard')->with('status', 'Profil akademik berhasil diperbarui.');
+        return redirect()->route('mahasiswa.profil.edit')->with('status', 'Data portofolio dan kontak pribadi berhasil diperbarui!');
     }
 
     /**

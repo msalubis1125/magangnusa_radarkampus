@@ -24,7 +24,7 @@ class EligibilityLensTest extends TestCase
     }
 
     /**
-     * Mahasiswa dapat melihat dan memperbarui profil akademiknya sendiri.
+     * Mahasiswa dapat melihat profil akademik terkunci dan memperbarui portofolio serta kontak mandiri.
      */
     public function test_student_can_view_and_update_own_profile(): void
     {
@@ -33,25 +33,65 @@ class EligibilityLensTest extends TestCase
         $this->actingAs($mahasiswa)
             ->get('/mahasiswa/profil')
             ->assertStatus(200)
-            ->assertSee('Atribut Minimum Kelayakan Akademik')
+            ->assertSee('Identitas Akademik Resmi (Terkunci)')
+            ->assertSee('Terverifikasi SIAKAD (Read-Only)')
             ->assertSee('12250110001');
 
         $response = $this->actingAs($mahasiswa)->put('/mahasiswa/profil', [
-            'nim' => '12250110001',
-            'semester' => 6,
-            'sks_completed' => 108,
-            'gpa' => 3.75,
-            'academic_status' => 'aktif',
+            'phone' => '081299998888',
+            'domicile_city' => 'Bandung',
+            'cv_url' => 'https://drive.google.com/cv-fulan.pdf',
+            'linkedin_url' => 'https://linkedin.com/in/fulan-mahasiswa',
+            'portfolio_url' => 'https://github.com/fulan',
+            'career_interest' => 'Backend Engineer (Laravel & Cloud)',
             'notes' => 'Fokus pada Rekayasa Perangkat Lunak',
         ]);
 
-        $response->assertRedirect('/mahasiswa/dashboard');
+        $response->assertRedirect('/mahasiswa/profil');
         $this->assertDatabaseHas('student_profiles', [
             'user_id' => $mahasiswa->id,
-            'semester' => 6,
-            'sks_completed' => 108,
-            'gpa' => 3.75,
+            'domicile_city' => 'Bandung',
+            'cv_url' => 'https://drive.google.com/cv-fulan.pdf',
+            'notes' => 'Fokus pada Rekayasa Perangkat Lunak',
         ]);
+
+        $this->assertDatabaseHas('users', [
+            'id' => $mahasiswa->id,
+            'phone' => '081299998888',
+        ]);
+    }
+
+    /**
+     * Mahasiswa TIDAK DAPAT memanipulasi data akademik (IPK, SKS, Semester, NIM) melalui form profil.
+     */
+    public function test_student_cannot_tamper_with_academic_records_via_profile_update(): void
+    {
+        $mahasiswa = User::where('email', 'mahasiswa@demo.magangnusa.id')->firstOrFail();
+        $originalProfile = StudentProfile::where('user_id', $mahasiswa->id)->firstOrFail();
+
+        $originalGpa = $originalProfile->gpa;
+        $originalSks = $originalProfile->sks_completed;
+        $originalSemester = $originalProfile->semester;
+        $originalNim = $originalProfile->nim;
+
+        // Upaya manipulasi mengirimkan payload akademik palsu
+        $response = $this->actingAs($mahasiswa)->put('/mahasiswa/profil', [
+            'phone' => '081299998888',
+            'gpa' => 4.00,
+            'sks_completed' => 150,
+            'semester' => 8,
+            'nim' => 'HACKED-NIM-999',
+            'academic_status' => 'lulus',
+        ]);
+
+        $response->assertRedirect('/mahasiswa/profil');
+
+        // Pastikan nilai akademik di database TETAP ASLI dan tidak berubah sama sekali
+        $freshProfile = StudentProfile::where('user_id', $mahasiswa->id)->firstOrFail();
+        $this->assertEquals($originalGpa, $freshProfile->gpa);
+        $this->assertEquals($originalSks, $freshProfile->sks_completed);
+        $this->assertEquals($originalSemester, $freshProfile->semester);
+        $this->assertEquals($originalNim, $freshProfile->nim);
     }
 
     /**
