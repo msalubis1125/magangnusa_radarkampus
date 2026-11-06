@@ -80,6 +80,7 @@ Route::middleware(['auth', 'role:perusahaan'])->prefix('perusahaan')->name('peru
     Route::get('/peluang/{id}/edit', [CompanyOpportunityController::class, 'edit'])->name('peluang.edit');
     Route::put('/peluang/{id}', [CompanyOpportunityController::class, 'update'])->name('peluang.update');
     Route::patch('/peluang/{id}/status', [CompanyOpportunityController::class, 'toggleStatus'])->name('peluang.toggle-status');
+    Route::post('/peluang/{id}/perpanjang', [CompanyOpportunityController::class, 'extendDeadline'])->name('peluang.extend');
     Route::delete('/peluang/{id}', [CompanyOpportunityController::class, 'destroy'])->name('peluang.destroy');
 
     // Manajemen Seleksi Pelamar Magang oleh Mitra

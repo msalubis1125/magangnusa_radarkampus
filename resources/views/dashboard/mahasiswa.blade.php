@@ -175,59 +175,71 @@
 
         </div>
 
-        <!-- 4. Lowongan Rekomendasi Resmi untuk Prodi Sistem Informasi UIN Suska -->
+        <!-- 4. Lowongan Rekomendasi Khusus Berbasis AI / Smart Match -->
         <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-100">
-                            Disetujui Prodi SI
+                        <span class="text-3xs font-mono font-bold text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-200">
+                            Smart Recommendation
                         </span>
-                        <h2 class="text-lg font-bold text-slate-900">Peluang Magang Rekomendasi</h2>
+                        <h2 class="text-lg font-bold text-slate-900">⭐ Rekomendasi Magang Khusus Untuk Anda</h2>
                     </div>
-                    <p class="text-xs text-slate-500 mt-1">Lowongan mitra industri yang terverifikasi dan memenuhi syarat pengakuan 20 SKS.</p>
+                    <p class="text-xs text-slate-500 mt-1">Dicocokkan otomatis berdasarkan jurusan, ambang batas 20 SKS, domisili, dan portofolio karier Anda.</p>
                 </div>
                 <a href="{{ route('peluang.index') }}" class="text-xs font-bold text-indigo-600 hover:underline flex items-center gap-1">
-                    <span>Lihat Semua Lowongan</span>
+                    <span>Lihat Semua Katalog</span>
                     <span>&rarr;</span>
                 </a>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 @forelse ($recommendedOpportunities as $opp)
-                    <div class="p-5 rounded-2xl border border-slate-200 hover:border-indigo-400 hover:shadow-xs transition bg-white flex flex-col justify-between">
+                    <div class="p-5 rounded-3xl border border-slate-200 hover:border-indigo-400 hover:shadow-md transition bg-white flex flex-col justify-between space-y-3">
                         <div>
-                            <div class="flex items-center justify-between gap-2 mb-2">
-                                <span class="px-2 py-0.5 rounded text-3xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
-                                    {{ $opp->work_mode_label }}
+                            <div class="flex items-center justify-between gap-1.5 mb-2">
+                                <span class="px-2 py-0.5 rounded-full text-3xs font-extrabold bg-purple-100 text-purple-800 border border-purple-200">
+                                    ⭐ Match {{ $opp->match_score ?? 85 }}%
                                 </span>
-                                <span class="text-3xs text-slate-400 font-medium">
-                                    Batas: {{ $opp->application_deadline->format('d M') }}
+                                <span class="text-4xs text-slate-400 font-medium whitespace-nowrap">
+                                    Batas: {{ $opp->application_deadline ? $opp->application_deadline->format('d M') : 'Terbuka' }}
                                 </span>
                             </div>
+
                             <p class="text-2xs text-slate-500 font-semibold truncate">{{ $opp->company->name }}</p>
-                            <h3 class="text-sm font-bold text-slate-900 line-clamp-1 mt-0.5">
+                            <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 line-clamp-1 mt-0.5">
                                 <a href="{{ route('peluang.show', $opp->id) }}" class="hover:text-indigo-600">
                                     {{ $opp->title }}
                                 </a>
                             </h3>
-                            <p class="text-xs text-slate-500 line-clamp-2 mt-2 leading-relaxed">
+
+                            @if (!empty($opp->match_reasons))
+                                <div class="flex flex-wrap gap-1 mt-2.5">
+                                    @foreach (array_slice($opp->match_reasons, 0, 2) as $reason)
+                                        <span class="text-4xs font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
+                                            {{ $reason }}
+                                        </span>
+                                    @endforeach
+                                </div>
+                            @endif
+
+                            <p class="text-2xs text-slate-500 line-clamp-2 mt-2 leading-relaxed">
                                 {{ $opp->description }}
                             </p>
                         </div>
 
-                        <div class="pt-4 border-t border-slate-100 mt-4 flex items-center justify-between">
-                            <span class="text-2xs font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
-                                20 SKS
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <span class="text-3xs font-bold text-slate-700 truncate">
+                                📍 {{ $opp->location }}
                             </span>
                             <a href="{{ route('peluang.show', $opp->id) }}" 
-                                class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-2xs transition">
-                                Cek Syarat &rarr;
+                                class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-3xs shadow-xs transition shrink-0">
+                                Rincian &rarr;
                             </a>
                         </div>
                     </div>
                 @empty
-                    <div class="col-span-3 p-8 text-center bg-slate-50 rounded-2xl border border-slate-150">
+                    <div class="col-span-full p-8 text-center bg-slate-50 rounded-2xl border border-slate-150">
                         <p class="text-xs text-slate-500">Belum ada peluang rekomendasi yang aktif saat ini.</p>
                     </div>
                 @endforelse

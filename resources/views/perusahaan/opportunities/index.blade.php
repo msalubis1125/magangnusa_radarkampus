@@ -127,8 +127,16 @@
                                             @endif
                                         @endif
                                     </div>
-                                    <div class="text-3xs text-slate-400 mt-1">
-                                        Batas: {{ $opp->application_deadline ? $opp->application_deadline->format('d M Y') : 'Tanpa batas' }}
+                                    <div class="text-3xs mt-1">
+                                        @if ($opp->isExpired())
+                                            <span class="font-bold text-rose-600 bg-rose-50 px-1.5 py-0.5 rounded border border-rose-200">
+                                                ⚠️ Kadaluarsa: {{ $opp->application_deadline->format('d M Y') }}
+                                            </span>
+                                        @else
+                                            <span class="text-slate-400">
+                                                Batas: {{ $opp->application_deadline ? $opp->application_deadline->format('d M Y') : 'Tanpa batas' }}
+                                            </span>
+                                        @endif
                                     </div>
                                 </td>
 
@@ -161,7 +169,12 @@
                                 </td>
 
                                 <td class="py-4 px-4 text-center whitespace-nowrap">
-                                    @if ($opp->status === 'aktif')
+                                    @if ($opp->isExpired())
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-3xs font-extrabold bg-rose-100 text-rose-800 border border-rose-200">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                                            KADALUARSA
+                                        </span>
+                                    @elseif ($opp->status === 'aktif')
                                         <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-3xs font-extrabold bg-emerald-100 text-emerald-800">
                                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                                             AKTIF
@@ -176,6 +189,18 @@
 
                                 <td class="py-4 px-4 sm:px-6 text-right whitespace-nowrap">
                                     <div class="flex items-center justify-end gap-1.5">
+                                        <!-- Perpanjang Tenggat (Jika kadaluarsa / ingin tambah hari) -->
+                                        <form method="POST" action="{{ route('perusahaan.peluang.extend', $opp->id) }}" class="inline">
+                                            @csrf
+                                            <input type="hidden" name="extension_days" value="14">
+                                            <button type="submit" 
+                                                title="Perpanjang batas pendaftaran 14 hari ke depan"
+                                                class="px-2.5 py-1.5 rounded-lg border border-purple-200 bg-purple-50 hover:bg-purple-100 text-purple-800 text-3xs font-bold transition flex items-center gap-1">
+                                                <span>🔄</span>
+                                                <span>Perpanjang</span>
+                                            </button>
+                                        </form>
+
                                         <!-- Toggle Status Aktif / Tutup -->
                                         <form method="POST" action="{{ route('perusahaan.peluang.toggle-status', $opp->id) }}" class="inline">
                                             @csrf

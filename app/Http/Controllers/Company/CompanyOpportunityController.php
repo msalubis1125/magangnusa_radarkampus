@@ -287,6 +287,44 @@ class CompanyOpportunityController extends Controller
     }
 
     /**
+     * Perpanjang batas waktu pendaftaran (deadline) lowongan magang.
+     */
+    public function extendDeadline(Request $request, int $id): RedirectResponse
+    {
+        $company = $this->getActiveCompany($request->user());
+        $opportunity = Opportunity::where('company_id', $company->id)->findOrFail($id);
+
+        $validated = $request->validate([
+            'extension_days' => ['nullable', 'integer', 'min:1', 'max:90'],
+            'new_deadline' => ['nullable', 'date', 'after:today'],
+        ]);
+
+        if (! empty($validated['new_deadline'])) {
+            $newDeadline = \Illuminate\Support\Carbon::parse($validated['new_deadline']);
+        } else {
+            $days = $validated['extension_days'] ?? 14;
+            $baseDate = ($opportunity->application_deadline && $opportunity->application_deadline->isFuture()) 
+                ? $opportunity->application_deadline 
+                : now();
+            $newDeadline = $baseDate->copy()->addDays($days);
+        }
+
+        $opportunity->update([
+            'application_deadline' => $newDeadline,
+            'status' => Opportunity::STATUS_ACTIVE,
+        ]);
+
+        AuditService::log(
+            'extend_opportunity_deadline',
+            $opportunity,
+            "Perusahaan {$company->name} memperpanjang batas pendaftaran lowongan {$opportunity->title} hingga: {$newDeadline->format('d/m/Y')}",
+            ['opportunity_id' => $opportunity->id, 'new_deadline' => $newDeadline->toDateString()]
+        );
+
+        return back()->with('status', "Batas pendaftaran lowongan \"{$opportunity->title}\" berhasil diperpanjang hingga {$newDeadline->format('d M Y')} dan kembali aktif.");
+    }
+
+    /**
      * Hapus lowongan magang.
      */
     public function destroy(Request $request, int $id): RedirectResponse

@@ -88,11 +88,23 @@ class Opportunity extends Model
     }
 
     /**
-     * Scope: Hanya lowongan aktif
+     * Scope: Hanya lowongan aktif dan belum melewati batas waktu pendaftaran (deadline)
      */
     public function scopeActive(Builder $query): Builder
     {
-        return $query->where('status', self::STATUS_ACTIVE);
+        return $query->where('status', self::STATUS_ACTIVE)
+            ->where(function ($sub) {
+                $sub->whereNull('application_deadline')
+                    ->orWhere('application_deadline', '>=', now()->startOfDay());
+            });
+    }
+
+    /**
+     * Pengecekan apakah batas pendaftaran lowongan telah kadaluarsa.
+     */
+    public function isExpired(): bool
+    {
+        return $this->application_deadline && $this->application_deadline->endOfDay()->isPast();
     }
 
     /**
