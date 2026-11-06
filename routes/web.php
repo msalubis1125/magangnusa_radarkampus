@@ -7,6 +7,7 @@ use App\Http\Controllers\Company\CompanyOpportunityController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OpportunityController;
+use App\Http\Controllers\Student\StudentApplicationController;
 use App\Http\Controllers\Student\StudentProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -37,6 +38,10 @@ Route::middleware(['auth', 'role:mahasiswa'])->prefix('mahasiswa')->name('mahasi
     Route::get('/profil', [StudentProfileController::class, 'edit'])->name('profil.edit');
     Route::put('/profil', [StudentProfileController::class, 'update'])->name('profil.update');
     Route::get('/evaluasi', [StudentProfileController::class, 'evaluations'])->name('evaluasi.index');
+    Route::get('/lamaran', [StudentApplicationController::class, 'index'])->name('lamaran.index');
+    Route::post('/peluang/{opportunity}/simpan', [StudentApplicationController::class, 'toggleSave'])->name('peluang.toggle-save');
+    Route::post('/peluang/{opportunity}/catat-lamaran', [StudentApplicationController::class, 'logApplication'])->name('peluang.log-application');
+    Route::delete('/peluang/{opportunity}/catat-lamaran', [StudentApplicationController::class, 'destroyLog'])->name('peluang.destroy-log');
 });
 
 // 2. Modul Admin Program Studi

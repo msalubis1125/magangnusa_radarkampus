@@ -71,6 +71,16 @@ class Opportunity extends Model
         return $this->hasMany(EmployerRequirement::class);
     }
 
+    public function savedByUsers(): HasMany
+    {
+        return $this->hasMany(SavedOpportunity::class);
+    }
+
+    public function applicationLogs(): HasMany
+    {
+        return $this->hasMany(ApplicationLog::class);
+    }
+
     /**
      * Scope: Hanya lowongan aktif
      */

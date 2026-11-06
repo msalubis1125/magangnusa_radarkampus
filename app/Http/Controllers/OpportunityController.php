@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ApplicationLog;
 use App\Models\EligibilityEvaluation;
 use App\Models\Opportunity;
+use App\Models\SavedOpportunity;
 use App\Models\StudentProfile;
 use App\Services\AuditService;
 use App\Services\EligibilityLensEngine;
@@ -32,9 +34,19 @@ class OpportunityController extends Controller
         $user = $request->user();
         $studentProfile = null;
         $latestEvaluation = null;
+        $isSaved = false;
+        $applicationLog = null;
 
         if ($user && $user->isMahasiswa()) {
             $studentProfile = StudentProfile::with('program')->where('user_id', $user->id)->first();
+
+            $isSaved = SavedOpportunity::where('user_id', $user->id)
+                ->where('opportunity_id', $opportunity->id)
+                ->exists();
+
+            $applicationLog = ApplicationLog::where('user_id', $user->id)
+                ->where('opportunity_id', $opportunity->id)
+                ->first();
 
             if ($studentProfile) {
                 $latestEvaluation = EligibilityEvaluation::with('items')
@@ -49,6 +61,8 @@ class OpportunityController extends Controller
             'opportunity' => $opportunity,
             'studentProfile' => $studentProfile,
             'latestEvaluation' => $latestEvaluation,
+            'isSaved' => $isSaved,
+            'applicationLog' => $applicationLog,
         ]);
     }
 

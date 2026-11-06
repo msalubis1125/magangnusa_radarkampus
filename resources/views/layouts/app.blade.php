@@ -43,6 +43,22 @@
                     </a>
 
                     @auth
+                        @if (auth()->user()->isMahasiswa())
+                            <a href="{{ route('mahasiswa.lamaran.index') }}" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition">
+                                Pelacakan & Simpanan
+                            </a>
+                            <a href="{{ route('mahasiswa.evaluasi.index') }}" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition">
+                                Evaluasi Kelayakan
+                            </a>
+                        @elseif (auth()->user()->isAdminProdi())
+                            <a href="{{ route('admin-prodi.verifikasi.index') }}" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition">
+                                Verifikasi
+                            </a>
+                            <a href="{{ route('admin-prodi.aturan.index') }}" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition">
+                                Aturan Akademik
+                            </a>
+                        @endif
+
                         <div class="flex items-center gap-3 border-l border-slate-200 pl-4">
                             <a href="{{ auth()->user()->getDashboardUrl() }}" class="inline-flex items-center gap-2 text-sm font-medium px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">
                                 <span>{{ auth()->user()->name }}</span>
@@ -72,6 +88,15 @@
             @if (session('status'))
                 <div class="p-4 mb-4 text-sm text-emerald-800 bg-emerald-50 rounded-lg border border-emerald-200" role="alert">
                     {{ session('status') }}
+                </div>
+            @endif
+
+            @if (session('success'))
+                <div class="p-4 mb-4 text-sm text-emerald-800 bg-emerald-50 rounded-lg border border-emerald-200 flex items-center gap-2" role="alert">
+                    <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>{{ session('success') }}</span>
                 </div>
             @endif
 

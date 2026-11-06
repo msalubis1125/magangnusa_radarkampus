@@ -160,20 +160,22 @@
             <!-- Kolom Samping: Aksi, Eligibility Lens Teaser, & Kontak Resmi -->
             <div class="lg:col-span-4 space-y-6">
                 
-                <!-- Aksi Kanal Resmi Perusahaan -->
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
-                    <h3 class="text-base font-bold text-slate-900 mb-2">Pendaftaran & Tindak Lanjut</h3>
-                    <p class="text-xs text-slate-500 mb-4 leading-relaxed">
-                        Pengiriman berkas lamaran dilakukan langsung melalui kanal resmi mitra perusahaan.
-                    </p>
+                <!-- Aksi Kanal Resmi Perusahaan & Bookmark -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900 mb-1">Pendaftaran & Tindak Lanjut</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Pengiriman berkas lamaran dilakukan langsung melalui kanal resmi mitra industri.
+                        </p>
+                    </div>
 
                     @if ($opportunity->is_deadline_passed)
-                        <div class="p-3 bg-rose-50 text-rose-800 rounded-xl border border-rose-200 text-xs font-semibold mb-4 text-center">
+                        <div class="p-3 bg-rose-50 text-rose-800 rounded-xl border border-rose-200 text-xs font-semibold text-center">
                             Pendaftaran lowongan ini telah ditutup.
                         </div>
                     @else
                         <a href="{{ $opportunity->official_application_url }}" target="_blank" rel="noopener noreferrer"
-                            class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs text-center shadow-xs transition flex items-center justify-center gap-2 mb-3">
+                            class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs text-center shadow-xs transition flex items-center justify-center gap-2">
                             <span>Buka Kanal Lamaran Resmi</span>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -181,10 +183,100 @@
                         </a>
                     @endif
 
+                    @auth
+                        @if (auth()->user()->isMahasiswa())
+                            <!-- Tombol Simpan / Bookmark -->
+                            <form action="{{ route('mahasiswa.peluang.toggle-save', $opportunity->id) }}" method="POST">
+                                @csrf
+                                <button type="submit" 
+                                    class="w-full py-2.5 px-4 rounded-xl border text-xs font-semibold transition flex items-center justify-center gap-2 {{ $isSaved ? 'bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50' }}">
+                                    @if ($isSaved)
+                                        <svg class="w-4 h-4 text-amber-500 fill-current" viewBox="0 0 24 24">
+                                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                                        </svg>
+                                        <span>Tersimpan di Daftar Minat (Hapus)</span>
+                                    @else
+                                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                                        </svg>
+                                        <span>Simpan Lowongan Ini</span>
+                                    @endif
+                                </button>
+                            </form>
+                        @endif
+                    @endauth
+
                     <div class="text-2xs text-slate-400 text-center">
                         Tautan resmi: <span class="font-mono text-slate-600 break-all">{{ $opportunity->official_application_url }}</span>
                     </div>
                 </div>
+
+                @auth
+                    @if (auth()->user()->isMahasiswa())
+                        <!-- Modul Catat Status Lamaran Mandiri (Status Lamaran: belum_melamar, dicatat_mahasiswa, proses, selesai) -->
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-base font-bold text-slate-900">Catat Tindak Lanjut</h3>
+                                @if ($applicationLog)
+                                    <span class="px-2 py-0.5 rounded text-2xs font-bold border {{ $applicationLog->status_badge_class }}">
+                                        {{ $applicationLog->status_label }}
+                                    </span>
+                                @else
+                                    <span class="px-2 py-0.5 rounded text-2xs font-medium bg-slate-100 text-slate-600 border border-slate-200">
+                                        Belum Dicatat
+                                    </span>
+                                @endif
+                            </div>
+
+                            <p class="text-xs text-slate-500 leading-relaxed">
+                                Catat status proses pendaftaran Anda secara mandiri untuk memantau perkembangan seleksi magang.
+                            </p>
+
+                            <form action="{{ route('mahasiswa.peluang.log-application', $opportunity->id) }}" method="POST" class="space-y-3">
+                                @csrf
+                                <div>
+                                    <label for="status" class="block text-xs font-semibold text-slate-700 mb-1">Status Lamaran Anda:</label>
+                                    <select name="status" id="status" required class="w-full text-xs rounded-xl border-slate-200 focus:border-indigo-500 focus:ring focus:ring-indigo-200">
+                                        <option value="belum_melamar" {{ ($applicationLog?->status === 'belum_melamar') ? 'selected' : '' }}>Belum Melamar</option>
+                                        <option value="dicatat_mahasiswa" {{ ($applicationLog?->status === 'dicatat_mahasiswa') ? 'selected' : '' }}>Sudah Submit di Portal Mitra</option>
+                                        <option value="proses" {{ ($applicationLog?->status === 'proses') ? 'selected' : '' }}>Sedang Proses Seleksi / Interview</option>
+                                        <option value="selesai" {{ ($applicationLog?->status === 'selesai') ? 'selected' : '' }}>Selesai / Terkonfirmasi</option>
+                                    </select>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div>
+                                        <label for="applied_at" class="block text-2xs font-semibold text-slate-700 mb-1">Tanggal Submit:</label>
+                                        <input type="date" name="applied_at" id="applied_at" 
+                                            value="{{ old('applied_at', $applicationLog?->applied_at?->format('Y-m-d')) }}"
+                                            class="w-full text-xs rounded-xl border-slate-200 focus:border-indigo-500 focus:ring focus:ring-indigo-200">
+                                    </div>
+                                    <div>
+                                        <label for="application_number" class="block text-2xs font-semibold text-slate-700 mb-1">No. Registrasi / ID:</label>
+                                        <input type="text" name="application_number" id="application_number" placeholder="Contoh: REG-2026-09"
+                                            value="{{ old('application_number', $applicationLog?->application_number) }}"
+                                            class="w-full text-xs rounded-xl border-slate-200 focus:border-indigo-500 focus:ring focus:ring-indigo-200">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="notes" class="block text-2xs font-semibold text-slate-700 mb-1">Catatan Pribadi Mahasiswa:</label>
+                                    <textarea name="notes" id="notes" rows="2" placeholder="Contoh: Sudah mengirim CV dan surat pengantar prodi..."
+                                        class="w-full text-xs rounded-xl border-slate-200 focus:border-indigo-500 focus:ring focus:ring-indigo-200">{{ old('notes', $applicationLog?->notes) }}</textarea>
+                                </div>
+
+                                <button type="submit" 
+                                    class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs shadow-xs transition">
+                                    {{ $applicationLog ? 'Perbarui Catatan Lamaran' : 'Simpan Catatan Lamaran' }}
+                                </button>
+                            </form>
+
+                            <div class="p-3 bg-slate-50 rounded-xl text-3xs text-slate-500 border border-slate-200 leading-normal">
+                                <strong>Pemberitahuan:</strong> Log ini bersifat mandiri dan dicatat oleh Anda sendiri. Informasi ini tidak mengubah status penerimaan di sistem mitra atau sistem perizinan kampus.
+                            </div>
+                        </div>
+                    @endif
+                @endauth
 
                 <!-- Modul Eligibility Lens (Mesin Deterministik Backend) -->
                 <div class="bg-indigo-50/80 p-6 rounded-2xl border border-indigo-200 shadow-2xs">

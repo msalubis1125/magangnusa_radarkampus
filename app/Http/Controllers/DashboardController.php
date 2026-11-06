@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ApplicationLog;
 use App\Models\AuditLog;
 use App\Models\Company;
+use App\Models\EligibilityEvaluation;
 use App\Models\Institution;
 use App\Models\Membership;
 use App\Models\Opportunity;
 use App\Models\Program;
+use App\Models\SavedOpportunity;
 use App\Models\StudentProfile;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -23,9 +26,35 @@ class DashboardController extends Controller
         $user = $request->user();
         $profile = StudentProfile::with('program.institution')->where('user_id', $user->id)->first();
 
+        // Data Irisan 4: Simpanan & Pelacakan Lamaran Mahasiswa
+        $savedOpportunities = SavedOpportunity::with(['opportunity.company'])
+            ->where('user_id', $user->id)
+            ->latest()
+            ->take(4)
+            ->get();
+        $savedCount = SavedOpportunity::where('user_id', $user->id)->count();
+
+        $applicationLogs = ApplicationLog::with(['opportunity.company'])
+            ->where('user_id', $user->id)
+            ->latest('updated_at')
+            ->take(4)
+            ->get();
+        $applicationLogsCount = ApplicationLog::where('user_id', $user->id)->count();
+
+        $latestEvaluations = EligibilityEvaluation::with(['opportunity.company'])
+            ->where('user_id', $user->id)
+            ->latest('evaluated_at')
+            ->take(3)
+            ->get();
+
         return view('dashboard.mahasiswa', [
             'user' => $user,
             'profile' => $profile,
+            'savedOpportunities' => $savedOpportunities,
+            'savedCount' => $savedCount,
+            'applicationLogs' => $applicationLogs,
+            'applicationLogsCount' => $applicationLogsCount,
+            'latestEvaluations' => $latestEvaluations,
         ]);
     }
 
@@ -77,6 +106,23 @@ class DashboardController extends Controller
             ->get();
         }
 
+        // Agregasi Pelacakan Lamaran Mahasiswa Prodi
+        $studentUserIds = $program ? StudentProfile::where('program_id', $program->id)->pluck('user_id') : collect();
+
+        $studentApplicationStats = [
+            'total_students_applied' => ApplicationLog::whereIn('user_id', $studentUserIds)->distinct('user_id')->count('user_id'),
+            'total_logs' => ApplicationLog::whereIn('user_id', $studentUserIds)->count(),
+            'dicatat' => ApplicationLog::whereIn('user_id', $studentUserIds)->where('status', ApplicationLog::STATUS_DICATAT)->count(),
+            'proses' => ApplicationLog::whereIn('user_id', $studentUserIds)->where('status', ApplicationLog::STATUS_PROSES)->count(),
+            'selesai' => ApplicationLog::whereIn('user_id', $studentUserIds)->where('status', ApplicationLog::STATUS_SELESAI)->count(),
+        ];
+
+        $recentStudentApplications = ApplicationLog::with(['user.studentProfile', 'opportunity.company'])
+            ->whereIn('user_id', $studentUserIds)
+            ->latest('updated_at')
+            ->take(6)
+            ->get();
+
         return view('dashboard.admin-prodi', [
             'user' => $user,
             'membership' => $membership,
@@ -86,6 +132,8 @@ class DashboardController extends Controller
             'pendingVerificationCount' => $pendingVerificationCount,
             'approvedCount' => $approvedCount,
             'recentOpportunities' => $recentOpportunities,
+            'studentApplicationStats' => $studentApplicationStats,
+            'recentStudentApplications' => $recentStudentApplications,
         ]);
     }
 
@@ -138,6 +186,8 @@ class DashboardController extends Controller
         $totalCompanies = Company::count();
         $totalStudents = StudentProfile::count();
         $totalAuditLogs = AuditLog::count();
+        $totalSaved = SavedOpportunity::count();
+        $totalApplicationLogs = ApplicationLog::count();
 
         $recentUsers = User::latest()->take(5)->get();
         $recentAuditLogs = AuditLog::with('user')->latest()->take(8)->get();
@@ -150,6 +200,8 @@ class DashboardController extends Controller
             'totalCompanies' => $totalCompanies,
             'totalStudents' => $totalStudents,
             'totalAuditLogs' => $totalAuditLogs,
+            'totalSaved' => $totalSaved,
+            'totalApplicationLogs' => $totalApplicationLogs,
             'recentUsers' => $recentUsers,
             'recentAuditLogs' => $recentAuditLogs,
         ]);

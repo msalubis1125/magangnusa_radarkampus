@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\AcademicRule;
 use App\Models\AcademicRuleSet;
+use App\Models\ApplicationLog;
 use App\Models\AuditLog;
 use App\Models\Company;
 use App\Models\EmployerRequirement;
@@ -11,6 +12,7 @@ use App\Models\Institution;
 use App\Models\Membership;
 use App\Models\Opportunity;
 use App\Models\Program;
+use App\Models\SavedOpportunity;
 use App\Models\StudentProfile;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -454,6 +456,25 @@ class MagangNusaDemoSeeder extends Seeder
 
         // 6. Rekam Jejak Audit Trail Awal (Section 8 Spesifikasi)
         AuditLog::truncate();
+        SavedOpportunity::truncate();
+        ApplicationLog::truncate();
+
+        // 7. Data Simulasi Simpanan & Log Lamaran Mahasiswa (Irisan 4)
+        SavedOpportunity::create([
+            'user_id' => $userMahasiswa->id,
+            'opportunity_id' => $oppAnalyst->id,
+            'notes' => 'Lowongan analis sistem sangat cocok dengan fokus skripsi proses bisnis.',
+        ]);
+
+        ApplicationLog::create([
+            'user_id' => $userMahasiswa->id,
+            'opportunity_id' => $oppBackend->id,
+            'status' => ApplicationLog::STATUS_PROSES,
+            'applied_at' => now()->subDays(5),
+            'application_number' => 'REG-TEKNO-2026-081',
+            'notes' => 'Sudah submit CV, transkrip nilai, dan tautan GitHub. Menerima undangan interview teknis online.',
+            'external_application_url' => 'https://tekno-nusantara.example.id/karir/junior-backend-intern',
+        ]);
 
         AuditLog::create([
             'user_id' => $userPerusahaan->id,

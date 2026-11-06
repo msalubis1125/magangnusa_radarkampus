@@ -82,6 +82,22 @@ class User extends Authenticatable
     }
 
     /**
+     * Peluang yang disimpan oleh mahasiswa.
+     */
+    public function savedOpportunities(): HasMany
+    {
+        return $this->hasMany(SavedOpportunity::class);
+    }
+
+    /**
+     * Log pelacakan lamaran mandiri mahasiswa.
+     */
+    public function applicationLogs(): HasMany
+    {
+        return $this->hasMany(ApplicationLog::class);
+    }
+
+    /**
      * Pengecekan peran pengguna.
      */
     public function hasRole(string|array $roles): bool
