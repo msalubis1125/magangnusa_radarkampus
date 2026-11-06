@@ -7,6 +7,10 @@
 
     <title>{{ $title ?? 'MAGANGNUSA — Jalur Pengalaman Industri Mahasiswa' }}</title>
 
+    <!-- Favicon Brand MAGANGNUSA -->
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+    <link rel="shortcut icon" type="image/png" href="{{ asset('favicon.png') }}">
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800|jetbrains-mono:400,500,600&display=swap" rel="stylesheet" />
@@ -51,12 +55,10 @@
                     <div class="flex flex-col flex-1 bg-slate-900 px-6 pb-6 pt-5">
                         <div class="flex items-center justify-between mb-6">
                             <a href="{{ route('home') }}" class="flex items-center gap-2.5 font-bold text-xl text-white tracking-tight">
-                                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-indigo-400 flex items-center justify-center text-white shadow-md">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-                                    </svg>
+                                <div class="w-10 h-10 rounded-2xl bg-brand-navy-950 p-1.5 border border-brand-navy-700/60 flex items-center justify-center shrink-0 shadow-md">
+                                    <img src="{{ asset('images/brand/logo-dark-mark.png') }}" alt="MAGANGNUSA Mark" class="w-full h-full object-contain">
                                 </div>
-                                <span>MAGANG<span class="text-indigo-400">NUSA</span></span>
+                                <span class="font-black text-lg text-white tracking-tight">MAGANG<span class="text-brand-teal-500">NUSA</span></span>
                             </a>
                             <button type="button" @click="sidebarOpen = false" class="text-slate-400 hover:text-white p-1">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -101,15 +103,13 @@
             <div class="flex flex-col flex-1 px-5 py-6">
                 <!-- Brand Logo -->
                 <div class="flex items-center gap-3 mb-8 px-2">
-                    <a href="{{ route('home') }}" class="flex items-center gap-2.5 font-extrabold text-xl text-white tracking-tight">
-                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-indigo-400 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-                            </svg>
+                    <a href="{{ route('home') }}" class="flex items-center gap-3 font-extrabold text-xl text-white tracking-tight group">
+                        <div class="w-11 h-11 rounded-2xl bg-brand-navy-950 p-1.5 border border-brand-navy-700/60 flex items-center justify-center shrink-0 shadow-md group-hover:border-brand-teal-500/50 transition">
+                            <img src="{{ asset('images/brand/logo-dark-mark.png') }}" alt="MAGANGNUSA Mark" class="w-full h-full object-contain">
                         </div>
                         <div>
-                            <span class="block leading-none">MAGANG<span class="text-indigo-400">NUSA</span></span>
-                            <span class="text-3xs text-slate-400 font-medium tracking-normal mt-1 block">Jalur Magang Industri</span>
+                            <span class="block leading-none font-black text-base text-white">MAGANG<span class="text-brand-teal-500">NUSA</span></span>
+                            <span class="text-4xs text-slate-400 font-bold tracking-wider uppercase mt-1 block">Jalur Magang Industri</span>
                         </div>
                     </a>
                 </div>
@@ -259,17 +259,17 @@
             <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40 shadow-xs">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="flex justify-between h-16 items-center">
-                        <!-- Brand Identity -->
+                        <!-- Brand Identity (Dribbble Logo Integration) -->
                         <div class="flex items-center gap-3">
-                            <a href="{{ route('home') }}" class="flex items-center gap-2.5 font-extrabold text-xl text-indigo-700 tracking-tight">
-                                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-700 to-indigo-500 flex items-center justify-center text-white shadow-md">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-                                    </svg>
+                            <a href="{{ route('home') }}" class="flex items-center gap-2.5 group">
+                                <img src="{{ asset('images/brand/logo-horizontal.png') }}" alt="MAGANGNUSA" class="h-9 w-auto object-contain hidden sm:block">
+                                <div class="flex items-center gap-2 sm:hidden">
+                                    <img src="{{ asset('images/brand/logo-mark.png') }}" alt="MAGANGNUSA" class="h-8 w-auto object-contain">
+                                    <span class="font-black text-lg text-brand-navy-900 tracking-tight">MAGANG<span class="text-brand-corporate-600">NUSA</span></span>
                                 </div>
-                                <span class="text-indigo-900">MAGANG<span class="text-indigo-600">NUSA</span></span>
                             </a>
-                            <span class="hidden md:inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-3xs font-extrabold bg-indigo-50 text-indigo-800 border border-indigo-200">
+                            <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-4xs font-extrabold bg-brand-navy-50 text-brand-navy-800 border border-brand-navy-100">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-teal-500 animate-pulse"></span>
                                 <span>Skala Nasional</span> · <span>Lintas Jurusan</span>
                             </span>
                         </div>
@@ -289,10 +289,10 @@
                         <!-- Action Button & Mobile Toggle -->
                         <div class="flex items-center gap-3">
                             <a href="{{ route('login') }}" 
-                                class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs shadow-md shadow-indigo-600/20 transition flex items-center gap-1.5">
+                                class="px-4 py-2 rounded-2xl bg-brand-navy-800 hover:bg-brand-navy-900 text-white font-extrabold text-xs shadow-md shadow-brand-navy-900/25 transition-all duration-200 flex items-center gap-1.5 border border-brand-navy-700/60">
                                 <span>Portal SSO / Masuk</span>
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                <svg class="w-3.5 h-3.5 text-brand-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                                 </svg>
                             </a>
 
@@ -327,11 +327,9 @@
                     <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
                         <!-- Kolom 1: Profil Brand & Kampus -->
                         <div class="md:col-span-2 space-y-3">
-                            <div class="flex items-center gap-2.5 font-extrabold text-lg text-indigo-900">
-                                <div class="w-7 h-7 rounded-lg bg-indigo-900 text-white font-mono font-bold text-xs flex items-center justify-center">
-                                    MN
-                                </div>
-                                <span>MAGANG<span class="text-indigo-600">NUSA</span></span>
+                            <div class="flex items-center gap-3 font-extrabold text-lg text-brand-navy-900">
+                                <img src="{{ asset('images/brand/logo-mark.png') }}" alt="MAGANGNUSA" class="h-8 w-auto object-contain">
+                                <span>MAGANG<span class="text-brand-corporate-600">NUSA</span></span>
                             </div>
                             <p class="text-xs text-slate-600 leading-relaxed max-w-md">
                                 Platform Nasional Tata Kelola Magang Industri Berkelanjutan. Menghubungkan kurikulum akademik Jurusan Teknik Informatika, Sistem Informasi, dan rumpun komputasi di seluruh Indonesia dengan mitra industri terpercaya melalui standar 20 SKS MBKM.

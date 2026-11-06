@@ -3,10 +3,11 @@
         <div class="grid lg:grid-cols-12 gap-8 items-start">
             
             <!-- Kolom Kiri: Form Login Standar -->
-            <div class="lg:col-span-5 bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="lg:col-span-5 bg-white p-8 rounded-3xl border border-slate-200/90 shadow-sm">
                 <div class="mb-6">
-                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Masuk ke MAGANGNUSA</h1>
-                    <p class="text-sm text-slate-500 mt-1">Masukkan kredensial akun Anda untuk mengakses dashboard.</p>
+                    <img src="{{ asset('images/brand/logo-horizontal.png') }}" alt="MAGANGNUSA" class="h-10 w-auto object-contain mb-4">
+                    <h1 class="text-2xl font-black text-slate-900 tracking-tight">Masuk ke Portal</h1>
+                    <p class="text-xs text-slate-500 mt-1">Masukkan kredensial akun terverifikasi Anda untuk mengakses dashboard.</p>
                 </div>
 
                 <form method="POST" action="{{ route('login') }}" class="space-y-4">
@@ -15,13 +16,13 @@
                     <div>
                         <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Alamat Email</label>
                         <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus
-                            class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm transition">
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm transition">
                     </div>
 
                     <div>
                         <label for="password" class="block text-sm font-medium text-slate-700 mb-1">Kata Sandi</label>
                         <input id="password" type="password" name="password" required
-                            class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm transition">
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm transition">
                     </div>
 
                     <div class="flex items-center justify-between text-sm">
@@ -32,7 +33,7 @@
                     </div>
 
                     <button type="submit"
-                        class="w-full py-3 px-4 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 shadow-xs transition">
+                        class="w-full py-3 px-4 rounded-2xl bg-brand-navy-800 text-white font-extrabold hover:bg-brand-navy-900 shadow-md shadow-brand-navy-900/20 transition">
                         Masuk Sekarang
                     </button>
                 </form>

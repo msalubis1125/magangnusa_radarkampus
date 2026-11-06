@@ -12,6 +12,35 @@
     --text-3xs--line-height: 0.875rem;
     --text-2xs: 0.6875rem;
     --text-2xs--line-height: 1rem;
+
+    --color-brand-navy-950: #011d42;
+    --color-brand-navy-900: #01295c;
+    --color-brand-navy-800: #022b5e;
+    --color-brand-navy-700: #0a3d7c;
+    --color-brand-navy-600: #12519c;
+    --color-brand-navy-100: #e2ecf7;
+    --color-brand-navy-50: #f0f5fa;
+
+    --color-brand-teal-800: #015e61;
+    --color-brand-teal-700: #01777b;
+    --color-brand-teal-600: #019094;
+    --color-brand-teal-500: #02a4a8;
+    --color-brand-teal-100: #d0f0f1;
+    --color-brand-teal-50: #e8f8f8;
+
+    --color-brand-corporate-800: #084375;
+    --color-brand-corporate-700: #0a528e;
+    --color-brand-corporate-600: #0c5fa5;
+    --color-brand-corporate-500: #1777cb;
+    --color-brand-corporate-100: #d6e9f8;
+    --color-brand-corporate-50: #eef6fd;
+
+    --color-brand-gold-700: #c29300;
+    --color-brand-gold-600: #dfa900;
+    --color-brand-gold-500: #fabf01;
+    --color-brand-gold-400: #ffcf33;
+    --color-brand-gold-100: #fff3c6;
+    --color-brand-gold-50: #fffbeb;
 }
 
 @utility text-4xs {
