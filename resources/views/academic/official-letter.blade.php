@@ -34,15 +34,28 @@
     <!-- Top Action Bar (Screen Only) -->
     <div class="max-w-4xl mx-auto mb-6 no-print">
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <a href="{{ route('mahasiswa.lamaran.index') }}" 
-                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition">
-                    &larr; Kembali ke Pelacak Lamaran
+            <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                <a href="{{ route('home') }}" 
+                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition shadow-2xs">
+                    &larr; Beranda MAGANGNUSA
                 </a>
-                <span class="text-xs text-slate-400">|</span>
+                @auth
+                    @if (auth()->user()->isMahasiswa())
+                        <a href="{{ route('mahasiswa.lamaran.index') }}" 
+                           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition">
+                            Pelacak Lamaran
+                        </a>
+                    @elseif (auth()->user()->isAdminSistem())
+                        <a href="{{ route('admin-sistem.integrasi') }}" 
+                           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition">
+                            Konsol Integrasi
+                        </a>
+                    @endif
+                @endauth
+                <span class="text-xs text-slate-300 hidden sm:inline">|</span>
                 <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    Dokumen Sah & Terverifikasi Digital
+                    Dokumen Sah &amp; Terverifikasi Digital
                 </span>
             </div>
 

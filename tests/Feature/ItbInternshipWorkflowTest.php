@@ -207,6 +207,20 @@ class ItbInternshipWorkflowTest extends TestCase
         $response->assertSee('SEGEL DIGITAL KRIPTOGRAFIS SHA-256');
         $response->assertSee($application->digital_seal_sha256);
         $response->assertSee('20 SKS');
+        $response->assertSee('Beranda MAGANGNUSA');
+        $response->assertSee(route('home'));
+    }
+
+    /**
+     * Halaman login portal dapat diakses tanpa kegagalan route exception.
+     */
+    public function test_login_page_renders_successfully(): void
+    {
+        $response = $this->get('/login');
+        $response->assertStatus(200)
+            ->assertSee('Masuk ke Portal')
+            ->assertSee('Alamat Email')
+            ->assertSee('Kata Sandi');
     }
 
     /**
