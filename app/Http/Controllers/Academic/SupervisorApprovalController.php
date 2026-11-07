@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Academic;
 
 use App\Http\Controllers\Controller;
 use App\Models\ApplicationLog;
+use App\Models\InternshipLogbook;
 use App\Services\AuditService;
+use App\Services\InternshipLogbookService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -126,5 +128,47 @@ class SupervisorApprovalController extends Controller
         }
 
         return redirect()->route('surat.tugas', $application->verification_token);
+    }
+
+    /**
+     * Dosen Pembimbing meninjau progres Smart Schedule 24 Minggu & Logbook 960 Jam mahasiswa.
+     */
+    public function logbookReview(string $token, Request $request, InternshipLogbookService $logbookService): View
+    {
+        $application = ApplicationLog::with([
+            'user.studentProfile.program.institution',
+            'opportunity.company',
+            'supervisor',
+            'logbooks' => function ($q) {
+                $q->orderBy('week_number', 'asc');
+            }
+        ])
+        ->where('verification_token', $token)
+        ->firstOrFail();
+
+        $metrics = $logbookService->getSummaryMetrics($application);
+
+        return view('academic.supervisor-logbook', [
+            'application' => $application,
+            'token' => $token,
+            'metrics' => $metrics,
+            'logbooks' => $application->logbooks,
+        ]);
+    }
+
+    /**
+     * Dosen Pembimbing memvalidasi ketercapaian CPL akademik 20 SKS pada logbook mingguan.
+     */
+    public function logbookValidate(string $token, int $logbookId, Request $request, InternshipLogbookService $logbookService): RedirectResponse
+    {
+        $application = ApplicationLog::where('verification_token', $token)->firstOrFail();
+        $logbook = InternshipLogbook::where('application_log_id', $application->id)->findOrFail($logbookId);
+
+        $notes = $request->input('supervisor_feedback', 'Tervalidasi memenuhi Capaian Pembelajaran Lulusan (CPL) program studi STEI ITB.');
+        $actor = $request->user() ?? $application->supervisor ?? $application->user;
+
+        $logbookService->validateBySupervisor($logbook, $notes, $actor);
+
+        return back()->with('success', "Logbook Minggu ke-{$logbook->week_number} resmi divalidasi CPL akademik 20 SKS. Segel akhir SHA-256 telah terkunci secara permanen.");
     }
 }

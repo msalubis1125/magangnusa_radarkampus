@@ -159,9 +159,13 @@
 
                             <div class="flex items-center gap-2.5 shrink-0 flex-wrap">
                                 @if ($log->status === \App\Models\ApplicationLog::STATUS_APPROVED_DOSEN && $log->verification_token)
+                                    <a href="{{ route('mahasiswa.lamaran.logbook', $log->id) }}" 
+                                        class="px-4 py-2.5 rounded-xl bg-[#0066CC] hover:bg-blue-700 text-white font-extrabold text-xs transition flex items-center gap-2 shadow-sm shadow-blue-600/20">
+                                        <span>📅 Smart Schedule &amp; Logbook (960 Jam)</span>
+                                    </a>
                                     <a href="{{ route('surat.tugas', $log->verification_token) }}" 
                                         class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition flex items-center gap-2 shadow-sm shadow-emerald-600/20">
-                                        <span>📄 Surat Tugas Resmi (E-Signature)</span>
+                                        <span>📄 Surat Tugas (E-Seal)</span>
                                     </a>
                                 @elseif ($log->status === \App\Models\ApplicationLog::STATUS_DITERIMA && $log->verification_token)
                                     <a href="{{ route('dosen.review', $log->verification_token) }}" 

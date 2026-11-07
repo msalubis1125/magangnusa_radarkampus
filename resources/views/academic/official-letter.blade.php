@@ -45,6 +45,15 @@
                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition">
                             Pelacak Lamaran
                         </a>
+                        <a href="{{ route('mahasiswa.lamaran.logbook', $application->id) }}" 
+                           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-blue-200 bg-blue-50 text-xs font-bold text-[#0066CC] hover:bg-blue-100 transition">
+                            📅 Logbook (960 Jam)
+                        </a>
+                    @elseif (auth()->user()->isDosen())
+                        <a href="{{ route('dosen.logbook', $token) }}" 
+                           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-indigo-200 bg-indigo-50 text-xs font-bold text-indigo-700 hover:bg-indigo-100 transition">
+                            Validasi Logbook (960 Jam)
+                        </a>
                     @elseif (auth()->user()->isAdminSistem())
                         <a href="{{ route('admin-sistem.integrasi') }}" 
                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition">

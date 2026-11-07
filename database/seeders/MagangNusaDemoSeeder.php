@@ -9,6 +9,7 @@ use App\Models\AuditLog;
 use App\Models\Company;
 use App\Models\EmployerRequirement;
 use App\Models\Institution;
+use App\Models\InternshipLogbook;
 use App\Models\Membership;
 use App\Models\Opportunity;
 use App\Models\Program;
@@ -837,6 +838,7 @@ class MagangNusaDemoSeeder extends Seeder
         // 7. Reset data dinamis
         AuditLog::truncate();
         SavedOpportunity::truncate();
+        InternshipLogbook::truncate();
         ApplicationLog::truncate();
 
         // 8. Seeding Data Pelacakan & Ekosistem Magang ITB
@@ -875,16 +877,16 @@ class MagangNusaDemoSeeder extends Seeder
             ],
         ];
 
-        ApplicationLog::create([
+        $appBackend = ApplicationLog::create([
             'user_id' => $userMahasiswaITB->id,
             'opportunity_id' => $oppBackend->id,
             'status' => ApplicationLog::STATUS_APPROVED_DOSEN,
-            'applied_at' => now()->subDays(10),
-            'interview_scheduled_at' => now()->subDays(7),
+            'applied_at' => now()->subDays(60),
+            'interview_scheduled_at' => now()->subDays(55),
             'application_number' => 'ITB-APP-2611-A812',
             'partner_notes' => 'Kandidat lulus interview teknis algoritma dan arsitektur database dengan nilai memuaskan A.',
             'supervisor_id' => $userDosenITB->id,
-            'supervisor_approved_at' => now()->subDays(2),
+            'supervisor_approved_at' => now()->subDays(50),
             'supervisor_notes' => 'Disetujui untuk ekuivalensi penuh 20 SKS MBKM Magang Industri STEI ITB.',
             'verification_token' => 'itb-letter-sample-token-2026',
             'official_letter_number' => 'No. 342/IT1.C01/PP/2026',
@@ -894,6 +896,123 @@ class MagangNusaDemoSeeder extends Seeder
             'notes' => 'Lamaran jalur resmi STEI ITB ke PT Teknologi Nusantara Solusi.',
             'external_application_url' => $oppBackend->official_application_url,
         ]);
+
+        // Seeding 8 Minggu Logbook Realistis (Total: 320 Jam Terverifikasi & Tervalidasi 3-Pihak)
+        $sampleLogsData = [
+            [
+                'week' => 1,
+                'days_ago' => 49,
+                'phase' => 'Fase 1: Onboarding, Orientasi Arsitektur & Lingkungan Rekayasa',
+                'title' => 'Onboarding Teknis, Setup Docker Staging & Audit Arsitektur Awal',
+                'desc' => 'Melakukan orientasi budaya engineering PT Teknologi Nusantara Solusi, instalasi docker-compose local environment, konfigurasi VPN internal, dan memahami standar clean architecture microservices.',
+                'url' => 'https://github.com/magangnusa-demo/backend-service/pull/1',
+                'tags' => ['Docker', 'Clean Architecture', 'Environment Setup'],
+                'm_notes' => 'Ahmad menyelesaikan setup dan memahami guideline git flow dalam waktu kurang dari 2 hari. Sangat mandiri.',
+                's_notes' => 'Tervalidasi CPL Pembelajaran Pemrograman & Lingkungan Rekayasa STEI ITB.',
+            ],
+            [
+                'week' => 2,
+                'days_ago' => 42,
+                'phase' => 'Fase 1: Onboarding, Orientasi Arsitektur & Lingkungan Rekayasa',
+                'title' => 'Analisis Skema Database & Kepatuhan Standar UU PDP No. 27/2022',
+                'desc' => 'Mengkaji diagram ERD basis data PostgreSQL, melakukan identifikasi kolom PII (Personally Identifiable Information), serta menyusun dokumen audit kepatuhan enkripsi data at-rest.',
+                'url' => 'https://github.com/magangnusa-demo/backend-service/pull/4',
+                'tags' => ['PostgreSQL', 'UU PDP 2022', 'Data Modeling'],
+                'm_notes' => 'Pemahaman regulasi UU PDP sangat baik dan rekomendasi enkripsi diadopsi langsung oleh tim security.',
+                's_notes' => 'Tervalidasi CPL Etika Profesi & Keamanan Data Akademik.',
+            ],
+            [
+                'week' => 3,
+                'days_ago' => 35,
+                'phase' => 'Fase 1: Onboarding, Orientasi Arsitektur & Lingkungan Rekayasa',
+                'title' => 'Implementasi Service Layer Autentikasi OAuth2 & Role-Based Access Control',
+                'desc' => 'Membangun middleware RBAC untuk memisahkan hak akses antara Administrator Sistem, Evaluator, dan Peserta Magang dengan JWT claim token.',
+                'url' => 'https://github.com/magangnusa-demo/backend-service/pull/9',
+                'tags' => ['OAuth2', 'RBAC', 'Middleware Security'],
+                'm_notes' => 'Kode sangat modular, penamaan class konsisten dengan domain-driven design perusahaan.',
+                's_notes' => 'Tervalidasi CPL Rekayasa Sistem Berorientasi Objek Lanjut.',
+            ],
+            [
+                'week' => 4,
+                'days_ago' => 28,
+                'phase' => 'Fase 1: Onboarding, Orientasi Arsitektur & Lingkungan Rekayasa',
+                'title' => 'Refactoring Skema Logging & Penerbitan Tamper-Evident SHA-256 Seals',
+                'desc' => 'Mengintegrasikan fungsi kriptografi SHA-256 pada setiap mutasi data audit trail untuk menjamin keabsahan bukti pemagangan untuk pelaporan Super Tax Deduction PMK 128.',
+                'url' => 'https://github.com/magangnusa-demo/backend-service/pull/15',
+                'tags' => ['Cryptography', 'SHA-256', 'Audit Trail PMK 128'],
+                'm_notes' => 'Fase 1 tuntas dengan hasil evaluasi sempurna (160 jam). Siap masuk sprint implementasi fitur inti.',
+                's_notes' => 'Evaluasi Akhir Fase 1: Capaian Pembelajaran Lulusan terpenuhi 100%.',
+            ],
+            [
+                'week' => 5,
+                'days_ago' => 21,
+                'phase' => 'Fase 2: Implementasi Layanan Backend & Modul Basis Data',
+                'title' => 'Pengembangan RESTful API Integrasi Akademik SIAKAD Kampus',
+                'desc' => 'Mengembangkan endpoint verifikasi data mahasiswa dengan signature header HMAC SHA-256 dan penanganan error failover sesuai standar interoperabilitas nasional.',
+                'url' => 'https://github.com/magangnusa-demo/backend-service/pull/22',
+                'tags' => ['REST API', 'HMAC SHA-256', 'SIAKAD Gateway'],
+                'm_notes' => 'API contract testing berjalan lancar saat disimulasikan bersama mock server ITB.',
+                's_notes' => 'Tervalidasi CPL Interoperabilitas & Komunikasi Antar Sistem Perangkat Lunak.',
+            ],
+            [
+                'week' => 6,
+                'days_ago' => 14,
+                'phase' => 'Fase 2: Implementasi Layanan Backend & Modul Basis Data',
+                'title' => 'Pembangunan Asynchronous Webhook Dispatcher untuk Enterprise ATS HRD',
+                'desc' => 'Membuat asynchronous webhook worker untuk mengirim status seleksi pelamar dan Letter of Acceptance (LoA) secara otomatis dari ATS mitra industri.',
+                'url' => 'https://github.com/magangnusa-demo/backend-service/pull/28',
+                'tags' => ['Webhooks', 'Queue Worker', 'Event-Driven'],
+                'm_notes' => 'Penanganan retry exponential backoff sangat stabil di bawah uji latensi simulasi.',
+                's_notes' => 'Tervalidasi CPL Arsitektur Sistem Terdistribusi & Message Broker.',
+            ],
+            [
+                'week' => 7,
+                'days_ago' => 7,
+                'phase' => 'Fase 2: Implementasi Layanan Backend & Modul Basis Data',
+                'title' => 'Otomatisasi Automated Test Suite PHPUnit (Integrasi & Regression Test)',
+                'desc' => 'Menulis unit dan feature tests untuk menguji alur integrasi end-to-end, memastikan zero failure pada regression test suite dan coverage di atas 85%.',
+                'url' => 'https://github.com/magangnusa-demo/backend-service/pull/35',
+                'tags' => ['PHPUnit', 'Automated Testing', 'CI/CD Pipeline'],
+                'm_notes' => 'Test suite coverage modul mencapai 90%. Kualitas verifikasi kode sangat terjamin.',
+                's_notes' => 'Tervalidasi CPL Penjaminan Mutu & Pengujian Perangkat Lunak (QA).',
+            ],
+            [
+                'week' => 8,
+                'days_ago' => 1,
+                'phase' => 'Fase 2: Implementasi Layanan Backend & Modul Basis Data',
+                'title' => 'Integrasi Dasbor Smart Schedule & Penghitungan Akumulasi 960 Jam MBKM',
+                'desc' => 'Membangun tampilan visual radial gauge dan timeline 24 minggu untuk memantau ritme jam kerja magang mahasiswa berbasis ekuivalensi 20 SKS terstandarisasi.',
+                'url' => 'https://github.com/magangnusa-demo/backend-service/pull/42',
+                'tags' => ['Smart Schedule', 'Bento UI', 'MBKM 20 SKS'],
+                'm_notes' => 'Akumulasi jam kerja tervalidasi mencapai 320 Jam (33.3%). Evaluasi tengah semester berjalan sangat mulus.',
+                's_notes' => 'Validasi Dosen STEI ITB: Minggu ke-8 tuntas disahkan. Mahasiswa siap melanjutkan sprint Minggu ke-9.',
+            ],
+        ];
+
+        foreach ($sampleLogsData as $item) {
+            $log = InternshipLogbook::create([
+                'application_log_id' => $appBackend->id,
+                'week_number' => $item['week'],
+                'activity_date' => now()->subDays($item['days_ago'])->toDateString(),
+                'hours_spent' => 40,
+                'phase_milestone' => $item['phase'],
+                'activity_title' => $item['title'],
+                'activity_description' => $item['desc'],
+                'artifact_url' => $item['url'],
+                'competency_tags' => $item['tags'],
+                'mentor_status' => InternshipLogbook::MENTOR_STATUS_APPROVED,
+                'mentor_rating' => 5,
+                'mentor_feedback' => $item['m_notes'],
+                'mentor_approved_at' => now()->subDays($item['days_ago'])->addHours(6),
+                'supervisor_status' => InternshipLogbook::SUPERVISOR_STATUS_VALIDATED,
+                'supervisor_feedback' => $item['s_notes'],
+                'supervisor_validated_at' => now()->subDays($item['days_ago'])->addHours(12),
+            ]);
+
+            $log->update([
+                'hash_sha256' => $log->computeSha256Seal(),
+            ]);
+        }
 
         // B. Mahasiswa ITB - Lamaran 2 (STATUS: DITERIMA MITRA, MENUNGGU PERSETUJUAN DOSEN)
         ApplicationLog::create([

@@ -175,19 +175,37 @@
                 </div>
 
                 <!-- Gate 4: Pelaksanaan & Logbook 24 Minggu -->
-                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-2">
-                    <div class="flex items-center justify-between">
-                        <span class="text-4xs font-mono font-extrabold uppercase text-slate-400">Gate 04</span>
-                        <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-[10px] font-bold">4</span>
+                @if ($approvedLetter)
+                    <a href="{{ route('mahasiswa.lamaran.logbook', $approvedLetter->id) }}" 
+                        class="p-3.5 rounded-2xl bg-blue-50/90 border-2 border-[#0066CC] hover:bg-blue-100/80 transition flex flex-col justify-between space-y-2 group">
+                        <div class="flex items-center justify-between">
+                            <span class="text-4xs font-mono font-extrabold uppercase text-[#0066CC]">Gate 04</span>
+                            <span class="w-5 h-5 rounded-full bg-[#0066CC] text-white flex items-center justify-center text-[10px] font-bold group-hover:scale-110 transition">
+                                4
+                            </span>
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-bold text-slate-900 group-hover:text-[#0066CC] transition">4. Smart Schedule &amp; Logbook</h3>
+                            <p class="text-4xs text-slate-500 leading-tight mt-0.5">Audit milestone 960 jam bersama DPL &amp; mentor.</p>
+                        </div>
+                        <span class="text-4xs font-bold text-[#0066CC] flex items-center gap-1">
+                            <span>Buka Logbook</span>
+                            <span>&rarr;</span>
+                        </span>
+                    </a>
+                @else
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-4xs font-mono font-extrabold uppercase text-slate-400">Gate 04</span>
+                            <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-[10px] font-bold">4</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-bold text-slate-700">4. Monitoring 24 Mgg</h3>
+                            <p class="text-4xs text-slate-500 leading-tight mt-0.5">Audit milestone 960 jam bersama DPL &amp; mentor.</p>
+                        </div>
+                        <span class="text-4xs font-bold text-slate-500">Belum Dimulai</span>
                     </div>
-                    <div>
-                        <h3 class="text-xs font-bold text-slate-700">4. Monitoring 24 Mgg</h3>
-                        <p class="text-4xs text-slate-500 leading-tight mt-0.5">Audit milestone 960 jam bersama DPL &amp; mentor.</p>
-                    </div>
-                    <span class="text-4xs font-bold text-slate-500">
-                        {{ $isGate3Passed ? 'Aktif Berjalan' : 'Belum Dimulai' }}
-                    </span>
-                </div>
+                @endif
 
                 <!-- Gate 5: Closing the Loop (20 SKS Sah) -->
                 <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-2">
@@ -201,6 +219,36 @@
                     </div>
                     <span class="text-4xs font-bold text-slate-500">Transkrip Tertutup</span>
                 </div>
+            </div>
+
+            @if ($approvedLetter)
+                <div class="mt-4 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50/50 to-blue-50 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg shrink-0 shadow-xs">
+                            📅
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-3xs uppercase tracking-wider font-extrabold text-emerald-800">Program Magang Aktif (MBKM 20 SKS)</span>
+                                <span class="text-4xs font-mono font-bold bg-white text-emerald-800 px-2 py-0.5 rounded border border-emerald-200">{{ $approvedLetter->official_letter_number }}</span>
+                            </div>
+                            <h4 class="text-xs sm:text-sm font-black text-slate-900 mt-0.5">
+                                {{ $approvedLetter->opportunity->title }} · {{ $approvedLetter->opportunity->company->name }}
+                            </h4>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2.5 shrink-0">
+                        <a href="{{ route('mahasiswa.lamaran.logbook', $approvedLetter->id) }}" 
+                            class="px-4 py-2 rounded-xl bg-[#0066CC] hover:bg-blue-700 text-white font-bold text-xs shadow-xs transition flex items-center gap-1.5">
+                            <span>Buka Smart Schedule &amp; Logbook (960 Jam) &rarr;</span>
+                        </a>
+                        <a href="{{ route('surat.tugas', $approvedLetter->verification_token) }}" 
+                            class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs border border-slate-200 transition">
+                            Lihat Surat Tugas
+                        </a>
+                    </div>
+                </div>
+            @endif
             </div>
         </div>
 

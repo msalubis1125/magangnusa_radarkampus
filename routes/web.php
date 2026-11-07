@@ -42,6 +42,9 @@ Route::middleware(['auth', 'role:mahasiswa'])->prefix('mahasiswa')->name('mahasi
     Route::put('/profil', [StudentProfileController::class, 'update'])->name('profil.update');
     Route::get('/evaluasi', [StudentProfileController::class, 'evaluations'])->name('evaluasi.index');
     Route::get('/lamaran', [StudentApplicationController::class, 'index'])->name('lamaran.index');
+    Route::get('/lamaran/{id}/logbook', [\App\Http\Controllers\Student\StudentLogbookController::class, 'show'])->name('lamaran.logbook');
+    Route::post('/lamaran/{id}/logbook', [\App\Http\Controllers\Student\StudentLogbookController::class, 'store'])->name('lamaran.logbook.store');
+    Route::get('/lamaran/{id}/logbook/cetak', [\App\Http\Controllers\Student\StudentLogbookController::class, 'printDossier'])->name('lamaran.logbook.cetak');
     Route::post('/peluang/{opportunity}/lamar-langsung', [StudentApplicationController::class, 'applyDirect'])->name('peluang.apply-direct');
     Route::post('/peluang/{opportunity}/simpan', [StudentApplicationController::class, 'toggleSave'])->name('peluang.toggle-save');
     Route::post('/peluang/{opportunity}/catat-lamaran', [StudentApplicationController::class, 'logApplication'])->name('peluang.log-application');
@@ -86,6 +89,8 @@ Route::middleware(['auth', 'role:perusahaan'])->prefix('perusahaan')->name('peru
     // Manajemen Seleksi Pelamar Magang oleh Mitra
     Route::get('/pelamar', [CompanyApplicantController::class, 'index'])->name('pelamar.index');
     Route::match(['post', 'patch'], '/pelamar/{id}/status', [CompanyApplicantController::class, 'updateStatus'])->name('pelamar.update-status');
+    Route::post('/pelamar/{applicationId}/logbook/{logbookId}/approve', [\App\Http\Controllers\Company\CompanyLogbookController::class, 'approve'])->name('pelamar.logbook.approve');
+    Route::post('/pelamar/{applicationId}/logbook/{logbookId}/revisi', [\App\Http\Controllers\Company\CompanyLogbookController::class, 'requestRevision'])->name('pelamar.logbook.revisi');
 
     // Profil & Tata Kelola Pengaturan Instansi
     Route::get('/profil', [CompanyProfileController::class, 'edit'])->name('profil.edit');
@@ -105,6 +110,8 @@ Route::get('/evaluator/konsol-integrasi', [\App\Http\Controllers\IntegrationCons
 // 5. Alur Persetujuan Dosen Pembimbing ITB & Surat Tugas Resmi (Akses Token Kriptografis / Magic Link)
 Route::get('/dosen/persetujuan/{token}', [SupervisorApprovalController::class, 'review'])->name('dosen.review');
 Route::post('/dosen/persetujuan/{token}', [SupervisorApprovalController::class, 'approve'])->name('dosen.approve');
+Route::get('/dosen/logbook/{token}', [SupervisorApprovalController::class, 'logbookReview'])->name('dosen.logbook');
+Route::post('/dosen/logbook/{token}/{logbookId}/validasi', [SupervisorApprovalController::class, 'logbookValidate'])->name('dosen.logbook.validate');
 Route::get('/surat-tugas/{token}', [SupervisorApprovalController::class, 'officialLetter'])->name('surat.tugas');
 Route::post('/verifikasi-surat', [SupervisorApprovalController::class, 'verifyLookup'])->name('surat.lookup');
 

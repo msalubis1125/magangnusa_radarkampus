@@ -66,6 +66,64 @@ class ApplicationLog extends Model
         return $this->belongsTo(User::class, 'supervisor_id');
     }
 
+    /**
+     * Seluruh entri logbook dan jam kerja mingguan magang.
+     */
+    public function logbooks(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(InternshipLogbook::class, 'application_log_id')->orderBy('week_number', 'asc');
+    }
+
+    /**
+     * Total jam riil yang telah tercatat oleh mahasiswa.
+     */
+    public function getTotalHoursLoggedAttribute(): int
+    {
+        return (int) $this->logbooks->sum('hours_spent');
+    }
+
+    /**
+     * Total jam riil yang telah disetujui oleh mentor industri.
+     */
+    public function getApprovedHoursAttribute(): int
+    {
+        return (int) $this->logbooks->where('mentor_status', InternshipLogbook::MENTOR_STATUS_APPROVED)->sum('hours_spent');
+    }
+
+    /**
+     * Total jam riil yang telah divalidasi oleh dosen pembimbing kampus.
+     */
+    public function getValidatedHoursAttribute(): int
+    {
+        return (int) $this->logbooks->where('supervisor_status', InternshipLogbook::SUPERVISOR_STATUS_VALIDATED)->sum('hours_spent');
+    }
+
+    /**
+     * Persentase pemenuhan beban 960 jam (ekuivalensi 20 SKS).
+     */
+    public function getProgressPercentageAttribute(): float
+    {
+        $approved = $this->approved_hours;
+        if ($approved <= 0) {
+            return 0.0;
+        }
+
+        return min(100.0, round(($approved / 960) * 100, 1));
+    }
+
+    /**
+     * Menghitung minggu berjalan saat ini (1..24).
+     */
+    public function getCurrentWeekNumberAttribute(): int
+    {
+        $maxRecordedWeek = (int) $this->logbooks->max('week_number');
+        if ($maxRecordedWeek >= 24) {
+            return 24;
+        }
+
+        return max(1, $maxRecordedWeek + 1);
+    }
+
     public function getStatusLabelAttribute(): string
     {
         return match ($this->status) {
