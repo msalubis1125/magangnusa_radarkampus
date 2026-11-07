@@ -52,22 +52,15 @@
     <!-- Halaman Dokumen A4 Resmi -->
     <div class="max-w-4xl mx-auto bg-white p-8 sm:p-12 shadow-xl border border-slate-300 text-slate-900 text-xs space-y-6">
 
-        <!-- KOP SURAT INSTITUSIONAL BERSAMA -->
-        <div class="flex items-center justify-between pb-6 border-b-2 border-slate-900">
-            <div class="flex items-center gap-4">
-                <div class="w-14 h-14 shrink-0 flex items-center justify-center">
-                    <img src="{{ asset('images/brand/magangnusa-mark.svg') }}" alt="ITB" class="w-full h-full object-contain">
-                </div>
-                <div>
-                    <h2 class="text-xs font-extrabold tracking-wider uppercase text-slate-500">Kementerian Pendidikan Tinggi, Sains, dan Teknologi</h2>
-                    <h1 class="text-base font-black tracking-tight text-slate-900">INSTITUT TEKNOLOGI BANDUNG</h1>
-                    <p class="text-3xs font-semibold text-slate-600">SEKOLAH TEKNIK ELEKTRO DAN INFORMATIKA (STEI) · PROGRAM STUDI TEKNIK INFORMATIKA</p>
-                    <p class="text-4xs text-slate-500 font-mono">Jl. Ganesha No. 10, Bandung · Sistem Penjaminan Mutu MBKM MAGANGNUSA</p>
-                </div>
-            </div>
-            <div class="text-right">
+        <!-- KOP SURAT INSTITUSIONAL DINAMIS MULTI-KAMPUS -->
+        <x-academic-letterhead :institution="$application->user->studentProfile?->program?->institution" />
+
+        <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+            <div>
                 <span class="text-4xs uppercase tracking-wider font-extrabold text-[#0066CC] block font-mono">Lampiran PMK No. 128/2019</span>
                 <span class="text-3xs font-black text-slate-900 block mt-0.5">DOSSIER AUDIT 960 JAM</span>
+            </div>
+            <div class="text-right">
                 <span class="text-4xs text-slate-500 font-mono">No: {{ $application->official_letter_number }}</span>
             </div>
         </div>

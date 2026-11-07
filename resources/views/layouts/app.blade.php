@@ -578,6 +578,9 @@
         </div>
     @endauth
 
+    <!-- Interactive Demo Role Switcher (1-Click Tripartite Impersonation & Pitch Guide) -->
+    <x-demo-role-switcher />
+
     <!-- Livewire Scripts -->
     @livewireScripts
 </body>

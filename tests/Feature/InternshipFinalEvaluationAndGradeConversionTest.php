@@ -232,4 +232,43 @@ class InternshipFinalEvaluationAndGradeConversionTest extends TestCase
 
         $response->assertRedirect(route('transkrip.resmi', $application->verification_token));
     }
+
+    /**
+     * Komponen Kop Surat Dinamis merender identitas UIN Suska Riau secara otentik.
+     */
+    public function test_multi_campus_letterhead_renders_uin_suska_branding_correctly(): void
+    {
+        $uinStudent = User::where('email', 'mahasiswa@demo.magangnusa.id')->firstOrFail();
+        $uinInstitution = \App\Models\Institution::where('code', 'UIN-SUSKA')->firstOrFail();
+        $uinProgram = \App\Models\Program::where('institution_id', $uinInstitution->id)->firstOrFail();
+
+        // Update profile ke UIN Suska
+        $uinStudent->studentProfile()->updateOrCreate(
+            ['user_id' => $uinStudent->id],
+            [
+                'program_id' => $uinProgram->id,
+                'nim' => '12150111223',
+                'semester' => 7,
+                'gpa' => 3.82,
+                'sks_completed' => 110,
+            ]
+        );
+
+        $opp = \App\Models\Opportunity::firstOrFail();
+        $application = ApplicationLog::updateOrCreate(
+            ['user_id' => $uinStudent->id, 'opportunity_id' => $opp->id],
+            [
+                'status' => ApplicationLog::STATUS_APPROVED_DOSEN,
+                'verification_token' => 'uin-suska-sample-letter-2026',
+                'official_letter_number' => 'No. 08/FST/MBKM/2026',
+            ]
+        );
+
+        $response = $this->get(route('surat.tugas', $application->verification_token));
+
+        $response->assertStatus(200)
+            ->assertSee('KEMENTERIAN AGAMA REPUBLIK INDONESIA')
+            ->assertSee('UNIVERSITAS ISLAM NEGERI SULTAN SYARIF KASIM RIAU')
+            ->assertSee('uin-suska.svg');
+    }
 }

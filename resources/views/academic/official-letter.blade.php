@@ -115,40 +115,8 @@
             <span class="text-9xl font-black text-slate-900 transform -rotate-12 tracking-widest">{{ $institutionCode }} VALID</span>
         </div>
 
-        <!-- KOP SURAT RESMI INSTITUSI AKADEMIK & MAGANGNUSA -->
-        <div class="flex items-center justify-between gap-6 pb-6 border-b-4 border-double border-slate-900">
-            <div class="flex items-center gap-5">
-                <!-- Lambang Universitas Dinamis -->
-                <div class="w-20 h-20 rounded-2xl bg-white p-1 border-2 border-slate-900/10 shadow-sm shrink-0 flex items-center justify-center overflow-hidden">
-                    <img src="{{ $logoUrl }}" alt="{{ $institutionName }}" class="w-full h-full object-contain">
-                </div>
-                
-                <div class="text-center sm:text-left">
-                    <h3 class="text-xs uppercase tracking-widest font-extrabold text-slate-600">
-                        Kementerian Pendidikan Tinggi, Sains, dan Teknologi
-                    </h3>
-                    <h1 class="text-lg sm:text-xl font-black text-slate-950 uppercase tracking-tight">
-                        {{ strtoupper($institutionName) }}
-                    </h1>
-                    <h2 class="text-sm sm:text-base font-extrabold text-brand-navy-900 uppercase">
-                        {{ strtoupper($facultySeal) }}
-                    </h2>
-                    <p class="text-2xs text-slate-500 mt-1 leading-snug">
-                        {{ $address }}<br>
-                        Website: <a href="{{ $website }}" target="_blank" class="text-brand-navy-800 underline">{{ $website }}</a> · Pos-el: {{ $email }} · Sistem MAGANGNUSA
-                    </p>
-                </div>
-            </div>
-
-            <!-- Logo Mark MAGANGNUSA Penjamin Mutu MBKM -->
-            <div class="hidden sm:flex flex-col items-end shrink-0 pl-4 border-l border-slate-200">
-                <div class="w-14 h-14 rounded-2xl bg-white p-1 border border-slate-200 shadow-xs flex items-center justify-center">
-                    <img src="{{ asset('images/brand/logo-mark.png') }}" alt="MAGANGNUSA" class="w-full h-full object-contain">
-                </div>
-                <span class="text-4xs font-black uppercase tracking-wider text-brand-navy-900 mt-1.5">MAGANG<span class="text-brand-teal-600">NUSA</span></span>
-                <span class="text-4xs font-mono text-slate-400">Verifikasi MBKM</span>
-            </div>
-        </div>
+        <!-- KOP SURAT RESMI INSTITUSI AKADEMIK (DINAMIS MULTI-KAMPUS) -->
+        <x-academic-letterhead :institution="$institution" />
 
         <!-- Nomor & Perihal Surat -->
         <div class="mt-8 space-y-4">

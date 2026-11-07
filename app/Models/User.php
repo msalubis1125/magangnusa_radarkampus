@@ -145,6 +145,7 @@ class User extends Authenticatable
             self::ROLE_ADMIN_PRODI => route('admin-prodi.dashboard'),
             self::ROLE_PERUSAHAAN => route('perusahaan.dashboard'),
             self::ROLE_ADMIN_SISTEM => route('admin-sistem.dashboard'),
+            self::ROLE_DOSEN => route('dosen.logbook', 'itb-letter-sample-token-2026'),
             default => route('home'),
         };
     }

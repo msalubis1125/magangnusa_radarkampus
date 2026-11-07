@@ -95,53 +95,14 @@
         <!-- Watermark / Security Hologram Background -->
         <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-blue-50/40 rounded-full blur-3xl pointer-events-none"></div>
 
-        <!-- 1. KOP SURAT RESMI INSTITUSI PENDIDIKAN TINGGI -->
+        <!-- 1. KOP SURAT RESMI INSTITUSI PENDIDIKAN TINGGI (DINAMIS MULTI-KAMPUS) -->
         @php
             $inst = $application->user->studentProfile?->program?->institution;
-            $instName = $inst?->name ?? 'Institut Teknologi Bandung';
-            $instAddress = $inst?->address ?? 'Jl. Ganesha No. 10, Lebak Siliwangi, Coblong, Kota Bandung, Jawa Barat 40132';
-            $instSeal = $inst?->official_seal_text ?? 'SEKOLAH TEKNIK ELEKTRO DAN INFORMATIKA (STEI)';
             $instSk = $inst?->rector_sk_reference ?? 'Peraturan Rektor ITB No. 12/IT1.A/PER/2024 tentang Ekuivalensi 20 SKS MBKM';
-            $isItb = str_contains(strtoupper($instName), 'TEKNOLOGI BANDUNG') || ($inst?->code === 'ITB');
+            $instSeal = $inst?->official_seal_text ?? 'SEKOLAH TEKNIK ELEKTRO DAN INFORMATIKA (STEI)';
         @endphp
 
-        <header class="border-b-4 border-double border-slate-900 pb-5 mb-8">
-            <div class="flex items-center justify-between gap-6">
-                <div class="w-20 h-20 shrink-0 flex items-center justify-center p-1 bg-slate-50 border border-slate-200 rounded-2xl">
-                    @if ($isItb)
-                        <!-- Ganesha ITB Logo Emblem -->
-                        <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-[#022B5E] to-[#0B5C9E] flex items-center justify-center text-white font-extrabold text-2xl shadow-sm tracking-wider">
-                            ITB
-                        </div>
-                    @else
-                        <div class="w-16 h-16 rounded-xl bg-emerald-800 flex items-center justify-center text-white font-extrabold text-xl shadow-sm">
-                            {{ $inst?->code ?? 'KAMPUS' }}
-                        </div>
-                    @endif
-                </div>
-
-                <div class="text-center flex-1">
-                    <p class="text-xs font-extrabold tracking-widest uppercase text-slate-500">KEMENTERIAN PENDIDIKAN TINGGI, SAINS, DAN TEKNOLOGI</p>
-                    <h1 class="text-lg sm:text-xl font-extrabold uppercase text-slate-900 tracking-tight leading-snug">
-                        {{ $instName }}
-                    </h1>
-                    <p class="text-xs font-bold text-[#0066CC] uppercase tracking-wide">
-                        {{ $instSeal }}
-                    </p>
-                    <p class="text-[11px] text-slate-500 leading-tight mt-1">
-                        {{ $instAddress }} &bull; Laman Resmi: {{ $inst?->website ?? 'https://itb.ac.id' }}
-                    </p>
-                </div>
-
-                <div class="w-20 h-20 shrink-0 hidden sm:flex items-center justify-center p-1 bg-blue-50 border border-blue-200 rounded-2xl">
-                    <div class="text-center">
-                        <span class="block text-[9px] font-bold text-blue-900 uppercase">AKREDITASI</span>
-                        <span class="block text-xl font-black text-[#0066CC]">UNGGUL</span>
-                        <span class="block text-[8px] text-blue-700 font-semibold">BAN-PT</span>
-                    </div>
-                </div>
-            </div>
-        </header>
+        <x-academic-letterhead :institution="$inst" />
 
         <!-- 2. JUDUL DOKUMEN & METADATA HUKUM -->
         <section class="text-center mb-8">
