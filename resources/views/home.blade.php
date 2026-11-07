@@ -552,8 +552,9 @@
         </div>
     </section>
 
-    <!-- 5. WIDGET PUBLIK VERIFIKASI KEABSAHAN DOKUMEN -->
-    <section id="verifikasi-dokumen" class="py-16 sm:py-20 bg-gradient-to-br from-[#0A2540] via-slate-900 to-[#0A2540] text-white relative overflow-hidden">
+    <!-- 5. WIDGET PUBLIK VERIFIKASI KEABSAHAN DOKUMEN (DUAL-MODE 2-IN-1: SURAT TUGAS & TRANSKRIP 20 SKS) -->
+    <section id="verifikasi-dokumen" class="py-16 sm:py-20 bg-gradient-to-br from-[#0A2540] via-slate-900 to-[#0A2540] text-white relative overflow-hidden"
+             x-data="{ tab: 'surat', letterQuery: '{{ $sampleVerifiedLetter?->official_letter_number ?? 'No. 342/IT1.C01/PP/2026' }}', transcriptQuery: '{{ $sampleVerifiedTranscript?->official_transcript_number ?? 'TR-ITB/MBKM/2026/0001' }}' }">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
             
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-3xs font-extrabold bg-blue-500/20 text-blue-300 border border-blue-400/30">
@@ -562,46 +563,113 @@
             </div>
 
             <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-white">
-                Pojok Verifikasi Keaslian Surat Tugas Magang
+                Pojok Verifikasi Keaslian Dokumen MBKM
             </h2>
 
             <p class="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed">
-                Mitra industri, dinas ketenagakerjaan, dan instansi evaluator dapat memverifikasi keabsahan dokumen penugasan magang mahasiswa secara langsung melalui pangkalan data terintegrasi MAGANGNUSA.
+                Mitra industri, KPP fiskal, dinas ketenagakerjaan, dan dewan juri dapat memverifikasi keabsahan Surat Tugas resmi maupun Transkrip Nilai 20 SKS secara langsung melalui pangkalan data terintegrasi MAGANGNUSA tanpa login.
             </p>
 
-            <!-- Form Pencarian Surat Tugas (Dukungan Nomor, Token, dan Segel Kriptografis SHA-256) -->
-            <form action="{{ route('surat.lookup') }}" method="POST" class="max-w-xl mx-auto mt-6">
-                @csrf
-                <div class="flex flex-col sm:flex-row gap-2 bg-white/10 p-2 rounded-2xl border border-white/20 backdrop-blur-md shadow-lg">
-                    <input type="text" name="token_or_number" required
-                        placeholder="Masukkan Nomor Surat, Token, atau Segel SHA-256..."
-                        class="flex-1 px-4 py-3 rounded-xl bg-white text-slate-900 text-xs font-mono placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0066CC]">
-                    <button type="submit" 
-                        class="px-5 py-3 rounded-xl bg-[#0066CC] hover:bg-blue-600 text-white font-bold text-xs transition shrink-0 flex items-center justify-center gap-1.5 shadow-md">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                        </svg>
-                        <span>Periksa Keabsahan &rarr;</span>
+            <!-- Dual-Mode Tabs Switcher (Alpine.js) -->
+            <div class="inline-flex p-1.5 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md shadow-inner gap-2 max-w-md mx-auto">
+                <button type="button" 
+                        @click="tab = 'surat'"
+                        :class="tab === 'surat' ? 'bg-[#0066CC] text-white shadow-md font-extrabold' : 'text-slate-300 hover:text-white font-medium'"
+                        class="px-5 py-2.5 rounded-xl text-xs transition flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    <span>Surat Tugas (Gate 03)</span>
+                </button>
+                <button type="button" 
+                        @click="tab = 'transkrip'"
+                        :class="tab === 'transkrip' ? 'bg-[#0066CC] text-white shadow-md font-extrabold' : 'text-slate-300 hover:text-white font-medium'"
+                        class="px-5 py-2.5 rounded-xl text-xs transition flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                    </svg>
+                    <span>Transkrip 20 SKS (Gate 05)</span>
+                </button>
+            </div>
+
+            <!-- Panel 1: Verifikasi Surat Tugas Magang -->
+            <div x-show="tab === 'surat'" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 scale-98" class="space-y-4">
+                <form action="{{ route('surat.lookup') }}" method="POST" class="max-w-xl mx-auto">
+                    @csrf
+                    <div class="flex flex-col sm:flex-row gap-2 bg-white/10 p-2 rounded-2xl border border-white/20 backdrop-blur-md shadow-lg">
+                        <input type="text" name="token_or_number" x-model="letterQuery" required
+                            placeholder="Masukkan Nomor Surat Tugas, Token, atau Segel SHA-256..."
+                            class="flex-1 px-4 py-3 rounded-xl bg-white text-slate-900 text-xs font-mono placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0066CC]">
+                        <button type="submit" 
+                            class="px-5 py-3 rounded-xl bg-[#0066CC] hover:bg-blue-600 text-white font-bold text-xs transition shrink-0 flex items-center justify-center gap-1.5 shadow-md">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span>Periksa Surat Tugas &rarr;</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Tombol 1-Click Auto-Fill Demo untuk Pengujian Juri -->
+                <div class="flex flex-wrap items-center justify-center gap-2 pt-1 text-3xs">
+                    <span class="text-slate-400 font-bold uppercase tracking-wider text-[10px]">Uji Sampel 1-Klik:</span>
+                    <button type="button" 
+                            @click="letterQuery = 'No. 342/IT1.C01/PP/2026'"
+                            class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-blue-200 font-mono border border-white/20 transition">
+                        ⚡ Surat ITB: No. 342/IT1.C01/PP/2026
+                    </button>
+                    <button type="button" 
+                            @click="letterQuery = 'itb-letter-sample-token-2026'"
+                            class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-emerald-300 font-mono border border-white/20 transition">
+                        ⚡ Token Kriptografis ITB
                     </button>
                 </div>
-                <div class="flex items-center justify-center gap-4 mt-2.5 text-4xs text-slate-400 font-mono">
-                    <span>✓ Nomor Surat Resmi</span>
-                    <span>•</span>
-                    <span>✓ Token Kriptografis</span>
-                    <span>•</span>
-                    <span>✓ Segel Hash SHA-256</span>
-                </div>
-            </form>
+            </div>
 
-            @if ($sampleVerifiedLetter)
-                <div class="pt-4 text-3xs text-slate-400">
-                    <span>Uji Dokumen Terverifikasi Demo: </span>
-                    <a href="{{ route('surat.tugas', $sampleVerifiedLetter->verification_token) }}" 
-                        class="text-blue-300 font-mono font-bold hover:underline">
-                        {{ $sampleVerifiedLetter->official_letter_number ?? 'itb-letter-sample-token-2026' }} (Klik untuk Buka) &rarr;
-                    </a>
+            <!-- Panel 2: Verifikasi Transkrip MBKM 20 SKS -->
+            <div x-show="tab === 'transkrip'" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 scale-98" class="space-y-4">
+                <form action="{{ route('transkrip.lookup') }}" method="POST" class="max-w-xl mx-auto">
+                    @csrf
+                    <div class="flex flex-col sm:flex-row gap-2 bg-white/10 p-2 rounded-2xl border border-white/20 backdrop-blur-md shadow-lg">
+                        <input type="text" name="transcript_number_or_hash" x-model="transcriptQuery" required
+                            placeholder="Masukkan Nomor Transkrip Resmi (TR-...) atau Segel SHA-256..."
+                            class="flex-1 px-4 py-3 rounded-xl bg-white text-slate-900 text-xs font-mono placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0066CC]">
+                        <button type="submit" 
+                            class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition shrink-0 flex items-center justify-center gap-1.5 shadow-md">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span>Periksa Transkrip 20 SKS &rarr;</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Tombol 1-Click Auto-Fill Demo untuk Pengujian Juri -->
+                <div class="flex flex-wrap items-center justify-center gap-2 pt-1 text-3xs">
+                    <span class="text-slate-400 font-bold uppercase tracking-wider text-[10px]">Uji Sampel 1-Klik:</span>
+                    <button type="button" 
+                            @click="transcriptQuery = 'TR-ITB/MBKM/2026/0001'"
+                            class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-emerald-300 font-mono border border-white/20 transition">
+                        ⚡ Transkrip ITB: TR-ITB/MBKM/2026/0001
+                    </button>
+                    @if ($sampleVerifiedTranscript?->transcript_seal_sha256)
+                        <button type="button" 
+                                @click="transcriptQuery = '{{ $sampleVerifiedTranscript->transcript_seal_sha256 }}'"
+                                class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-cyan-300 font-mono border border-white/20 transition truncate max-w-xs"
+                                title="{{ $sampleVerifiedTranscript->transcript_seal_sha256 }}">
+                            ⚡ Segel SHA-256: {{ substr($sampleVerifiedTranscript->transcript_seal_sha256, 0, 16) }}...
+                        </button>
+                    @endif
                 </div>
-            @endif
+            </div>
+
+            <div class="flex items-center justify-center gap-4 text-4xs text-slate-400 font-mono">
+                <span>✓ Integritas Kriptografis UU ITE &amp; PP 71</span>
+                <span>•</span>
+                <span>✓ Standar 20 SKS Permendikbud No. 3/2020</span>
+                <span>•</span>
+                <span>✓ Kepatuhan PMK 128/2019</span>
+            </div>
 
         </div>
     </section>

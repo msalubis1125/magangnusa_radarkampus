@@ -31,8 +31,12 @@ class HomeController extends Controller
             ->take(6)
             ->get();
 
-        $sampleVerifiedLetter = ApplicationLog::where('status', ApplicationLog::STATUS_APPROVED_DOSEN)
+        $sampleVerifiedLetter = ApplicationLog::whereIn('status', [ApplicationLog::STATUS_APPROVED_DOSEN, ApplicationLog::STATUS_SELESAI])
             ->whereNotNull('verification_token')
+            ->first();
+
+        $sampleVerifiedTranscript = \App\Models\InternshipFinalEvaluation::where('status', \App\Models\InternshipFinalEvaluation::STATUS_FINALIZED)
+            ->with('applicationLog')
             ->first();
 
         return view('home', [
@@ -43,6 +47,7 @@ class HomeController extends Controller
             'featuredOpportunities' => $featuredOpportunities,
             'partnerCompanies' => $partnerCompanies,
             'sampleVerifiedLetter' => $sampleVerifiedLetter,
+            'sampleVerifiedTranscript' => $sampleVerifiedTranscript,
         ]);
     }
 }

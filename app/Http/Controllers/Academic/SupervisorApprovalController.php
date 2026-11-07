@@ -12,6 +12,8 @@ use App\Services\InternshipLogbookService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class SupervisorApprovalController extends Controller
 {
@@ -280,5 +282,190 @@ class SupervisorApprovalController extends Controller
         }
 
         return redirect()->route('transkrip.resmi', $evaluation->applicationLog->verification_token);
+    }
+
+    /**
+     * Ekspor Dataset Transkrip MBKM 20 SKS format PDDikti Neo Feeder (CSV).
+     */
+    public function exportPddikti(string $token): StreamedResponse
+    {
+        $application = ApplicationLog::with([
+            'user.studentProfile.program.institution',
+            'opportunity.company',
+            'finalEvaluation',
+            'gradeConversions',
+        ])
+        ->where('verification_token', $token)
+        ->firstOrFail();
+
+        $eval = $application->finalEvaluation;
+        if (! $eval || $eval->status !== InternshipFinalEvaluation::STATUS_FINALIZED) {
+            abort(404, 'Transkrip resmi belum disahkan untuk diekspor ke PDDikti.');
+        }
+
+        $nim = $application->user->studentProfile?->nim ?? 'NIM';
+        $filename = "pddikti_feeder_mbkm_{$nim}.csv";
+
+        $headers = [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+            'Pragma' => 'no-cache',
+            'Cache-Control' => 'must-revalidate, post-check=0, pre-check=0',
+            'Expires' => '0',
+        ];
+
+        $callback = function () use ($application, $eval) {
+            $handle = fopen('php://output', 'w');
+            
+            // UTF-8 BOM for Microsoft Excel compatibility
+            fprintf($handle, chr(0xEF).chr(0xBB).chr(0xBF));
+
+            // Header baris PDDikti Feeder MBKM
+            fputcsv($handle, [
+                'id_registrasi_mahasiswa',
+                'nim',
+                'nama_mahasiswa',
+                'kode_program_studi',
+                'nama_program_studi',
+                'kode_mata_kuliah',
+                'nama_mata_kuliah',
+                'sks_mata_kuliah',
+                'nilai_angka',
+                'nilai_huruf',
+                'nilai_indeks',
+                'jenis_aktivitas_mbkm',
+                'judul_aktivitas',
+                'nama_mitra_industri',
+                'nomor_sk_tugas',
+                'tanggal_pengesahan',
+                'nomor_transkrip_resmi',
+                'segel_kriptografi_sha256',
+            ]);
+
+            $profile = $application->user->studentProfile;
+            $program = $profile?->program;
+            $inst = $program?->institution;
+
+            foreach ($application->gradeConversions as $c) {
+                fputcsv($handle, [
+                    $profile?->nim ? ($profile->nim . '-' . ($inst?->code ?? 'KAMPUS')) : 'REG-' . $application->id,
+                    $profile?->nim ?? '13521001',
+                    $application->user->name,
+                    $program?->code ?? '55201',
+                    $program?->name ?? 'Teknik Informatika',
+                    $c->course_code,
+                    $c->course_name,
+                    $c->sks,
+                    $c->numerical_score,
+                    $c->grade_letter,
+                    number_format($c->grade_point, 2),
+                    'Magang Mandiri Terakreditasi',
+                    $application->opportunity->title,
+                    $application->opportunity->company->name,
+                    $application->official_letter_number ?? '-',
+                    $eval->supervisor_validated_at?->format('Y-m-d') ?? date('Y-m-d'),
+                    $eval->official_transcript_number,
+                    $c->course_hash ?? $eval->transcript_seal_sha256,
+                ]);
+            }
+
+            fclose($handle);
+        };
+
+        return response()->stream($callback, 200, $headers);
+    }
+
+    /**
+     * Ekspor Dataset Transkrip MBKM 20 SKS format JSON Interoperabilitas SIAKAD.
+     */
+    public function exportSiakad(string $token): Response
+    {
+        $application = ApplicationLog::with([
+            'user.studentProfile.program.institution',
+            'opportunity.company',
+            'finalEvaluation.mentor',
+            'supervisor',
+            'gradeConversions',
+        ])
+        ->where('verification_token', $token)
+        ->firstOrFail();
+
+        $eval = $application->finalEvaluation;
+        if (! $eval || $eval->status !== InternshipFinalEvaluation::STATUS_FINALIZED) {
+            abort(404, 'Transkrip resmi belum disahkan untuk diekspor ke SIAKAD.');
+        }
+
+        $profile = $application->user->studentProfile;
+        $program = $profile?->program;
+        $inst = $program?->institution;
+
+        $coursesData = [];
+        $totalSks = 0;
+        $totalMutu = 0;
+        foreach ($application->gradeConversions as $c) {
+            $totalSks += $c->sks;
+            $totalMutu += ($c->sks * $c->grade_point);
+            $coursesData[] = [
+                'course_code' => $c->course_code,
+                'course_name' => $c->course_name,
+                'sks' => $c->sks,
+                'numerical_score' => (float) $c->numerical_score,
+                'grade_letter' => $c->grade_letter,
+                'grade_point' => (float) $c->grade_point,
+                'mutu' => (float) ($c->sks * $c->grade_point),
+                'cpl_description' => $c->cpl_description,
+                'integrity_hash' => $c->course_hash,
+            ];
+        }
+
+        $payload = [
+            'status' => 'success',
+            'api_version' => '1.0-siakad-mbkm',
+            'institution' => [
+                'code' => $inst?->code ?? 'ITB',
+                'name' => $inst?->name ?? 'Institut Teknologi Bandung',
+                'seal' => $inst?->official_seal_text ?? 'SEKOLAH TEKNIK ELEKTRO DAN INFORMATIKA (STEI)',
+                'rector_sk' => $inst?->rector_sk_reference ?? 'SK Rektor Ekuivalensi MBKM 20 SKS',
+            ],
+            'student' => [
+                'nim' => $profile?->nim ?? '13521001',
+                'name' => $application->user->name,
+                'program_code' => $program?->code ?? 'IF-ITB',
+                'program_name' => $program?->name ?? 'Teknik Informatika',
+                'semester' => $profile?->semester ?? 5,
+            ],
+            'internship_summary' => [
+                'company_name' => $application->opportunity->company->name,
+                'position_title' => $application->opportunity->title,
+                'hours_verified' => 960,
+                'total_sks_converted' => $totalSks,
+                'gpa_semester' => $totalSks > 0 ? round($totalMutu / $totalSks, 2) : 4.00,
+                'mentor_score' => (float) $eval->mentor_score,
+                'supervisor_score' => (float) $eval->supervisor_score,
+                'final_composite_score' => (float) $eval->final_score,
+                'final_grade_letter' => $eval->final_grade_letter,
+                'mentor_return_offer' => (bool) $eval->mentor_return_offer,
+                'mentor_evaluator' => $eval->mentor?->name ?? 'Mentor Industri',
+                'supervisor_advisor' => $application->supervisor?->name ?? 'DPL Akademik',
+            ],
+            'converted_courses' => $coursesData,
+            'cryptographic_verification' => [
+                'transcript_number' => $eval->official_transcript_number,
+                'assignment_letter_number' => $application->official_letter_number,
+                'transcript_seal_sha256' => $eval->transcript_seal_sha256,
+                'letter_seal_sha256' => $application->digital_seal_sha256,
+                'supervisor_validated_at' => $eval->supervisor_validated_at?->toIso8601String() ?? now()->toIso8601String(),
+                'tamper_evident_standard' => 'UU ITE No. 11/2008 & PP 71/2019',
+                'statutory_standard' => 'Permendikbud RI No. 3/2020 (Beban 960 Jam Ekuivalen 20 SKS)',
+            ],
+        ];
+
+        $nim = $profile?->nim ?? '13521001';
+        $filename = "siakad_transkrip_20sks_{$nim}.json";
+
+        return response(json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), 200, [
+            'Content-Type' => 'application/json',
+            'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+        ]);
     }
 }

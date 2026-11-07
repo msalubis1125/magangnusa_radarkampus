@@ -271,4 +271,88 @@ class InternshipFinalEvaluationAndGradeConversionTest extends TestCase
             ->assertSee('UNIVERSITAS ISLAM NEGERI SULTAN SYARIF KASIM RIAU')
             ->assertSee('uin-suska.svg');
     }
+
+    /**
+     * Pengguna dapat mengunduh berkas transkrip 20 SKS berformat CSV PDDikti Neo Feeder.
+     */
+    public function test_user_can_export_pddikti_feeder_csv(): void
+    {
+        $student = User::where('email', '13521001@mahasiswa.itb.ac.id')->firstOrFail();
+        $application = ApplicationLog::where('user_id', $student->id)
+            ->whereNotNull('verification_token')
+            ->firstOrFail();
+
+        // Finalisasi evaluasi oleh Dosen Pembimbing untuk membentuk paket 5 mata kuliah 20 SKS
+        app(\App\Services\AcademicConversionService::class)->finalizeSupervisorEvaluation(
+            $application,
+            [
+                'supervisor_report_score' => 95,
+                'supervisor_cpl_score' => 92,
+                'supervisor_logbook_score' => 96,
+                'supervisor_notes' => 'Laporan akhir disahkan untuk ekuivalensi 20 SKS PDDikti.',
+            ],
+            $student
+        );
+
+        $response = $this->get(route('transkrip.export.pddikti', $application->verification_token));
+
+        $response->assertStatus(200);
+        $this->assertStringContainsString('text/csv', $response->headers->get('Content-Type'));
+        $this->assertStringContainsString('pddikti_feeder_mbkm_', $response->headers->get('Content-Disposition'));
+        
+        $content = $response->streamedContent();
+        $this->assertStringContainsString('id_registrasi_mahasiswa,nim,nama_mahasiswa', $content);
+        $this->assertStringContainsString('IF4091', $content);
+        $this->assertStringContainsString('Ahmad Fauzan', $content);
+    }
+
+    /**
+     * Pengguna dapat mengunduh berkas transkrip 20 SKS berformat JSON Interoperabilitas SIAKAD.
+     */
+    public function test_user_can_export_siakad_json(): void
+    {
+        $student = User::where('email', '13521001@mahasiswa.itb.ac.id')->firstOrFail();
+        $application = ApplicationLog::where('user_id', $student->id)
+            ->whereNotNull('verification_token')
+            ->firstOrFail();
+
+        // Finalisasi evaluasi oleh Dosen Pembimbing untuk membentuk paket 5 mata kuliah 20 SKS
+        app(\App\Services\AcademicConversionService::class)->finalizeSupervisorEvaluation(
+            $application,
+            [
+                'supervisor_report_score' => 95,
+                'supervisor_cpl_score' => 92,
+                'supervisor_logbook_score' => 96,
+                'supervisor_notes' => 'Laporan akhir disahkan untuk integrasi SIAKAD.',
+            ],
+            $student
+        );
+
+        $response = $this->get(route('transkrip.export.siakad', $application->verification_token));
+
+        $response->assertStatus(200);
+        $this->assertStringContainsString('application/json', $response->headers->get('Content-Type'));
+        
+        $json = $response->json();
+        $this->assertEquals('success', $json['status']);
+        $this->assertEquals('ITB', $json['institution']['code']);
+        $this->assertEquals('13521001', $json['student']['nim']);
+        $this->assertEquals(20, $json['internship_summary']['total_sks_converted']);
+        $this->assertCount(5, $json['converted_courses']);
+        $this->assertEquals('TR-ITB/MBKM/2026/0001', $json['cryptographic_verification']['transcript_number']);
+    }
+
+    /**
+     * Halaman beranda memuat widget dual-mode verifikasi publik (Surat Tugas & Transkrip 20 SKS).
+     */
+    public function test_home_page_renders_dual_mode_verification_widget_with_demo_samples(): void
+    {
+        $response = $this->get(route('home'));
+
+        $response->assertStatus(200)
+            ->assertSee('Pojok Verifikasi Keaslian Dokumen MBKM')
+            ->assertSee('Surat Tugas (Gate 03)')
+            ->assertSee('Transkrip 20 SKS (Gate 05)')
+            ->assertSee('Uji Sampel 1-Klik:');
+    }
 }

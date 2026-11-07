@@ -122,5 +122,7 @@ Route::post('/dosen/evaluasi/{token}/sahkan', [SupervisorApprovalController::cla
 Route::get('/surat-tugas/{token}', [SupervisorApprovalController::class, 'officialLetter'])->name('surat.tugas');
 Route::post('/verifikasi-surat', [SupervisorApprovalController::class, 'verifyLookup'])->name('surat.lookup');
 Route::get('/transkrip/resmi/{token}', [SupervisorApprovalController::class, 'officialTranscript'])->name('transkrip.resmi');
+Route::get('/transkrip/resmi/{token}/export/pddikti', [SupervisorApprovalController::class, 'exportPddikti'])->name('transkrip.export.pddikti');
+Route::get('/transkrip/resmi/{token}/export/siakad', [SupervisorApprovalController::class, 'exportSiakad'])->name('transkrip.export.siakad');
 Route::post('/verifikasi-transkrip', [SupervisorApprovalController::class, 'verifyTranscript'])->name('transkrip.lookup');
 
