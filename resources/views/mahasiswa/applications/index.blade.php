@@ -1,25 +1,25 @@
 <x-app-layout title="Pelacakan Lamaran & Peluang Tersimpan — MAGANGNUSA">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
         
         <!-- Header -->
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 pb-6">
             <div>
                 <nav class="flex text-xs text-slate-500 mb-2" aria-label="Breadcrumb">
                     <ol class="inline-flex items-center space-x-2">
-                        <li><a href="{{ route('home') }}" class="hover:text-brand-navy-800">Beranda</a></li>
+                        <li><a href="{{ route('home') }}" class="hover:text-[#0066CC]">Beranda</a></li>
                         <li><span class="text-slate-300">/</span></li>
-                        <li><a href="{{ route('mahasiswa.dashboard') }}" class="hover:text-brand-navy-800">Dashboard</a></li>
+                        <li><a href="{{ route('mahasiswa.dashboard') }}" class="hover:text-[#0066CC]">Dashboard</a></li>
                         <li><span class="text-slate-300">/</span></li>
-                        <li class="text-slate-800 font-bold">Pelacakan & Simpanan</li>
+                        <li class="text-slate-800 font-bold">Pelacakan &amp; Simpanan</li>
                     </ol>
                 </nav>
-                <h1 class="text-2xl font-black text-slate-900 tracking-tight">Pelacakan Lamaran & Peluang Tersimpan</h1>
+                <h1 class="text-2xl sm:text-3xl font-black text-[#0A2540] tracking-tight">Pelacakan Lamaran &amp; Peluang Tersimpan</h1>
                 <p class="text-xs text-slate-500 mt-1">Kelola daftar minat magang dan pantau status tindak lanjut pendaftaran Anda secara mandiri.</p>
             </div>
             <div class="flex items-center gap-3">
                 <a href="{{ route('peluang.index') }}" 
-                    class="px-5 py-2.5 rounded-2xl bg-brand-navy-900 hover:bg-brand-navy-950 text-white text-xs font-bold shadow-md shadow-brand-navy-950/20 transition flex items-center gap-2 shrink-0">
-                    <svg class="w-4 h-4 text-brand-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    class="px-5 py-2.5 rounded-2xl bg-[#0066CC] hover:bg-blue-700 text-white text-xs font-bold shadow-xs hover:shadow transition flex items-center gap-2 shrink-0">
+                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                     </svg>
                     <span>Cari Peluang Baru</span>
@@ -29,70 +29,70 @@
 
         <!-- Kartu Metrik Ringkasan Bento -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-xs hover:-translate-y-0.5 hover:shadow-md transition">
+            <div class="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-2xs hover:-translate-y-0.5 hover:shadow-md transition">
                 <div class="flex items-center justify-between">
                     <span class="text-slate-400 text-3xs font-extrabold uppercase tracking-wider block">Peluang Tersimpan</span>
                     <span class="text-base">⭐</span>
                 </div>
                 <div class="mt-2 flex items-baseline gap-2">
-                    <span class="text-3xl font-black text-slate-900">{{ $stats['total_saved'] }}</span>
-                    <span class="text-xs text-slate-500">bookmark</span>
+                    <span class="text-3xl font-black text-[#0A2540]">{{ $stats['total_saved'] }}</span>
+                    <span class="text-xs text-slate-500 font-semibold">bookmark</span>
                 </div>
             </div>
 
-            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-xs hover:-translate-y-0.5 hover:shadow-md transition">
+            <div class="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-2xs hover:-translate-y-0.5 hover:shadow-md transition">
                 <div class="flex items-center justify-between">
-                    <span class="text-blue-600 text-3xs font-extrabold uppercase tracking-wider block">Sudah Submit Mitra</span>
+                    <span class="text-[#0066CC] text-3xs font-extrabold uppercase tracking-wider block">Sudah Submit Mitra</span>
                     <span class="text-base">📤</span>
                 </div>
                 <div class="mt-2 flex items-baseline gap-2">
-                    <span class="text-3xl font-black text-blue-600">{{ $stats['total_logged'] }}</span>
-                    <span class="text-xs text-slate-500">dicatat</span>
+                    <span class="text-3xl font-black text-[#0066CC]">{{ $stats['total_logged'] }}</span>
+                    <span class="text-xs text-slate-500 font-semibold">dicatat</span>
                 </div>
             </div>
 
-            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-xs hover:-translate-y-0.5 hover:shadow-md transition">
+            <div class="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-2xs hover:-translate-y-0.5 hover:shadow-md transition">
                 <div class="flex items-center justify-between">
                     <span class="text-amber-600 text-3xs font-extrabold uppercase tracking-wider block">Dalam Proses Seleksi</span>
                     <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
                 </div>
                 <div class="mt-2 flex items-baseline gap-2">
                     <span class="text-3xl font-black text-amber-600">{{ $stats['total_process'] }}</span>
-                    <span class="text-xs text-slate-500">tahap seleksi</span>
+                    <span class="text-xs text-slate-500 font-semibold">tahap seleksi</span>
                 </div>
             </div>
 
-            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-xs hover:-translate-y-0.5 hover:shadow-md transition">
+            <div class="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-2xs hover:-translate-y-0.5 hover:shadow-md transition">
                 <div class="flex items-center justify-between">
                     <span class="text-emerald-600 text-3xs font-extrabold uppercase tracking-wider block">Selesai / Terkonfirmasi</span>
                     <span class="text-base">✅</span>
                 </div>
                 <div class="mt-2 flex items-baseline gap-2">
                     <span class="text-3xl font-black text-emerald-600">{{ $stats['total_completed'] }}</span>
-                    <span class="text-xs text-slate-500">hasil akhir</span>
+                    <span class="text-xs text-slate-500 font-semibold">hasil akhir</span>
                 </div>
             </div>
         </div>
 
         <!-- Banner Panduan Status Lamaran -->
-        <div class="p-5 bg-brand-teal-50/70 rounded-3xl border border-brand-teal-200 text-xs text-brand-teal-950 flex items-start gap-3.5 shadow-xs">
-            <div class="w-8 h-8 rounded-xl bg-brand-teal-600 text-white flex items-center justify-center shrink-0 font-bold">
+        <div class="p-4 sm:p-5 bg-blue-50/70 rounded-3xl border border-blue-200 text-xs text-slate-800 flex items-start gap-3.5 shadow-2xs">
+            <div class="w-8 h-8 rounded-xl bg-[#0066CC] text-white flex items-center justify-center shrink-0 font-bold text-sm shadow-xs">
                 ℹ️
             </div>
             <div>
-                <strong class="font-extrabold block mb-0.5 text-brand-teal-900">Tentang Status Tindak Lanjut Lamaran:</strong>
-                <p class="leading-relaxed text-brand-teal-800">
-                    Status yang tertera di halaman ini merupakan catatan mandiri Anda untuk membantu mengorganisasi proses pendaftaran magang. MAGANGNUSA menghubungkan Anda ke kanal resmi industri dan tidak memproses seleksi berkas secara sepihak.
+                <strong class="font-extrabold block mb-0.5 text-[#0A2540]">Tentang Status Tindak Lanjut Lamaran:</strong>
+                <p class="leading-relaxed text-slate-600">
+                    Status yang tertera di halaman ini mencatat perkembangan pendaftaran Anda di mitra industri. Jika lowongan telah disetujui Dosen Pembimbing, Surat Tugas Resmi berkriptografi SHA-256 dan akses Smart Schedule 24 Minggu (960 Jam) akan otomatis aktif.
                 </p>
             </div>
         </div>
 
         <!-- Bagian 1: Log Pelacakan Lamaran Mahasiswa -->
-        <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
-            <div class="p-6 sm:p-8 border-b border-slate-100 flex items-center justify-between">
+        <div class="bg-white rounded-3xl border border-slate-200/90 shadow-2xs overflow-hidden">
+            <div class="p-6 sm:p-7 border-b border-slate-100 flex items-center justify-between">
                 <div>
-                    <h2 class="text-lg font-black text-slate-900 tracking-tight">Log Pelacakan Pendaftaran Magang</h2>
-                    <p class="text-xs text-slate-500 mt-1">Daftar peluang yang telah Anda catat status prosesnya di kanal mitra.</p>
+                    <h2 class="text-base sm:text-lg font-black text-[#0A2540] tracking-tight">Log Pelacakan Pendaftaran Magang</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Daftar peluang yang telah Anda catat status prosesnya di kanal mitra.</p>
                 </div>
                 <span class="text-3xs font-extrabold px-3 py-1 bg-slate-100 text-slate-700 rounded-full border border-slate-200">
                     {{ $applicationLogs->count() }} Tercatat
@@ -107,83 +107,100 @@
                         </svg>
                     </div>
                     <h3 class="text-sm font-bold text-slate-800 mb-1">Belum Ada Lamaran yang Dicatat</h3>
-                    <p class="text-xs text-slate-500 max-w-sm mx-auto mb-4">
+                    <p class="text-xs text-slate-500 max-w-sm mx-auto mb-4 leading-relaxed">
                         Setelah membuka lowongan dan mendaftar melalui situs resmi mitra industri, catat status dan nomor registrasi Anda di halaman detail lowongan.
                     </p>
-                    <a href="{{ route('peluang.index') }}" class="inline-flex items-center text-xs text-brand-navy-800 font-bold hover:underline">
+                    <a href="{{ route('peluang.index') }}" class="inline-flex items-center text-xs text-[#0066CC] font-bold hover:underline">
                         Jelajahi Katalog Peluang &rarr;
                     </a>
                 </div>
             @else
                 <div class="divide-y divide-slate-100">
                     @foreach ($applicationLogs as $log)
-                        <div class="p-6 sm:p-8 hover:bg-slate-50/80 transition flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                            <div class="space-y-2.5 min-w-0 flex-1">
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <span class="px-3 py-1 rounded-full text-3xs font-extrabold border {{ $log->status_badge_class }}">
+                        <div class="p-6 sm:p-7 hover:bg-slate-50/50 transition space-y-4">
+                            <!-- Baris 1: Status Badge, Nama Perusahaan, ID Registrasi, & Tanggal -->
+                            <div class="flex flex-wrap items-center justify-between gap-2.5">
+                                <div class="flex items-center gap-2.5 flex-wrap">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-2xs font-extrabold border {{ $log->status_badge_class }} whitespace-nowrap shadow-2xs">
                                         {{ $log->status_label }}
                                     </span>
-                                    <span class="text-xs text-slate-400 font-semibold">·</span>
-                                    <span class="text-xs text-slate-600 font-bold">{{ $log->opportunity->company->name }}</span>
+                                    <span class="text-xs text-slate-300 font-semibold">•</span>
+                                    <span class="text-xs font-bold text-slate-700">{{ $log->opportunity->company->name }}</span>
                                     @if ($log->application_number)
                                         <span class="text-3xs bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-md font-mono font-bold border border-slate-200">
                                             ID: {{ $log->application_number }}
                                         </span>
                                     @endif
                                 </div>
-                                <h3 class="text-base font-black text-slate-900">
-                                    <a href="{{ route('peluang.show', $log->opportunity->id) }}" class="hover:text-brand-corporate-600 transition">
-                                        {{ $log->opportunity->title }}
-                                    </a>
-                                </h3>
-                                @if ($log->notes)
-                                    <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200 inline-block max-w-2xl">
-                                        <span class="font-extrabold text-slate-800">Catatan Mahasiswa:</span> {{ $log->notes }}
-                                    </p>
-                                @endif
-                                @if ($log->partner_notes)
-                                    <p class="text-xs text-brand-navy-950 bg-brand-navy-50/80 p-3 rounded-xl border border-brand-navy-200 inline-block max-w-2xl">
-                                        <span class="font-extrabold text-brand-navy-900">Catatan/Wawancara Mitra:</span> {{ $log->partner_notes }}
-                                        @if ($log->interview_scheduled_at)
-                                            · <span class="font-bold">Jadwal: {{ $log->interview_scheduled_at->format('d M Y H:i') }} WIB</span>
-                                        @endif
-                                    </p>
-                                @endif
-                                <div class="flex items-center gap-4 text-3xs text-slate-400 font-medium">
+                                <div class="text-3xs text-slate-400 font-mono">
                                     @if ($log->applied_at)
-                                        <span>Tanggal Submit: <strong class="text-slate-700">{{ $log->applied_at->format('d M Y') }}</strong></span>
+                                        <span>Diajukan: {{ $log->applied_at->format('d M Y') }}</span>
                                     @endif
-                                    <span>Diperbarui: {{ $log->updated_at->diffForHumans() }}</span>
                                 </div>
                             </div>
 
-                            <div class="flex items-center gap-2.5 shrink-0 flex-wrap">
-                                @if ($log->status === \App\Models\ApplicationLog::STATUS_APPROVED_DOSEN && $log->verification_token)
-                                    <a href="{{ route('mahasiswa.lamaran.logbook', $log->id) }}" 
-                                        class="px-4 py-2.5 rounded-xl bg-[#0066CC] hover:bg-blue-700 text-white font-extrabold text-xs transition flex items-center gap-2 shadow-sm shadow-blue-600/20">
-                                        <span>📅 Smart Schedule &amp; Logbook (960 Jam)</span>
+                            <!-- Baris 2: Judul Posisi (Ruang Penuh Tanpa Terhimpit) -->
+                            <div>
+                                <h3 class="text-base sm:text-lg font-black text-[#0A2540] tracking-tight">
+                                    <a href="{{ route('peluang.show', $log->opportunity->id) }}" class="hover:text-[#0066CC] transition">
+                                        {{ $log->opportunity->title }}
                                     </a>
-                                    <a href="{{ route('surat.tugas', $log->verification_token) }}" 
-                                        class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition flex items-center gap-2 shadow-sm shadow-emerald-600/20">
-                                        <span>📄 Surat Tugas (E-Seal)</span>
+                                </h3>
+                            </div>
+
+                            <!-- Baris 3: Catatan Mahasiswa & Catatan Mitra (Jika Ada) -->
+                            @if ($log->notes || $log->partner_notes)
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                                    @if ($log->notes)
+                                        <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200/80 text-slate-600">
+                                            <span class="font-bold text-slate-800 block text-3xs uppercase tracking-wider mb-0.5">Catatan Mahasiswa:</span>
+                                            <p class="leading-relaxed text-xs">{{ $log->notes }}</p>
+                                        </div>
+                                    @endif
+                                    @if ($log->partner_notes)
+                                        <div class="p-3 bg-blue-50/70 rounded-2xl border border-blue-200 text-slate-800">
+                                            <span class="font-bold text-[#0066CC] block text-3xs uppercase tracking-wider mb-0.5">Catatan / Wawancara Mitra:</span>
+                                            <p class="leading-relaxed text-xs">{{ $log->partner_notes }}</p>
+                                            @if ($log->interview_scheduled_at)
+                                                <span class="mt-1 block font-bold text-3xs text-[#0066CC] font-mono">Jadwal: {{ $log->interview_scheduled_at->format('d M Y H:i') }} WIB</span>
+                                            @endif
+                                        </div>
+                                    @endif
+                                </div>
+                            @endif
+
+                            <!-- Baris 4: Tombol Aksi Mandiri (Baris Penuh, Bersih & Tidak Menghimpit Judul) -->
+                            <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                                <span class="text-3xs text-slate-400 font-medium">Diperbarui: {{ $log->updated_at->diffForHumans() }}</span>
+
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    @if ($log->status === \App\Models\ApplicationLog::STATUS_APPROVED_DOSEN && $log->verification_token)
+                                        <a href="{{ route('mahasiswa.lamaran.logbook', $log->id) }}" 
+                                            class="px-4 py-2 rounded-xl bg-[#0066CC] hover:bg-blue-700 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-xs whitespace-nowrap">
+                                            <span>📅 Schedule &amp; Logbook (960 Jam)</span>
+                                        </a>
+                                        <a href="{{ route('surat.tugas', $log->verification_token) }}" 
+                                            class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-xs whitespace-nowrap">
+                                            <span>📄 Surat Tugas Resmi</span>
+                                        </a>
+                                    @elseif ($log->status === \App\Models\ApplicationLog::STATUS_DITERIMA && $log->verification_token)
+                                        <a href="{{ route('dosen.review', $log->verification_token) }}" 
+                                            class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-xs whitespace-nowrap">
+                                            <span>Pengesahan Dosen Pembimbing &rarr;</span>
+                                        </a>
+                                    @endif
+                                    <a href="{{ route('peluang.show', $log->opportunity->id) }}" 
+                                        class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition whitespace-nowrap border border-slate-200">
+                                        Detail Lowongan
                                     </a>
-                                @elseif ($log->status === \App\Models\ApplicationLog::STATUS_DITERIMA && $log->verification_token)
-                                    <a href="{{ route('dosen.review', $log->verification_token) }}" 
-                                        class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-xs transition flex items-center gap-2 shadow-sm shadow-purple-600/20">
-                                        <span>Pengesahan Dosen Pembimbing &rarr;</span>
+                                    <a href="{{ $log->opportunity->official_application_url }}" target="_blank" rel="noopener noreferrer"
+                                        class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#0066CC] font-bold text-xs transition flex items-center gap-1.5 whitespace-nowrap border border-blue-200/60">
+                                        <span>Portal Mitra</span>
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                        </svg>
                                     </a>
-                                @endif
-                                <a href="{{ route('peluang.show', $log->opportunity->id) }}" 
-                                    class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition border border-slate-200">
-                                    Detail / Ubah Status
-                                </a>
-                                <a href="{{ $log->opportunity->official_application_url }}" target="_blank" rel="noopener noreferrer"
-                                    class="px-4 py-2.5 rounded-xl bg-brand-navy-50 hover:bg-brand-navy-100 text-brand-navy-900 font-bold text-xs transition flex items-center gap-1.5 border border-brand-navy-200">
-                                    <span>Portal Mitra</span>
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                                    </svg>
-                                </a>
+                                </div>
                             </div>
                         </div>
                     @endforeach
@@ -192,11 +209,11 @@
         </div>
 
         <!-- Bagian 2: Peluang Tersimpan / Bookmark -->
-        <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
-            <div class="p-6 sm:p-8 border-b border-slate-100 flex items-center justify-between">
+        <div class="bg-white rounded-3xl border border-slate-200/90 shadow-2xs overflow-hidden">
+            <div class="p-6 sm:p-7 border-b border-slate-100 flex items-center justify-between">
                 <div>
-                    <h2 class="text-lg font-black text-slate-900 tracking-tight">Peluang Tersimpan (Favorit)</h2>
-                    <p class="text-xs text-slate-500 mt-1">Daftar lowongan yang Anda bookmark untuk ditinjau lebih lanjut.</p>
+                    <h2 class="text-base sm:text-lg font-black text-[#0A2540] tracking-tight">Peluang Tersimpan (Favorit)</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Daftar lowongan yang Anda bookmark untuk ditinjau lebih lanjut.</p>
                 </div>
                 <span class="text-3xs font-extrabold px-3 py-1 bg-slate-100 text-slate-700 rounded-full border border-slate-200">
                     {{ $savedOpportunities->count() }} Tersimpan
@@ -211,17 +228,17 @@
                         </svg>
                     </div>
                     <h3 class="text-sm font-bold text-slate-800 mb-1">Belum Ada Peluang Tersimpan</h3>
-                    <p class="text-xs text-slate-500 max-w-sm mx-auto mb-4">
+                    <p class="text-xs text-slate-500 max-w-sm mx-auto mb-4 leading-relaxed">
                         Simpan peluang magang menarik dengan menekan tombol "Simpan Lowongan Ini" pada detail peluang.
                     </p>
-                    <a href="{{ route('peluang.index') }}" class="inline-flex items-center text-xs text-brand-navy-800 font-bold hover:underline">
+                    <a href="{{ route('peluang.index') }}" class="inline-flex items-center text-xs text-[#0066CC] font-bold hover:underline">
                         Buka Katalog Peluang &rarr;
                     </a>
                 </div>
             @else
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-6 sm:p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-6 sm:p-7">
                     @foreach ($savedOpportunities as $saved)
-                        <div class="p-6 rounded-3xl border border-slate-200 hover:border-brand-navy-300 hover:shadow-md transition bg-white flex flex-col justify-between group">
+                        <div class="p-6 rounded-3xl border border-slate-200/90 hover:border-blue-300 hover:shadow-md transition bg-white flex flex-col justify-between group space-y-4 shadow-2xs">
                             <div>
                                 <div class="flex items-center justify-between mb-3">
                                     <span class="text-xs font-bold text-slate-700">{{ $saved->opportunity->company->name }}</span>
@@ -229,20 +246,20 @@
                                         {{ $saved->opportunity->is_deadline_passed ? 'Telah Ditutup' : 'Tenggat: ' . $saved->opportunity->application_deadline->format('d M Y') }}
                                     </span>
                                 </div>
-                                <h3 class="text-base font-black text-slate-900 mb-2 group-hover:text-brand-corporate-600 transition">
+                                <h3 class="text-base font-black text-[#0A2540] mb-2 group-hover:text-[#0066CC] transition">
                                     <a href="{{ route('peluang.show', $saved->opportunity->id) }}">
                                         {{ $saved->opportunity->title }}
                                     </a>
                                 </h3>
-                                <p class="text-xs text-slate-500 line-clamp-2 mb-4 leading-relaxed">
+                                <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">
                                     {{ $saved->opportunity->description }}
                                 </p>
                             </div>
 
                             <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
                                 <a href="{{ route('peluang.show', $saved->opportunity->id) }}" 
-                                    class="text-xs font-bold text-brand-navy-800 hover:text-brand-corporate-600 transition inline-flex items-center gap-1">
-                                    <span>Lihat Detail & Syarat</span>
+                                    class="text-xs font-bold text-[#0066CC] hover:text-blue-800 transition inline-flex items-center gap-1">
+                                    <span>Lihat Detail &amp; Syarat</span>
                                     <span>&rarr;</span>
                                 </a>
 

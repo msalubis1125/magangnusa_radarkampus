@@ -21,16 +21,11 @@
 
     <!-- Menu Smart Schedule & Logbook 960 Jam (MBKM 20 SKS) -->
     <a href="{{ route('mahasiswa.logbook.index') }}" 
-        class="group flex items-center justify-between px-3 py-2.5 rounded-xl text-xs transition {{ $isMahasiswaLogbook ? $activeClass : $inactiveClass }}">
-        <div class="flex items-center gap-3 min-w-0">
-            <svg class="w-4 h-4 shrink-0 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-            </svg>
-            <span class="truncate">Schedule &amp; Logbook</span>
-        </div>
-        <span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30 shrink-0">
-            960 Jam
-        </span>
+        class="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs transition {{ $isMahasiswaLogbook ? $activeClass : $inactiveClass }}">
+        <svg class="w-4 h-4 shrink-0 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+        </svg>
+        <span class="font-bold truncate">Logbook MBKM (960 Jam)</span>
     </a>
 
     <a href="{{ route('peluang.index') }}" 

@@ -421,9 +421,9 @@
             @else
                 <div class="divide-y divide-slate-100">
                     @foreach ($applicationLogs as $log)
-                        <div class="py-4.5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div class="min-w-0 flex-1 space-y-1.5">
-                                <div class="flex flex-wrap items-center gap-2">
+                        <div class="py-4 first:pt-0 last:pb-0 space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2.5">
+                                <div class="flex items-center gap-2 flex-wrap">
                                     <span class="px-2.5 py-0.5 rounded-full text-2xs font-bold border {{ $log->status_badge_class }} whitespace-nowrap">
                                         {{ $log->status_label }}
                                     </span>
@@ -435,38 +435,50 @@
                                         </span>
                                     @endif
                                 </div>
+                                <div class="text-3xs text-slate-400 font-mono">
+                                    @if ($log->applied_at)
+                                        <span>Diajukan: {{ $log->applied_at->format('d M Y') }}</span>
+                                    @endif
+                                </div>
+                            </div>
+
+                            <div>
                                 <h3 class="text-xs sm:text-sm font-bold text-[#0A2540]">
                                     <a href="{{ route('peluang.show', $log->opportunity->id) }}" class="hover:text-[#0066CC] transition">
                                         {{ $log->opportunity->title }}
                                     </a>
                                 </h3>
                                 @if ($log->notes)
-                                    <p class="text-2xs text-slate-500 italic leading-relaxed">"{{ $log->notes }}"</p>
+                                    <p class="text-2xs text-slate-500 italic mt-0.5 leading-relaxed">"{{ $log->notes }}"</p>
                                 @endif
                             </div>
 
-                            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
-                                @if ($log->status === 'disetujui_dosen')
-                                    <a href="{{ route('mahasiswa.lamaran.logbook', $log->id) }}" 
-                                        class="px-3.5 py-2 rounded-xl bg-[#0066CC] hover:bg-blue-700 text-white font-bold text-xs transition flex items-center gap-1.5 whitespace-nowrap shadow-xs">
-                                        <span>📅 Logbook 960 Jam</span>
+                            <div class="pt-2 border-t border-slate-50 flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-4xs text-slate-400 font-mono">Diperbarui: {{ $log->updated_at->diffForHumans() }}</span>
+
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    @if ($log->status === 'disetujui_dosen')
+                                        <a href="{{ route('mahasiswa.lamaran.logbook', $log->id) }}" 
+                                            class="px-3 py-1.5 rounded-xl bg-[#0066CC] hover:bg-blue-700 text-white font-bold text-3xs transition flex items-center gap-1 whitespace-nowrap shadow-xs">
+                                            <span>📅 Logbook 960 Jam</span>
+                                        </a>
+                                        <a href="{{ route('surat.tugas', $log->verification_token) }}" 
+                                            class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-3xs transition flex items-center gap-1 whitespace-nowrap shadow-xs">
+                                            <span>Surat Tugas</span>
+                                        </a>
+                                    @endif
+                                    <a href="{{ route('peluang.show', $log->opportunity->id) }}" 
+                                        class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-3xs transition whitespace-nowrap border border-slate-200">
+                                        Rincian
                                     </a>
-                                    <a href="{{ route('surat.tugas', $log->verification_token) }}" 
-                                        class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition flex items-center gap-1.5 whitespace-nowrap shadow-xs">
-                                        <span>Surat Tugas (SHA-256)</span>
+                                    <a href="{{ $log->opportunity->official_application_url }}" target="_blank" rel="noopener noreferrer"
+                                        class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#0066CC] font-bold text-3xs transition flex items-center gap-1 whitespace-nowrap border border-blue-200/60">
+                                        <span>Portal Mitra</span>
+                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                        </svg>
                                     </a>
-                                @endif
-                                <a href="{{ route('peluang.show', $log->opportunity->id) }}" 
-                                    class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition whitespace-nowrap">
-                                    Rincian
-                                </a>
-                                <a href="{{ $log->opportunity->official_application_url }}" target="_blank" rel="noopener noreferrer"
-                                    class="px-4 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#0066CC] font-bold text-xs transition flex items-center gap-1.5 whitespace-nowrap border border-blue-200/60">
-                                    <span>Portal Mitra</span>
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                                    </svg>
-                                </a>
+                                </div>
                             </div>
                         </div>
                     @endforeach
