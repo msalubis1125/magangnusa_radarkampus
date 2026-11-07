@@ -193,6 +193,73 @@
         </div>
     </section>
 
+    <!-- 2.5 SHOWCASE SINERGI LINTAS JURUSAN & INDUSTRI (CANVA BRAND SQUIRCLES) -->
+    <section id="mitra" class="py-14 sm:py-16 bg-white border-b border-slate-200 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 max-w-2xl mx-auto">
+                <span class="text-3xs uppercase font-extrabold tracking-widest text-[#02A4A8] bg-teal-50 px-3.5 py-1 rounded-full border border-teal-200 inline-block mb-2">
+                    SINERGI NASIONAL INDUSTRI &amp; RUMPUN JURUSAN AKADEMIK
+                </span>
+                <h3 class="text-xl sm:text-2xl font-black text-[#0A2540] tracking-tight">
+                    Standar Terbuka Lintas Jurusan Komputasi &amp; Industri di Seluruh Indonesia
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-2">
+                    Menghubungkan kurikulum perguruan tinggi dengan kompetensi industri nyata melalui sinkronisasi capaian pembelajaran (CPL) terukur dan kepastian konversi 20 SKS.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+                <!-- Sinergi 1: Rumpun Jurusan Informatika -->
+                <div class="p-5 rounded-2xl sm:rounded-3xl border border-slate-200/90 bg-white hover:border-[#0A2540] hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-4">
+                    <div class="w-13 h-13 rounded-2xl bg-[#0A2540] text-white font-mono font-black text-sm flex items-center justify-center shrink-0 shadow-xs">
+                        &lt;/&gt;
+                    </div>
+                    <div class="min-w-0">
+                        <span class="text-xs font-black text-[#0A2540] block truncate">Rumpun Informatika</span>
+                        <span class="text-2xs text-slate-500 font-medium block truncate mt-0.5">Teknik Informatika &amp; STI</span>
+                        <span class="inline-block mt-1 text-[10px] font-bold text-[#0066CC] bg-blue-50 px-2 py-0.5 rounded-md">Software Engineering</span>
+                    </div>
+                </div>
+
+                <!-- Sinergi 2: Rumpun Jurusan Sistem Informasi -->
+                <div class="p-5 rounded-2xl sm:rounded-3xl border border-slate-200/90 bg-white hover:border-[#02A4A8] hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-4">
+                    <div class="w-13 h-13 rounded-2xl bg-[#02A4A8] text-white font-mono font-black text-sm flex items-center justify-center shrink-0 shadow-xs">
+                        SI
+                    </div>
+                    <div class="min-w-0">
+                        <span class="text-xs font-black text-[#0A2540] block truncate">Sistem Informasi</span>
+                        <span class="text-2xs text-slate-500 font-medium block truncate mt-0.5">Proses Bisnis &amp; Data</span>
+                        <span class="inline-block mt-1 text-[10px] font-bold text-[#02A4A8] bg-teal-50 px-2 py-0.5 rounded-md">Data &amp; Product Mgt</span>
+                    </div>
+                </div>
+
+                <!-- Sinergi 3: Mitra Industri Terverifikasi -->
+                <div class="p-5 rounded-2xl sm:rounded-3xl border border-slate-200/90 bg-white hover:border-[#0066CC] hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-4">
+                    <div class="w-13 h-13 rounded-2xl bg-[#0066CC] text-white font-black text-sm flex items-center justify-center shrink-0 shadow-xs">
+                        IND
+                    </div>
+                    <div class="min-w-0">
+                        <span class="text-xs font-black text-[#0A2540] block truncate">Mitra Industri Terverifikasi</span>
+                        <span class="text-2xs text-emerald-700 font-bold block truncate mt-0.5">✓ Software, Cloud &amp; AI</span>
+                        <span class="inline-block mt-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">8.500+ Perusahaan</span>
+                    </div>
+                </div>
+
+                <!-- Sinergi 4: Standar Nasional MBKM -->
+                <div class="p-5 rounded-2xl sm:rounded-3xl border border-slate-200/90 bg-white hover:border-[#FABF01] hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-4">
+                    <div class="w-13 h-13 rounded-2xl bg-[#FABF01] text-[#0A2540] font-black text-xs flex items-center justify-center shrink-0 shadow-xs">
+                        MBKM
+                    </div>
+                    <div class="min-w-0">
+                        <span class="text-xs font-black text-[#0A2540] block truncate">Merdeka Belajar (MBKM)</span>
+                        <span class="text-2xs text-slate-500 font-medium block truncate mt-0.5">Ekuivalensi 20 SKS Sah</span>
+                        <span class="inline-block mt-1 text-[10px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-md">Transkrip Otomatis</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- 3. SECTION "PELUANG MAGANG TERPILIH" (CANVA PAGE 1: 4-CARD HORIZONTAL GRID) -->
     <section class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
