@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" fill="none">
+    <!-- Emblem on left (0 to 64) -->
+    <g transform="translate(4, 2) scale(0.6)">
+        <path d="M 24 68 Q 50 48 76 68" stroke="#FABF01" stroke-width="7" stroke-linecap="round" fill="none" />
+        <path d="M 50 36 L 24 66" stroke="#02A4A8" stroke-width="5" stroke-linecap="round" />
+        <path d="M 50 36 L 76 66" stroke="#0C5FA5" stroke-width="5" stroke-linecap="round" />
+        <circle cx="50" cy="22" r="8" fill="#01295C" />
+        <polygon points="50,8 66,14 50,20 34,14" fill="#011D42" />
+        <line x1="62" y1="15.5" x2="62" y2="24" stroke="#FABF01" stroke-width="1.8" />
+        <circle cx="62" cy="25" r="1.8" fill="#FABF01" />
+        <path d="M 40 36 C 40 30 60 30 60 36 Z" fill="#01295C" />
+        <circle cx="24" cy="56" r="7" fill="#02A4A8" />
+        <rect x="17" y="65" width="14" height="14" rx="3" fill="#02A4A8" />
+        <circle cx="76" cy="56" r="7" fill="#0C5FA5" />
+        <rect x="69" y="65" width="14" height="14" rx="3" fill="#0C5FA5" />
+    </g>
+
+    <!-- Typography: MAGANGNUSA -->
+    <text x="76" y="41" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-weight="900" font-size="26" letter-spacing="-0.5px" fill="#0F172A">MAGANG<tspan fill="#0C5FA5">NUSA</tspan></text>
+</svg>

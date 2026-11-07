@@ -177,24 +177,50 @@
                         </span>
                     </div>
 
-                    <!-- Shortcut Cepat di Kanan Topbar -->
-                    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-2xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                    <!-- Shortcut & Profil Pengguna (Canva Page 2 Navbar Controls) -->
+                    <div class="flex items-center gap-2 sm:gap-4 shrink-0">
+                        <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-2xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
                             <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
                             <span>DATA SIMULASI</span>
                         </span>
 
                         <a href="{{ route('peluang.index') }}" 
-                            class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">
+                            class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl bg-blue-50 text-[#0066CC] hover:bg-blue-100 transition">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                             </svg>
-                            <span>Lihat Katalog Magang</span>
+                            <span>Katalog</span>
                         </a>
 
-                        <a href="{{ route('home') }}" class="text-xs text-slate-500 hover:text-slate-800 font-medium px-2 py-1">
-                            Beranda Publik
+                        <!-- Bookmark Icon (Canva) -->
+                        <a href="{{ auth()->user()->isMahasiswa() ? route('mahasiswa.lamaran.index') : route('peluang.index') }}" 
+                            class="p-2 text-slate-500 hover:text-[#0066CC] hover:bg-slate-100 rounded-xl transition" title="Peluang Tersimpan & Lamaran">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                            </svg>
                         </a>
+
+                        <!-- Notification Bell with Badge (Canva) -->
+                        <div class="relative">
+                            <button type="button" class="p-2 text-slate-500 hover:text-[#0066CC] hover:bg-slate-100 rounded-xl transition" title="Notifikasi Sistem">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                                </svg>
+                            </button>
+                            <span class="absolute top-1 right-1 w-4 h-4 bg-[#0066CC] text-white text-[9px] font-black rounded-full flex items-center justify-center border-2 border-white shadow-xs">
+                                3
+                            </span>
+                        </div>
+
+                        <!-- User Profile Dropdown Pill (Canva: Halo, Mahasiswa ▾) -->
+                        <div class="flex items-center gap-2 pl-2 border-l border-slate-200">
+                            <div class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-xs shrink-0">
+                                {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                            </div>
+                            <span class="text-xs font-bold text-slate-700 hidden sm:inline-block">
+                                Halo, {{ strtok(auth()->user()->name, ' ') }} ▾
+                            </span>
+                        </div>
                     </div>
                 </div>
             </header>
@@ -255,47 +281,43 @@
 
     @else
         <!-- ========================================== -->
-        <!-- LAYOUT PUBLIK (PENGUNJUNG / TAMU BELUM LOGIN) -->
+        <!-- LAYOUT PUBLIK (PENGUNJUNG / TAMU BELUM LOGIN - CANVA DESIGN SYSTEM) -->
         <!-- ========================================== -->
         <div class="min-h-screen flex flex-col justify-between" x-data="{ mobileNav: false }">
             <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40 shadow-xs">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="flex justify-between h-16 items-center">
-                        <!-- Brand Identity (Dribbble Logo Integration) -->
+                        <!-- Brand Identity (Canva Crisp Mark + Typography) -->
                         <div class="flex items-center gap-3">
-                            <a href="{{ route('home') }}" class="flex items-center gap-2.5 group">
-                                <img src="{{ asset('images/brand/logo-horizontal.png') }}" alt="MAGANGNUSA" class="h-9 w-auto object-contain hidden sm:block">
-                                <div class="flex items-center gap-2 sm:hidden">
-                                    <img src="{{ asset('images/brand/logo-mark.png') }}" alt="MAGANGNUSA" class="h-8 w-auto object-contain">
-                                    <span class="font-black text-lg text-brand-navy-900 tracking-tight">MAGANG<span class="text-brand-corporate-600">NUSA</span></span>
+                            <a href="{{ route('home') }}" class="flex items-center gap-2.5 group shrink-0">
+                                <div class="w-9 h-9 flex items-center justify-center shrink-0">
+                                    <img src="{{ asset('images/brand/magangnusa-mark.svg') }}" alt="MAGANGNUSA" class="w-full h-full object-contain">
                                 </div>
+                                <span class="font-black text-xl text-[#0A2540] tracking-tight whitespace-nowrap">
+                                    MAGANG<span class="text-[#0066CC]">NUSA</span>
+                                </span>
                             </a>
-                            <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-4xs font-extrabold bg-brand-navy-50 text-brand-navy-800 border border-brand-navy-100">
-                                <span class="w-1.5 h-1.5 rounded-full bg-brand-teal-500 animate-pulse"></span>
-                                <span>Skala Nasional</span> · <span>Lintas Jurusan</span>
-                            </span>
                         </div>
 
-                        <!-- Navigasi Desktop -->
-                        <nav class="hidden lg:flex items-center gap-6">
-                            <a href="{{ route('home') }}" class="text-xs font-bold text-slate-600 hover:text-indigo-600 transition">Beranda</a>
-                            <a href="{{ route('peluang.index') }}" class="text-xs font-bold text-slate-600 hover:text-indigo-600 transition">Katalog Magang</a>
-                            <a href="{{ route('home') }}#mitra" class="text-xs font-bold text-slate-600 hover:text-indigo-600 transition">Mitra Industri</a>
-                            <a href="{{ route('home') }}#tata-kelola" class="text-xs font-bold text-slate-600 hover:text-indigo-600 transition">Tata Kelola 20 SKS</a>
-                            <a href="{{ route('home') }}#verifikasi-dokumen" class="text-xs font-bold text-slate-600 hover:text-indigo-600 transition flex items-center gap-1">
+                        <!-- Navigasi Desktop (Canva Page 1 Style) -->
+                        <nav class="hidden lg:flex items-center gap-8">
+                            <a href="{{ route('peluang.index') }}" class="text-xs font-bold {{ request()->routeIs('peluang.*') ? 'text-[#0066CC]' : 'text-slate-700 hover:text-[#0066CC]' }} transition">Peluang Magang</a>
+                            <a href="{{ route('home') }}#tata-kelola" class="text-xs font-bold text-slate-700 hover:text-[#0066CC] transition">Cara Kerja</a>
+                            <a href="{{ route('home') }}#verifikasi-dokumen" class="text-xs font-bold text-slate-700 hover:text-[#0066CC] transition flex items-center gap-1.5">
                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                <span>Cek Surat Tugas</span>
+                                <span>Verifikasi Surat</span>
                             </a>
+                            <a href="{{ route('home') }}#tata-kelola" class="text-xs font-bold text-slate-700 hover:text-[#0066CC] transition">Tentang Kami</a>
                         </nav>
 
-                        <!-- Action Button & Mobile Toggle -->
+                        <!-- Action Button & Mobile Toggle (Canva Masuk Button) -->
                         <div class="flex items-center gap-3">
                             <a href="{{ route('login') }}" 
-                                class="px-4 py-2 rounded-2xl bg-brand-navy-800 hover:bg-brand-navy-900 text-white font-extrabold text-xs shadow-md shadow-brand-navy-900/25 transition-all duration-200 flex items-center gap-1.5 border border-brand-navy-700/60">
-                                <span>Portal SSO / Masuk</span>
-                                <svg class="w-3.5 h-3.5 text-brand-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                class="px-5 py-2.5 rounded-xl border border-[#0066CC] bg-white text-[#0066CC] hover:bg-blue-50 font-bold text-xs shadow-2xs transition-all duration-200 flex items-center gap-2">
+                                <svg class="w-4 h-4 text-[#0066CC]" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
                                 </svg>
+                                <span>Masuk</span>
                             </a>
 
                             <!-- Mobile Menu Button -->
@@ -311,10 +333,10 @@
                     <!-- Mobile Dropdown Nav -->
                     <div x-show="mobileNav" x-cloak class="lg:hidden border-t border-slate-100 py-3 space-y-2">
                         <a href="{{ route('home') }}" class="block px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50">Beranda</a>
-                        <a href="{{ route('peluang.index') }}" class="block px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50">Katalog Magang</a>
-                        <a href="{{ route('home') }}#mitra" class="block px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50">Mitra Industri Terverifikasi</a>
-                        <a href="{{ route('home') }}#tata-kelola" class="block px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50">Tata Kelola & Kurikulum 20 SKS</a>
-                        <a href="{{ route('home') }}#verifikasi-dokumen" class="block px-3 py-2 rounded-lg text-xs font-semibold text-indigo-600 hover:bg-indigo-50">Cek Keaslian Surat Tugas</a>
+                        <a href="{{ route('peluang.index') }}" class="block px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50">Peluang Magang</a>
+                        <a href="{{ route('home') }}#tata-kelola" class="block px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50">Cara Kerja &amp; Tata Kelola</a>
+                        <a href="{{ route('home') }}#verifikasi-dokumen" class="block px-3 py-2 rounded-lg text-xs font-semibold text-indigo-600 hover:bg-indigo-50">Verifikasi Surat Tugas</a>
+                        <a href="{{ route('login') }}" class="block px-3 py-2 rounded-lg text-xs font-bold text-[#0066CC] hover:bg-blue-50">Masuk ke Portal SSO</a>
                     </div>
                 </div>
             </header>
@@ -323,50 +345,50 @@
                 {{ $slot }}
             </main>
 
-            <!-- Footer Institusional Publik -->
-            <footer class="bg-white border-t border-slate-200 mt-16 pt-12 pb-8 text-xs text-slate-500">
+            <!-- Footer Institusional Publik (Canva Deep Navy Design) -->
+            <footer class="bg-[#0A2540] text-white pt-12 pb-8 text-xs border-t border-slate-800">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-                        <!-- Kolom 1: Profil Brand & Kampus -->
-                        <div class="md:col-span-2 space-y-3">
-                            <div class="flex items-center gap-3 font-extrabold text-lg text-brand-navy-900">
-                                <img src="{{ asset('images/brand/logo-mark.png') }}" alt="MAGANGNUSA" class="h-8 w-auto object-contain">
-                                <span>MAGANG<span class="text-brand-corporate-600">NUSA</span></span>
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                        <!-- Brand & Tagline Canva -->
+                        <div class="space-y-2 max-w-md">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-lg bg-white/10 p-1 flex items-center justify-center shrink-0">
+                                    <img src="{{ asset('images/brand/magangnusa-mark.svg') }}" alt="MAGANGNUSA" class="w-full h-full object-contain">
+                                </div>
+                                <span class="font-black text-lg text-white tracking-tight">
+                                    MAGANG<span class="text-[#02A4A8]">NUSA</span>
+                                </span>
                             </div>
-                            <p class="text-xs text-slate-600 leading-relaxed max-w-md">
-                                Platform Nasional Tata Kelola Magang Industri Berkelanjutan. Menghubungkan kurikulum akademik Jurusan Teknik Informatika, Sistem Informasi, dan rumpun komputasi di seluruh Indonesia dengan mitra industri terpercaya melalui standar 20 SKS MBKM.
-                            </p>
-                            <p class="text-3xs text-slate-400 font-mono">
-                                Standardisasi Magang Industri Nasional · Hak Belajar Kampus Merdeka
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Platform nasional untuk menghubungkan dan menjamin kualitas program magang sesuai standar MBKM.
                             </p>
                         </div>
 
-                        <!-- Kolom 2: Layanan & Tautan Cepat -->
-                        <div>
-                            <h4 class="font-extrabold text-slate-900 text-xs uppercase tracking-wider mb-3">Tautan Cepat</h4>
-                            <ul class="space-y-2 text-xs">
-                                <li><a href="{{ route('peluang.index') }}" class="hover:text-indigo-600 transition">Katalog Lowongan Magang</a></li>
-                                <li><a href="{{ route('home') }}#mitra" class="hover:text-indigo-600 transition">Mitra Industri Terverifikasi</a></li>
-                                <li><a href="{{ route('home') }}#tata-kelola" class="hover:text-indigo-600 transition">Standar 20 SKS & AI Scheduler</a></li>
-                                <li><a href="{{ route('home') }}#verifikasi-dokumen" class="hover:text-indigo-600 transition">Verifikasi Dokumen Digital</a></li>
-                            </ul>
+                        <!-- Links Canva: Tentang Kami, Kebijakan Privasi, Syarat & Ketentuan, Bantuan -->
+                        <div class="flex flex-wrap items-center gap-6 text-xs text-slate-300 font-medium">
+                            <a href="{{ route('home') }}#tata-kelola" class="hover:text-white transition">Tentang Kami</a>
+                            <a href="#" class="hover:text-white transition">Kebijakan Privasi</a>
+                            <a href="#" class="hover:text-white transition">Syarat &amp; Ketentuan</a>
+                            <a href="#" class="hover:text-white transition">Bantuan</a>
                         </div>
 
-                        <!-- Kolom 3: Masuk Akun Portal -->
-                        <div>
-                            <h4 class="font-extrabold text-slate-900 text-xs uppercase tracking-wider mb-3">Akses Portal SSO</h4>
-                            <ul class="space-y-2 text-xs">
-                                <li><a href="{{ route('login') }}" class="hover:text-indigo-600 transition">Portal Mahasiswa (NIM Akademik)</a></li>
-                                <li><a href="{{ route('login') }}" class="hover:text-indigo-600 transition">Portal Dosen Pembimbing</a></li>
-                                <li><a href="{{ route('login') }}" class="hover:text-indigo-600 transition">Portal Perusahaan Mitra</a></li>
-                                <li><a href="{{ route('login') }}" class="hover:text-indigo-600 transition">Portal Admin Program Studi</a></li>
-                            </ul>
+                        <!-- Social Media Icons (Canva) -->
+                        <div class="flex items-center gap-3">
+                            <a href="#" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition" title="LinkedIn">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                            </a>
+                            <a href="#" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition" title="Instagram">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            </a>
+                            <a href="#" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition" title="YouTube">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                            </a>
                         </div>
                     </div>
 
-                    <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-3xs text-slate-400">
+                    <div class="pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-3xs text-slate-400">
                         <p>MAGANGNUSA &copy; 2026. Hak cipta dilindungi undang-undang.</p>
-                        <p>Platform Nasional Magang Industri Berbasis Jurusan · Implementasi Pilot Bersama STEI ITB & UIN Sultan Syarif Kasim Riau</p>
+                        <p>Platform Nasional Magang Industri Berbasis Jurusan · Sesuai Standar MBKM 20 SKS</p>
                     </div>
                 </div>
             </footer>

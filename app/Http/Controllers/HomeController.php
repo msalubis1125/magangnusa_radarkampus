@@ -24,7 +24,7 @@ class HomeController extends Controller
         $featuredOpportunities = Opportunity::with(['company', 'programs'])
             ->active()
             ->latest()
-            ->take(3)
+            ->take(4)
             ->get();
 
         $partnerCompanies = Company::latest()
