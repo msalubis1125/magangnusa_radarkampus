@@ -10,9 +10,15 @@
                     <ol class="inline-flex items-center space-x-2">
                         <li><a href="{{ route('home') }}" class="hover:text-[#0066CC]">Beranda</a></li>
                         <li><span class="text-slate-300">/</span></li>
-                        <li><a href="{{ route('mahasiswa.dashboard') }}" class="hover:text-[#0066CC]">Dashboard</a></li>
-                        <li><span class="text-slate-300">/</span></li>
-                        <li><a href="{{ route('mahasiswa.lamaran.index') }}" class="hover:text-[#0066CC]">Pelacak Lamaran</a></li>
+                        @if ($isCompanyMentor ?? false)
+                            <li><a href="{{ route('perusahaan.pelamar.index') }}" class="hover:text-[#0066CC]">Pelamar Masuk</a></li>
+                            <li><span class="text-slate-300">/</span></li>
+                            <li class="text-slate-900 font-bold">{{ $application->user->name }}</li>
+                        @else
+                            <li><a href="{{ route('mahasiswa.dashboard') }}" class="hover:text-[#0066CC]">Dashboard</a></li>
+                            <li><span class="text-slate-300">/</span></li>
+                            <li><a href="{{ route('mahasiswa.lamaran.index') }}" class="hover:text-[#0066CC]">Pelacak Lamaran</a></li>
+                        @endif
                         <li><span class="text-slate-300">/</span></li>
                         <li class="text-slate-900 font-bold">Smart Schedule &amp; Logbook 960 Jam</li>
                     </ol>
@@ -24,6 +30,11 @@
                     <span class="px-3 py-1 rounded-full text-3xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">
                         MBKM 20 SKS Standar SN-Dikti
                     </span>
+                    @if ($isCompanyMentor ?? false)
+                        <span class="px-3 py-1 rounded-full text-3xs font-extrabold bg-blue-100 text-[#0066CC] border border-blue-300">
+                            Mode Mentor Industri
+                        </span>
+                    @endif
                 </div>
                 <p class="text-xs text-slate-500 mt-1">
                     Instrumen verifikasi 3-pihak (Mahasiswa, Mentor Industri, dan Dosen Pembimbing ITB) berlandaskan <strong>Permendikbud No. 3/2020</strong> dan bukti audit <strong>Super Tax Deduction 200% (PMK 128/2019)</strong>.
@@ -32,6 +43,13 @@
 
             <!-- Tombol Aksi Cepat Header -->
             <div class="flex items-center gap-3 shrink-0">
+                @if ($isCompanyMentor ?? false)
+                    <a href="{{ route('perusahaan.pelamar.index') }}"
+                        class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs shadow-xs transition flex items-center gap-2">
+                        <span>&larr; Kembali ke Pelamar</span>
+                    </a>
+                @endif
+
                 <a href="{{ route('mahasiswa.lamaran.logbook.cetak', $application->id) }}" target="_blank"
                     class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs shadow-xs transition flex items-center gap-2">
                     <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -40,13 +58,15 @@
                     <span>Cetak Dossier PMK 128</span>
                 </a>
 
-                <button @click="openLogModal = true" type="button"
-                    class="px-5 py-2.5 rounded-xl bg-[#0066CC] hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-600/20 transition flex items-center gap-2">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                    </svg>
-                    <span>+ Catat Logbook Minggu Ini</span>
-                </button>
+                @if (!($isCompanyMentor ?? false))
+                    <button @click="openLogModal = true" type="button"
+                        class="px-5 py-2.5 rounded-xl bg-[#0066CC] hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-600/20 transition flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        <span>+ Catat Logbook Minggu Ini</span>
+                    </button>
+                @endif
             </div>
         </div>
 
@@ -305,9 +325,20 @@
                                             ⚠️ Perlu Revisi
                                         </span>
                                     @else
-                                        <span class="px-2.5 py-1 rounded-full text-4xs font-bold bg-slate-100 text-slate-600 border border-slate-200">
-                                            ⏳ Menunggu Mentor
-                                        </span>
+                                        @if ($isCompanyMentor ?? false)
+                                            <form method="POST" action="{{ route('perusahaan.pelamar.logbook.approve', [$application->id, $log->id]) }}" class="inline-block">
+                                                @csrf
+                                                <input type="hidden" name="mentor_rating" value="5">
+                                                <input type="hidden" name="mentor_feedback" value="Aktivitas dan deliverable teknis minggu ini telah diverifikasi dan disetujui sesuai target sprint industri.">
+                                                <button type="submit" class="px-2.5 py-1 rounded-full text-4xs font-bold bg-[#0066CC] hover:bg-blue-700 text-white transition shadow-2xs">
+                                                    ✓ Setujui Mentor (5⭐)
+                                                </button>
+                                            </form>
+                                        @else
+                                            <span class="px-2.5 py-1 rounded-full text-4xs font-bold bg-slate-100 text-slate-600 border border-slate-200">
+                                                ⏳ Menunggu Mentor
+                                            </span>
+                                        @endif
                                     @endif
 
                                     @if ($log->supervisor_status === 'validated')

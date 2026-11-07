@@ -14,6 +14,34 @@ class StudentLogbookController extends Controller
     /**
      * Tampilkan dasbor Smart Schedule 24 Minggu & Logbook 960 Jam Mahasiswa.
      */
+    public function myLogbook(Request $request): RedirectResponse|View
+    {
+        $user = $request->user();
+        $approvedApp = ApplicationLog::where('user_id', $user->id)
+            ->where('status', ApplicationLog::STATUS_APPROVED_DOSEN)
+            ->latest('updated_at')
+            ->first();
+
+        if ($approvedApp) {
+            return redirect()->route('mahasiswa.lamaran.logbook', $approvedApp->id);
+        }
+
+        $anyApp = ApplicationLog::where('user_id', $user->id)
+            ->latest('updated_at')
+            ->first();
+
+        if ($anyApp) {
+            return redirect()->route('mahasiswa.lamaran.index')
+                ->with('status', 'Logbook 960 Jam akan aktif otomatis setelah lamaran magang Anda disahkan secara resmi oleh Dosen Pembimbing.');
+        }
+
+        return redirect()->route('peluang.index')
+            ->with('status', 'Pilih lowongan magang industri terlebih dahulu untuk memulai program MBKM 20 SKS.');
+    }
+
+    /**
+     * Tampilkan dasbor Smart Schedule 24 Minggu & Logbook 960 Jam Mahasiswa.
+     */
     public function show(int $applicationId, Request $request, InternshipLogbookService $logbookService): View
     {
         $user = $request->user();

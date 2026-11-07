@@ -57,8 +57,8 @@
                     <div class="flex flex-col flex-1 bg-slate-900 px-6 pb-6 pt-5">
                         <div class="flex items-center justify-between mb-6">
                             <a href="{{ route('home') }}" class="flex items-center gap-2.5 font-bold text-xl text-white tracking-tight">
-                                <div class="w-10 h-10 rounded-2xl bg-brand-navy-950 p-1.5 border border-brand-navy-700/60 flex items-center justify-center shrink-0 shadow-md">
-                                    <img src="{{ asset('images/brand/logo-dark-mark.png') }}" alt="MAGANGNUSA Mark" class="w-full h-full object-contain">
+                                <div class="w-10 h-10 rounded-2xl bg-white p-1.5 border border-slate-200/80 flex items-center justify-center shrink-0 shadow-md">
+                                    <img src="{{ asset('images/brand/magangnusa-mark.svg') }}" alt="MAGANGNUSA Mark" class="w-full h-full object-contain">
                                 </div>
                                 <span class="font-black text-lg text-white tracking-tight">MAGANG<span class="text-brand-teal-500">NUSA</span></span>
                             </a>
@@ -106,8 +106,8 @@
                 <!-- Brand Logo -->
                 <div class="flex items-center gap-3 mb-8 px-2">
                     <a href="{{ route('home') }}" class="flex items-center gap-3 font-extrabold text-xl text-white tracking-tight group">
-                        <div class="w-11 h-11 rounded-2xl bg-brand-navy-950 p-1.5 border border-brand-navy-700/60 flex items-center justify-center shrink-0 shadow-md group-hover:border-brand-teal-500/50 transition">
-                            <img src="{{ asset('images/brand/logo-dark-mark.png') }}" alt="MAGANGNUSA Mark" class="w-full h-full object-contain">
+                        <div class="w-11 h-11 rounded-2xl bg-white p-1.5 border border-slate-200/80 flex items-center justify-center shrink-0 shadow-md group-hover:border-[#0066CC]/50 transition">
+                            <img src="{{ asset('images/brand/magangnusa-mark.svg') }}" alt="MAGANGNUSA Mark" class="w-full h-full object-contain">
                         </div>
                         <div>
                             <span class="block leading-none font-black text-base text-white">MAGANG<span class="text-brand-teal-500">NUSA</span></span>
@@ -200,26 +200,166 @@
                             </svg>
                         </a>
 
-                        <!-- Notification Bell with Badge (Canva) -->
-                        <div class="relative">
-                            <button type="button" class="p-2 text-slate-500 hover:text-[#0066CC] hover:bg-slate-100 rounded-xl transition" title="Notifikasi Sistem">
+                        <!-- Notification Bell with Dropdown (Interactive Alpine) -->
+                        <div class="relative" x-data="{ notifOpen: false }" @click.outside="notifOpen = false">
+                            <button type="button" @click="notifOpen = !notifOpen" 
+                                class="p-2 text-slate-500 hover:text-[#0066CC] hover:bg-slate-100 rounded-xl transition relative" title="Notifikasi Sistem">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
                                 </svg>
+                                <span class="absolute top-1 right-1 w-4 h-4 bg-[#0066CC] text-white text-[9px] font-black rounded-full flex items-center justify-center border-2 border-white shadow-xs">
+                                    3
+                                </span>
                             </button>
-                            <span class="absolute top-1 right-1 w-4 h-4 bg-[#0066CC] text-white text-[9px] font-black rounded-full flex items-center justify-center border-2 border-white shadow-xs">
-                                3
-                            </span>
+
+                            <!-- Dropdown Menu Notifikasi -->
+                            <div x-show="notifOpen" 
+                                x-transition:enter="transition ease-out duration-150"
+                                x-transition:enter-start="opacity-0 scale-95"
+                                x-transition:enter-end="opacity-100 scale-100"
+                                x-transition:leave="transition ease-in duration-100"
+                                x-transition:leave-start="opacity-100 scale-100"
+                                x-transition:leave-end="opacity-0 scale-95"
+                                class="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-xl border border-slate-200 py-3 z-50 divide-y divide-slate-100"
+                                style="display: none;">
+                                
+                                <div class="px-4 py-2 flex items-center justify-between">
+                                    <span class="text-xs font-black text-[#0A2540]">Notifikasi Sistem MBKM</span>
+                                    <span class="text-4xs font-mono font-bold bg-blue-50 text-[#0066CC] px-2 py-0.5 rounded-full border border-blue-200">3 Baru</span>
+                                </div>
+
+                                <div class="divide-y divide-slate-50 max-h-80 overflow-y-auto">
+                                    <div class="p-3.5 hover:bg-slate-50 transition flex items-start gap-3">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-500 mt-1.5 shrink-0"></span>
+                                        <div class="min-w-0 flex-1 space-y-0.5">
+                                            <p class="text-xs font-bold text-slate-800">Logbook Minggu ke-8 Divalidasi</p>
+                                            <p class="text-2xs text-slate-500 leading-tight">Dosen Pembimbing ITB telah memvalidasi 40 jam &amp; mencatat segel SHA-256.</p>
+                                            <span class="text-4xs text-slate-400 font-mono block">Hari ini, 09:30 WIB</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="p-3.5 hover:bg-slate-50 transition flex items-start gap-3">
+                                        <span class="w-2 h-2 rounded-full bg-blue-500 mt-1.5 shrink-0"></span>
+                                        <div class="min-w-0 flex-1 space-y-0.5">
+                                            <p class="text-xs font-bold text-slate-800">Surat Tugas Resmi Diterbitkan</p>
+                                            <p class="text-2xs text-slate-500 leading-tight">Nomor B-0881/ITB/STEI/KM.01/2026 telah ditandatangani secara digital.</p>
+                                            <span class="text-4xs text-slate-400 font-mono block">Kemarin, 14:15 WIB</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="p-3.5 hover:bg-slate-50 transition flex items-start gap-3">
+                                        <span class="w-2 h-2 rounded-full bg-amber-500 mt-1.5 shrink-0"></span>
+                                        <div class="min-w-0 flex-1 space-y-0.5">
+                                            <p class="text-xs font-bold text-slate-800">Sinkronisasi Super Tax Deduction PMK 128</p>
+                                            <p class="text-2xs text-slate-500 leading-tight">Rekapitulasi 960 jam siap diunduh untuk kelengkapan administrasi fiskal mitra.</p>
+                                            <span class="text-4xs text-slate-400 font-mono block">3 hari yang lalu</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="px-4 pt-2 text-center">
+                                    @if (auth()->user()->isMahasiswa())
+                                        <a href="{{ route('mahasiswa.logbook.index') }}" class="text-2xs font-bold text-[#0066CC] hover:underline">
+                                            Buka Schedule &amp; Logbook &rarr;
+                                        </a>
+                                    @else
+                                        <a href="{{ route('peluang.index') }}" class="text-2xs font-bold text-[#0066CC] hover:underline">
+                                            Buka Katalog Peluang &rarr;
+                                        </a>
+                                    @endif
+                                </div>
+                            </div>
                         </div>
 
-                        <!-- User Profile Dropdown Pill (Canva: Halo, Mahasiswa ▾) -->
-                        <div class="flex items-center gap-2 pl-2 border-l border-slate-200">
-                            <div class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-xs shrink-0">
-                                {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                        <!-- User Profile Dropdown Pill (Interactive Alpine) -->
+                        <div class="relative pl-2 border-l border-slate-200" x-data="{ userMenuOpen: false }" @click.outside="userMenuOpen = false">
+                            <button type="button" @click="userMenuOpen = !userMenuOpen" 
+                                class="flex items-center gap-2 p-1 rounded-xl hover:bg-slate-100 transition focus:outline-none">
+                                <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#0066CC] to-blue-500 text-white font-black flex items-center justify-center text-xs shrink-0 shadow-xs">
+                                    {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                                </div>
+                                <div class="text-left hidden sm:block">
+                                    <span class="text-xs font-bold text-[#0A2540] block leading-tight">
+                                        {{ strtok(auth()->user()->name, ' ') }}
+                                    </span>
+                                    <span class="text-4xs font-semibold text-slate-400 block leading-tight">
+                                        {{ auth()->user()->role_label }}
+                                    </span>
+                                </div>
+                                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+
+                            <!-- Dropdown Menu User -->
+                            <div x-show="userMenuOpen" 
+                                x-transition:enter="transition ease-out duration-150"
+                                x-transition:enter-start="opacity-0 scale-95"
+                                x-transition:enter-end="opacity-100 scale-100"
+                                x-transition:leave="transition ease-in duration-100"
+                                x-transition:leave-start="opacity-100 scale-100"
+                                x-transition:leave-end="opacity-0 scale-95"
+                                class="absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-slate-200 py-2 z-50"
+                                style="display: none;">
+                                
+                                <div class="px-4 py-2 border-b border-slate-100">
+                                    <p class="text-xs font-bold text-[#0A2540] truncate">{{ auth()->user()->name }}</p>
+                                    <p class="text-3xs text-slate-400 truncate font-mono">{{ auth()->user()->email }}</p>
+                                    <span class="mt-1 inline-block px-2 py-0.5 rounded text-4xs font-bold bg-blue-50 text-[#0066CC] border border-blue-200">
+                                        {{ auth()->user()->role_label }}
+                                    </span>
+                                </div>
+
+                                <div class="py-1">
+                                    @if (auth()->user()->isMahasiswa())
+                                        <a href="{{ route('mahasiswa.dashboard') }}" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#0066CC]">
+                                            Dashboard Utama
+                                        </a>
+                                        <a href="{{ route('mahasiswa.logbook.index') }}" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#0066CC]">
+                                            Smart Schedule &amp; Logbook
+                                        </a>
+                                        <a href="{{ route('mahasiswa.profil.edit') }}" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#0066CC]">
+                                            Profil &amp; Portofolio
+                                        </a>
+                                    @elseif (auth()->user()->isPerusahaan())
+                                        <a href="{{ route('perusahaan.dashboard') }}" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#0066CC]">
+                                            Dashboard Perusahaan
+                                        </a>
+                                        <a href="{{ route('perusahaan.pelamar.index') }}" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#0066CC]">
+                                            Pelamar Masuk
+                                        </a>
+                                        <a href="{{ route('perusahaan.profil.edit') }}" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#0066CC]">
+                                            Pengaturan Instansi
+                                        </a>
+                                    @elseif (auth()->user()->isAdminProdi())
+                                        <a href="{{ route('admin-prodi.dashboard') }}" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#0066CC]">
+                                            Dashboard Prodi
+                                        </a>
+                                        <a href="{{ route('admin-prodi.verifikasi.index') }}" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#0066CC]">
+                                            Verifikasi Lowongan
+                                        </a>
+                                    @elseif (auth()->user()->isAdminSistem())
+                                        <a href="{{ route('admin-sistem.dashboard') }}" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#0066CC]">
+                                            Dashboard &amp; Audit Trail
+                                        </a>
+                                        <a href="{{ route('admin-sistem.integrasi') }}" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#0066CC]">
+                                            Konsol Integrasi &amp; API
+                                        </a>
+                                    @endif
+                                </div>
+
+                                <div class="pt-1 border-t border-slate-100">
+                                    <form action="{{ route('logout') }}" method="POST">
+                                        @csrf
+                                        <button type="submit" class="w-full text-left px-4 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 flex items-center gap-2">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                                            </svg>
+                                            <span>Keluar Akun</span>
+                                        </button>
+                                    </form>
+                                </div>
                             </div>
-                            <span class="text-xs font-bold text-slate-700 hidden sm:inline-block">
-                                Halo, {{ strtok(auth()->user()->name, ' ') }} ▾
-                            </span>
                         </div>
                     </div>
                 </div>

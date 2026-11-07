@@ -37,10 +37,10 @@ class DashboardController extends Controller
             ->get();
         $savedCount = SavedOpportunity::where('user_id', $user->id)->count();
 
-        $applicationLogs = ApplicationLog::with(['opportunity.company'])
+        $applicationLogs = ApplicationLog::with(['opportunity.company', 'supervisor', 'logbooks'])
             ->where('user_id', $user->id)
             ->latest('updated_at')
-            ->take(4)
+            ->take(5)
             ->get();
         $applicationLogsCount = ApplicationLog::where('user_id', $user->id)->count();
 

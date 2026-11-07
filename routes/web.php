@@ -42,6 +42,7 @@ Route::middleware(['auth', 'role:mahasiswa'])->prefix('mahasiswa')->name('mahasi
     Route::put('/profil', [StudentProfileController::class, 'update'])->name('profil.update');
     Route::get('/evaluasi', [StudentProfileController::class, 'evaluations'])->name('evaluasi.index');
     Route::get('/lamaran', [StudentApplicationController::class, 'index'])->name('lamaran.index');
+    Route::get('/logbook', [\App\Http\Controllers\Student\StudentLogbookController::class, 'myLogbook'])->name('logbook.index');
     Route::get('/lamaran/{id}/logbook', [\App\Http\Controllers\Student\StudentLogbookController::class, 'show'])->name('lamaran.logbook');
     Route::post('/lamaran/{id}/logbook', [\App\Http\Controllers\Student\StudentLogbookController::class, 'store'])->name('lamaran.logbook.store');
     Route::get('/lamaran/{id}/logbook/cetak', [\App\Http\Controllers\Student\StudentLogbookController::class, 'printDossier'])->name('lamaran.logbook.cetak');
@@ -88,6 +89,7 @@ Route::middleware(['auth', 'role:perusahaan'])->prefix('perusahaan')->name('peru
 
     // Manajemen Seleksi Pelamar Magang oleh Mitra
     Route::get('/pelamar', [CompanyApplicantController::class, 'index'])->name('pelamar.index');
+    Route::get('/pelamar/{applicationId}/logbook', [\App\Http\Controllers\Company\CompanyLogbookController::class, 'show'])->name('pelamar.logbook');
     Route::match(['post', 'patch'], '/pelamar/{id}/status', [CompanyApplicantController::class, 'updateStatus'])->name('pelamar.update-status');
     Route::post('/pelamar/{applicationId}/logbook/{logbookId}/approve', [\App\Http\Controllers\Company\CompanyLogbookController::class, 'approve'])->name('pelamar.logbook.approve');
     Route::post('/pelamar/{applicationId}/logbook/{logbookId}/revisi', [\App\Http\Controllers\Company\CompanyLogbookController::class, 'requestRevision'])->name('pelamar.logbook.revisi');

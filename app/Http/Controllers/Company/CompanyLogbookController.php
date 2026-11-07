@@ -10,9 +10,41 @@ use App\Models\User;
 use App\Services\InternshipLogbookService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class CompanyLogbookController extends Controller
 {
+    /**
+     * Tampilkan timeline 24 minggu & logbook 960 jam pelamar untuk mentor industri.
+     */
+    public function show(int $applicationId, Request $request, InternshipLogbookService $logbookService): View
+    {
+        $company = $this->getActiveCompany($request->user());
+
+        $application = ApplicationLog::with([
+            'opportunity.company',
+            'opportunity.programs.institution',
+            'supervisor',
+            'user.studentProfile.program.institution',
+            'logbooks' => function ($q) {
+                $q->orderBy('week_number', 'asc');
+            }
+        ])
+        ->whereHas('opportunity', function ($q) use ($company) {
+            $q->where('company_id', $company->id);
+        })
+        ->findOrFail($applicationId);
+
+        $metrics = $logbookService->getSummaryMetrics($application);
+
+        return view('mahasiswa.logbook.index', [
+            'application' => $application,
+            'metrics' => $metrics,
+            'logbooks' => $application->logbooks,
+            'isCompanyMentor' => true,
+        ]);
+    }
+
     /**
      * Ambil perusahaan aktif tempat user bertugas.
      */

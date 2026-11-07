@@ -144,12 +144,20 @@
                                         </button>
                                     </form>
                                 @else
-                                    <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-center min-w-[200px]">
-                                        <span class="text-xs font-extrabold text-emerald-800 block">Status: Diterima Resmi</span>
+                                    <div class="flex flex-col gap-2 min-w-[200px]">
+                                        <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-center">
+                                            <span class="text-xs font-extrabold text-emerald-800 block">Status: Diterima Resmi</span>
+                                            @if ($app->status === \App\Models\ApplicationLog::STATUS_APPROVED_DOSEN)
+                                                <span class="text-3xs text-emerald-700 font-bold mt-0.5 block">Disahkan Dosen ITB (Surat Terbit)</span>
+                                            @else
+                                                <span class="text-3xs text-amber-700 font-semibold mt-0.5 block">Menunggu Konfirmasi Dosen</span>
+                                            @endif
+                                        </div>
                                         @if ($app->status === \App\Models\ApplicationLog::STATUS_APPROVED_DOSEN)
-                                            <span class="text-3xs text-emerald-700 font-bold mt-0.5 block">Disahkan Dosen ITB (Surat Terbit)</span>
-                                        @else
-                                            <span class="text-3xs text-amber-700 font-semibold mt-0.5 block">Menunggu Konfirmasi Dosen</span>
+                                            <a href="{{ route('perusahaan.pelamar.logbook', $app->id) }}" 
+                                                class="px-3 py-2 rounded-xl bg-[#0066CC] hover:bg-blue-700 text-white font-bold text-xs text-center shadow-xs transition flex items-center justify-center gap-1.5">
+                                                <span>📅 Buka Logbook (960 Jam) &rarr;</span>
+                                            </a>
                                         @endif
                                     </div>
                                 @endif
