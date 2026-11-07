@@ -304,10 +304,6 @@
                             <a href="{{ route('home') }}" class="text-xs font-bold {{ request()->routeIs('home') ? 'text-[#0066CC]' : 'text-slate-700 hover:text-[#0066CC]' }} transition">Beranda</a>
                             <a href="{{ route('peluang.index') }}" class="text-xs font-bold {{ request()->routeIs('peluang.*') ? 'text-[#0066CC]' : 'text-slate-700 hover:text-[#0066CC]' }} transition">Peluang Magang</a>
                             <a href="{{ route('home') }}#mitra" class="text-xs font-bold text-slate-700 hover:text-[#0066CC] transition">Mitra Industri</a>
-                            <a href="{{ route('integrasi.index') }}" class="text-xs font-bold {{ request()->routeIs('integrasi.*') ? 'text-[#0066CC]' : 'text-slate-700 hover:text-[#0066CC]' }} transition flex items-center gap-1.5">
-                                <span>Integrasi API</span>
-                                <span class="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold border border-emerald-300">Live</span>
-                            </a>
                             <a href="{{ route('home') }}#tata-kelola" class="text-xs font-bold text-slate-700 hover:text-[#0066CC] transition">Tata Kelola 20 SKS</a>
                             <a href="{{ route('home') }}#verifikasi-dokumen" class="text-xs font-bold text-slate-700 hover:text-[#0066CC] transition flex items-center gap-1.5">
                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -339,10 +335,6 @@
                     <div x-show="mobileNav" x-cloak class="lg:hidden border-t border-slate-100 py-3 space-y-2">
                         <a href="{{ route('home') }}" class="block px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50">Beranda</a>
                         <a href="{{ route('peluang.index') }}" class="block px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50">Peluang Magang</a>
-                        <a href="{{ route('integrasi.index') }}" class="block px-3 py-2 rounded-lg text-xs font-bold text-[#0066CC] hover:bg-blue-50 flex items-center justify-between">
-                            <span>Pusat Integrasi API</span>
-                            <span class="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold border border-emerald-300">Live Telemetry</span>
-                        </a>
                         <a href="{{ route('home') }}#tata-kelola" class="block px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50">Cara Kerja &amp; Tata Kelola</a>
                         <a href="{{ route('home') }}#verifikasi-dokumen" class="block px-3 py-2 rounded-lg text-xs font-semibold text-indigo-600 hover:bg-indigo-50">Verifikasi Surat Tugas</a>
                         <a href="{{ route('login') }}" class="block px-3 py-2 rounded-lg text-xs font-bold text-[#0066CC] hover:bg-blue-50">Masuk ke Portal SSO</a>
@@ -382,7 +374,7 @@
                             <h4 class="font-bold text-white text-xs uppercase tracking-wider text-[#02A4A8]">Tautan Cepat</h4>
                             <ul class="space-y-2 text-xs text-slate-300">
                                 <li><a href="{{ route('peluang.index') }}" class="hover:text-white transition">Katalog Lowongan Magang</a></li>
-                                <li><a href="{{ route('integrasi.index') }}" class="hover:text-white transition text-[#FABF01] font-bold">Pusat Integrasi &amp; Telemetri API &rarr;</a></li>
+                                <li><a href="{{ route('evaluator.integrasi') }}" class="hover:text-white transition text-[#FABF01] font-bold">Portal Evaluator / Live API &rarr;</a></li>
                                 <li><a href="{{ route('home') }}#mitra" class="hover:text-white transition">Mitra Industri Terverifikasi</a></li>
                                 <li><a href="{{ route('home') }}#tata-kelola" class="hover:text-white transition">Standar 20 SKS &amp; AI Scheduler</a></li>
                                 <li><a href="{{ route('home') }}#verifikasi-dokumen" class="hover:text-white transition">Verifikasi Dokumen Digital</a></li>
@@ -416,6 +408,16 @@
                                 <span>•</span>
                                 <a href="#" class="hover:text-white transition">Bantuan</a>
                             </div>
+                        </div>
+
+                        <!-- Pintu Masuk Khusus Evaluator & Juri Lomba (Akses Cepat Pengujian) -->
+                        <div class="flex items-center">
+                            <a href="{{ route('evaluator.integrasi') }}" 
+                               class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-emerald-400 border border-slate-700 text-4xs font-mono transition shadow-xs"
+                               title="Pintu Masuk Evaluator &amp; Juri Lomba (Akses Khusus Admin Sistem)">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span>Mode Evaluator: Konsol API &amp; Telemetri &rarr;</span>
+                            </a>
                         </div>
 
                         <!-- Social Media Icons (Canva) -->

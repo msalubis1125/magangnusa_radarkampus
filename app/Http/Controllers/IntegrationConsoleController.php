@@ -8,6 +8,7 @@ use App\Models\AuditLog;
 use App\Models\Institution;
 use App\Models\Opportunity;
 use App\Models\StudentProfile;
+use App\Models\User;
 use App\Services\AuditService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -15,6 +16,25 @@ use Illuminate\View\View;
 
 class IntegrationConsoleController extends Controller
 {
+    /**
+     * Pintu masuk khusus Evaluator / Juri Lomba (Kombinasi Konsep A & B):
+     * Otomatis mengautentikasi sebagai Admin Sistem (IT Governance Officer)
+     * dan mengarahkan langsung ke konsol integrasi tanpa harus mengetik kredensial.
+     */
+    public function evaluatorAccess(Request $request): RedirectResponse
+    {
+        $adminUser = User::where('role', User::ROLE_ADMIN_SISTEM)->first()
+            ?? User::where('email', 'admin@itb.ac.id')->first()
+            ?? User::first();
+
+        if ($adminUser) {
+            auth()->login($adminUser);
+        }
+
+        return redirect()->route('admin-sistem.integrasi')
+            ->with('success', 'Selamat datang Dewan Juri / Auditor Lomba! Anda telah masuk dengan wewenang Administrator Sistem (IT Governance & Interoperability Officer).');
+    }
+
     /**
      * Tampilkan antarmuka Sandbox Konsol Interoperabilitas & Telemetri Integrasi API.
      */

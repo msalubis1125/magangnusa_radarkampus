@@ -95,15 +95,16 @@ Route::middleware(['auth', 'role:perusahaan'])->prefix('perusahaan')->name('peru
 // 4. Modul Admin Sistem
 Route::middleware(['auth', 'role:admin_sistem'])->prefix('admin-sistem')->name('admin-sistem.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'adminSistem'])->name('dashboard');
+    Route::get('/integrasi', [\App\Http\Controllers\IntegrationConsoleController::class, 'index'])->name('integrasi');
+    Route::post('/integrasi/simulasi', [\App\Http\Controllers\IntegrationConsoleController::class, 'simulateAction'])->name('integrasi.action');
 });
+
+// Pintu Masuk Khusus Evaluator & Auditor Lomba (Kombinasi Konsep A & B)
+Route::get('/evaluator/konsol-integrasi', [\App\Http\Controllers\IntegrationConsoleController::class, 'evaluatorAccess'])->name('evaluator.integrasi');
 
 // 5. Alur Persetujuan Dosen Pembimbing ITB & Surat Tugas Resmi (Akses Token Kriptografis / Magic Link)
 Route::get('/dosen/persetujuan/{token}', [SupervisorApprovalController::class, 'review'])->name('dosen.review');
 Route::post('/dosen/persetujuan/{token}', [SupervisorApprovalController::class, 'approve'])->name('dosen.approve');
 Route::get('/surat-tugas/{token}', [SupervisorApprovalController::class, 'officialLetter'])->name('surat.tugas');
 Route::post('/verifikasi-surat', [SupervisorApprovalController::class, 'verifyLookup'])->name('surat.lookup');
-
-// 6. Konsol Interoperabilitas & Telemetri Integrasi API (Pusat Simulasi Ekosistem Kampus & Industri)
-Route::get('/integrasi-api', [\App\Http\Controllers\IntegrationConsoleController::class, 'index'])->name('integrasi.index');
-Route::post('/integrasi-api/simulasi', [\App\Http\Controllers\IntegrationConsoleController::class, 'simulateAction'])->name('integrasi.action');
 

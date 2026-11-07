@@ -139,13 +139,19 @@ class MockIntegrationAndTelemetryTest extends TestCase
     }
 
     /**
-     * Halaman Konsol Interoperabilitas API (/integrasi-api) dapat diakses publik dengan antarmuka 3 layar.
+     * Konsol integrasi dilindungi oleh RBAC Admin Sistem, tidak dapat diakses guest tanpa izin.
      */
-    public function test_integration_console_page_is_accessible_publicly(): void
+    public function test_integration_console_is_protected_by_rbac_admin_sistem(): void
     {
-        $response = $this->get('/integrasi-api');
+        // 1. Akses langsung oleh guest diarahkan ke login
+        $guestResponse = $this->get('/admin-sistem/integrasi');
+        $guestResponse->assertRedirect('/login');
 
-        $response->assertStatus(200)
+        // 2. Akses oleh Administrator Sistem berhasil dengan status 200
+        $adminUser = User::where('role', User::ROLE_ADMIN_SISTEM)->firstOrFail();
+        $authResponse = $this->actingAs($adminUser)->get('/admin-sistem/integrasi');
+
+        $authResponse->assertStatus(200)
             ->assertSee('Pusat Integrasi API & Audit Trail Ekosistem')
             ->assertSee('SIAKAD Online ITB')
             ->assertSee('Enterprise ATS / HR Portal')
@@ -153,5 +159,24 @@ class MockIntegrationAndTelemetryTest extends TestCase
             ->assertSee('Super Tax Deduction 200%')
             ->assertSee('UU PDP No. 27/2022')
             ->assertSee('HMAC SHA-256');
+    }
+
+    /**
+     * Pintu masuk khusus Evaluator/Juri Lomba (/evaluator/konsol-integrasi)
+     * otomatis mengautentikasi juri sebagai Admin Sistem dan mengarahkannya ke konsol.
+     */
+    public function test_evaluator_gateway_auto_authenticates_and_redirects_to_console(): void
+    {
+        $response = $this->get('/evaluator/konsol-integrasi');
+
+        $response->assertRedirect(route('admin-sistem.integrasi'));
+        $this->assertAuthenticated();
+        $this->assertEquals(User::ROLE_ADMIN_SISTEM, auth()->user()->role);
+
+        // Ikuti redirect untuk memastikan halaman konsol terbuka sempurna
+        $followResponse = $this->followRedirects($response);
+        $followResponse->assertStatus(200)
+            ->assertSee('Selamat datang Dewan Juri / Auditor Lomba!')
+            ->assertSee('Pusat Integrasi API & Audit Trail Ekosistem');
     }
 }
