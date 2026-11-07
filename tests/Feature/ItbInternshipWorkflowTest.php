@@ -179,6 +179,8 @@ class ItbInternshipWorkflowTest extends TestCase
         $this->assertEquals(ApplicationLog::STATUS_APPROVED_DOSEN, $refreshedApp->status);
         $this->assertStringContainsString('/IT1.C01/PP/', $refreshedApp->official_letter_number);
         $this->assertNotNull($refreshedApp->supervisor_approved_at);
+        $this->assertNotNull($refreshedApp->digital_seal_sha256);
+        $this->assertEquals(64, strlen($refreshedApp->digital_seal_sha256));
     }
 
     /**
@@ -202,6 +204,8 @@ class ItbInternshipWorkflowTest extends TestCase
         $response->assertSee('Ahmad Fauzan');
         $response->assertSee('13521001');
         $response->assertSee('TANDA TANGAN DIGITAL TERVERIFIKASI');
+        $response->assertSee('SEGEL DIGITAL KRIPTOGRAFIS SHA-256');
+        $response->assertSee($application->digital_seal_sha256);
         $response->assertSee('20 SKS');
     }
 
@@ -224,7 +228,13 @@ class ItbInternshipWorkflowTest extends TestCase
         ]);
         $responseNumber->assertRedirect(route('surat.tugas', $application->verification_token));
 
-        // 3. Uji dengan token palsu / tidak valid
+        // 3. Uji dengan segel kriptografis SHA-256 (64-karakter)
+        $responseSeal = $this->post(route('surat.lookup'), [
+            'token_or_number' => $application->digital_seal_sha256,
+        ]);
+        $responseSeal->assertRedirect(route('surat.tugas', $application->verification_token));
+
+        // 4. Uji dengan token palsu / tidak valid
         $responseInvalid = $this->post(route('surat.lookup'), [
             'token_or_number' => 'token-palsu-99999',
         ]);

@@ -888,6 +888,7 @@ class MagangNusaDemoSeeder extends Seeder
             'supervisor_notes' => 'Disetujui untuk ekuivalensi penuh 20 SKS MBKM Magang Industri STEI ITB.',
             'verification_token' => 'itb-letter-sample-token-2026',
             'official_letter_number' => 'No. 342/IT1.C01/PP/2026',
+            'digital_seal_sha256' => hash('sha256', '1|No. 342/IT1.C01/PP/2026|13521001|1|1|2026-11-05T00:00:00+00:00|sample-key'),
             'schedule_ai_summary' => 'Jadwal 24 minggu terstruktur (960 jam) diselaraskan oleh Gemini AI Scheduler dengan beban 20 SKS MBKM STEI ITB dan kalender akademik semester ganjil.',
             'schedule_milestones' => $aiMilestonesSample,
             'notes' => 'Lamaran jalur resmi STEI ITB ke PT Teknologi Nusantara Solusi.',

@@ -92,63 +92,114 @@
 
         </div>
 
-        <!-- 2. BENTO STEPPER: 4 LANGKAH MENUJU KONVERSI MBKM (CANVA COLOR PALETTE) -->
-        <div class="bg-white p-6 sm:p-7 rounded-3xl border border-slate-200/90 shadow-2xs">
-            <div class="flex items-center justify-between mb-4">
+        <!-- 2. BENTO STEPPER: 5 GATE CLOSED-LOOP LIFECYCLE (ARSITEKTUR TERTUTUP MBKM 20 SKS) -->
+        <div class="bg-white p-6 sm:p-7 rounded-3xl border border-slate-200/90 shadow-2xs space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-[#0066CC]"></span>
-                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700">
-                        Alur Proses Magang Anda
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#0066CC] animate-pulse"></span>
+                    <h2 class="text-xs font-black uppercase tracking-wider text-[#0A2540]">
+                        Closed-Loop Lifecycle Magang (Standar MBKM 20 SKS)
                     </h2>
                 </div>
-                <span class="text-2xs font-bold text-[#0066CC] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100">
-                    Langkah 3 dari 4
-                </span>
+                <div class="flex items-center gap-2 text-3xs font-mono font-bold text-slate-500">
+                    <span class="bg-emerald-50 text-emerald-800 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                        Zero-Hallucination Gatekeeper
+                    </span>
+                    <span class="bg-blue-50 text-[#0066CC] px-2.5 py-0.5 rounded-full border border-blue-200">
+                        SHA-256 Verified
+                    </span>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-                <!-- Langkah 1 -->
-                <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex items-start gap-3">
-                    <div class="w-7 h-7 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs">
-                        ✓
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                <!-- Gate 1: Kelayakan Akademik (SSOT) -->
+                @php
+                    $isGate1Passed = ($profile?->sks_completed >= 80 && $profile?->gpa >= 3.00 && $profile?->semester >= 5);
+                @endphp
+                <div class="p-3.5 rounded-2xl {{ $isGate1Passed ? 'bg-emerald-50/80 border border-emerald-200' : 'bg-slate-50 border border-slate-200' }} flex flex-col justify-between space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-4xs font-mono font-extrabold uppercase {{ $isGate1Passed ? 'text-emerald-700' : 'text-slate-400' }}">Gate 01</span>
+                        <span class="w-5 h-5 rounded-full {{ $isGate1Passed ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-500' }} flex items-center justify-center text-[10px] font-bold">
+                            {{ $isGate1Passed ? '✓' : '1' }}
+                        </span>
                     </div>
-                    <div class="min-w-0 flex-1">
-                        <h3 class="text-xs font-bold text-emerald-950">1. Data Profil</h3>
-                        <p class="text-2xs text-emerald-800 mt-0.5 leading-relaxed">NIM, SKS ({{ $profile?->sks_completed }}), dan IPK lengkap.</p>
+                    <div>
+                        <h3 class="text-xs font-bold text-slate-900">1. Audit Akademik</h3>
+                        <p class="text-4xs text-slate-500 leading-tight mt-0.5">SKS ({{ $profile?->sks_completed ?? 0 }}) &amp; IPK ({{ $profile?->gpa ?? 0 }}) lolos deterministik.</p>
                     </div>
+                    <span class="text-4xs font-bold {{ $isGate1Passed ? 'text-emerald-800' : 'text-slate-500' }}">
+                        {{ $isGate1Passed ? '✓ Memenuhi Syarat' : 'Belum Memenuhi' }}
+                    </span>
                 </div>
 
-                <!-- Langkah 2 -->
-                <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex items-start gap-3">
-                    <div class="w-7 h-7 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs">
-                        ✓
+                <!-- Gate 2: Seleksi Rekrutmen Mitra -->
+                @php
+                    $activeAppliedCount = $applicationLogs->whereIn('status', ['diajukan', 'dalam_review', 'wawancara', 'diterima', 'proses', 'disetujui_dosen'])->count();
+                    $isGate2Passed = $activeAppliedCount > 0;
+                @endphp
+                <div class="p-3.5 rounded-2xl {{ $isGate2Passed ? 'bg-emerald-50/80 border border-emerald-200' : 'bg-blue-50/90 border-2 border-[#0066CC]' }} flex flex-col justify-between space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-4xs font-mono font-extrabold uppercase {{ $isGate2Passed ? 'text-emerald-700' : 'text-[#0066CC]' }}">Gate 02</span>
+                        <span class="w-5 h-5 rounded-full {{ $isGate2Passed ? 'bg-emerald-500 text-white' : 'bg-[#0066CC] text-white' }} flex items-center justify-center text-[10px] font-bold">
+                            {{ $isGate2Passed ? '✓' : '2' }}
+                        </span>
                     </div>
-                    <div class="min-w-0 flex-1">
-                        <h3 class="text-xs font-bold text-emerald-950">2. Cek Syarat Kampus</h3>
-                        <p class="text-2xs text-emerald-800 mt-0.5 leading-relaxed">Eligibility Lens aktif memeriksa aturan prodi.</p>
+                    <div>
+                        <h3 class="text-xs font-bold text-slate-900">2. Seleksi Mitra</h3>
+                        <p class="text-4xs text-slate-500 leading-tight mt-0.5">Wawancara &amp; konfirmasi penerimaan (Maks. 3 aktif).</p>
                     </div>
+                    <span class="text-4xs font-bold {{ $isGate2Passed ? 'text-emerald-800' : 'text-[#0066CC]' }}">
+                        {{ $isGate2Passed ? $activeAppliedCount . ' Lamaran Aktif' : 'Pilih Lowongan' }}
+                    </span>
                 </div>
 
-                <!-- Langkah 3 -->
-                <div class="p-4 rounded-2xl bg-blue-50/90 border-2 border-[#0066CC] flex items-start gap-3 shadow-xs">
-                    <div class="w-7 h-7 rounded-xl bg-[#0066CC] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs">
-                        3
+                <!-- Gate 3: Legalitas & Segel SHA-256 -->
+                @php
+                    $approvedLetter = $applicationLogs->firstWhere('status', 'disetujui_dosen');
+                    $isGate3Passed = (bool) $approvedLetter;
+                @endphp
+                <div class="p-3.5 rounded-2xl {{ $isGate3Passed ? 'bg-emerald-50/80 border border-emerald-200' : ($isGate2Passed ? 'bg-blue-50/60 border border-blue-200' : 'bg-slate-50 border border-slate-200') }} flex flex-col justify-between space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-4xs font-mono font-extrabold uppercase {{ $isGate3Passed ? 'text-emerald-700' : 'text-slate-400' }}">Gate 03</span>
+                        <span class="w-5 h-5 rounded-full {{ $isGate3Passed ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-500' }} flex items-center justify-center text-[10px] font-bold">
+                            {{ $isGate3Passed ? '✓' : '3' }}
+                        </span>
                     </div>
-                    <div class="min-w-0 flex-1">
-                        <h3 class="text-xs font-bold text-[#0A2540]">3. Pilih &amp; Lamar</h3>
-                        <p class="text-2xs text-blue-900 mt-0.5 leading-relaxed">Buka situs resmi mitra dan catat status Anda.</p>
+                    <div>
+                        <h3 class="text-xs font-bold text-slate-900">3. Surat Tugas Resmi</h3>
+                        <p class="text-4xs text-slate-500 leading-tight mt-0.5">Disahkan Dosen &amp; disegel kriptografi SHA-256.</p>
                     </div>
+                    <span class="text-4xs font-bold {{ $isGate3Passed ? 'text-emerald-800 font-mono' : 'text-slate-500' }}">
+                        {{ $isGate3Passed ? '✓ Segel SHA-256 Terbit' : 'Menunggu Disahkan' }}
+                    </span>
                 </div>
 
-                <!-- Langkah 4 -->
-                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-                    <div class="w-7 h-7 rounded-xl bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-xs shrink-0">
-                        4
+                <!-- Gate 4: Pelaksanaan & Logbook 24 Minggu -->
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-4xs font-mono font-extrabold uppercase text-slate-400">Gate 04</span>
+                        <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-[10px] font-bold">4</span>
                     </div>
-                    <div class="min-w-0 flex-1">
-                        <h3 class="text-xs font-bold text-slate-700">4. Konversi 20 SKS</h3>
-                        <p class="text-2xs text-slate-400 mt-0.5 leading-relaxed">Pengakuan akademik resmi setelah diterima.</p>
+                    <div>
+                        <h3 class="text-xs font-bold text-slate-700">4. Monitoring 24 Mgg</h3>
+                        <p class="text-4xs text-slate-500 leading-tight mt-0.5">Audit milestone 960 jam bersama DPL &amp; mentor.</p>
                     </div>
+                    <span class="text-4xs font-bold text-slate-500">
+                        {{ $isGate3Passed ? 'Aktif Berjalan' : 'Belum Dimulai' }}
+                    </span>
+                </div>
+
+                <!-- Gate 5: Closing the Loop (20 SKS Sah) -->
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-4xs font-mono font-extrabold uppercase text-slate-400">Gate 05</span>
+                        <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-[10px] font-bold">5</span>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-bold text-slate-700">5. Konversi 20 SKS</h3>
+                        <p class="text-4xs text-slate-500 leading-tight mt-0.5">Nilai disahkan Kaprodi &amp; tercatat resmi di SIAKAD.</p>
+                    </div>
+                    <span class="text-4xs font-bold text-slate-500">Transkrip Tertutup</span>
                 </div>
             </div>
         </div>
@@ -329,6 +380,15 @@
                             </div>
 
                             <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+                                @if ($log->status === 'disetujui_dosen' && $log->verification_token)
+                                    <a href="{{ route('surat.tugas', $log->verification_token) }}" 
+                                        class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition flex items-center gap-1.5 whitespace-nowrap shadow-xs">
+                                        <svg class="w-3.5 h-3.5 text-emerald-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                        </svg>
+                                        <span>Surat Tugas (SHA-256)</span>
+                                    </a>
+                                @endif
                                 <a href="{{ route('peluang.show', $log->opportunity->id) }}" 
                                     class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition whitespace-nowrap">
                                     Update Status

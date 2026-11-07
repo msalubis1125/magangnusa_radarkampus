@@ -569,12 +569,12 @@
                 Mitra industri, dinas ketenagakerjaan, dan instansi evaluator dapat memverifikasi keabsahan dokumen penugasan magang mahasiswa secara langsung melalui pangkalan data terintegrasi MAGANGNUSA.
             </p>
 
-            <!-- Form Pencarian Surat Tugas -->
+            <!-- Form Pencarian Surat Tugas (Dukungan Nomor, Token, dan Segel Kriptografis SHA-256) -->
             <form action="{{ route('surat.lookup') }}" method="POST" class="max-w-xl mx-auto mt-6">
                 @csrf
                 <div class="flex flex-col sm:flex-row gap-2 bg-white/10 p-2 rounded-2xl border border-white/20 backdrop-blur-md shadow-lg">
                     <input type="text" name="token_or_number" required
-                        placeholder="Contoh: itb-letter-sample-token-2026 atau No. 342/IT1.C01/PP/2026"
+                        placeholder="Masukkan Nomor Surat, Token, atau Segel SHA-256..."
                         class="flex-1 px-4 py-3 rounded-xl bg-white text-slate-900 text-xs font-mono placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0066CC]">
                     <button type="submit" 
                         class="px-5 py-3 rounded-xl bg-[#0066CC] hover:bg-blue-600 text-white font-bold text-xs transition shrink-0 flex items-center justify-center gap-1.5 shadow-md">
@@ -583,6 +583,13 @@
                         </svg>
                         <span>Periksa Keabsahan &rarr;</span>
                     </button>
+                </div>
+                <div class="flex items-center justify-center gap-4 mt-2.5 text-4xs text-slate-400 font-mono">
+                    <span>✓ Nomor Surat Resmi</span>
+                    <span>•</span>
+                    <span>✓ Token Kriptografis</span>
+                    <span>•</span>
+                    <span>✓ Segel Hash SHA-256</span>
                 </div>
             </form>
 

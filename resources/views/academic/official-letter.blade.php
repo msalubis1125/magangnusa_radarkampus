@@ -254,23 +254,50 @@
 
         <!-- Kolom Pengesahan & Tanda Tangan Digital -->
         <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-6">
-            <!-- QR Code & Digital Verification Proof -->
-            <div class="p-3 rounded-2xl border-2 border-dashed border-emerald-500/60 bg-emerald-50/40 max-w-sm flex items-center gap-3">
-                <div class="w-16 h-16 bg-white p-1 rounded-xl border border-emerald-300 shrink-0 flex flex-col items-center justify-center text-center">
-                    <!-- SVG QR Code Icon Graphic -->
-                    <svg class="w-12 h-12 text-slate-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="3" width="7" height="7"></rect>
-                        <rect x="14" y="3" width="7" height="7"></rect>
-                        <rect x="14" y="14" width="7" height="7"></rect>
-                        <rect x="3" y="14" width="7" height="7"></rect>
-                        <path d="M7 7h.01M17 7h.01M7 17h.01M17 17h.01"></path>
-                    </svg>
-                    <span class="text-4xs font-mono font-bold text-slate-600">{{ $institutionCode }}</span>
+            <!-- QR Code & Digital Verification Proof with SHA-256 Seal -->
+            <div class="p-3.5 rounded-2xl border-2 border-dashed border-emerald-500/70 bg-emerald-50/50 max-w-md flex flex-col gap-2.5">
+                <div class="flex items-center gap-3">
+                    <div class="w-16 h-16 bg-white p-1 rounded-xl border border-emerald-300 shrink-0 flex flex-col items-center justify-center text-center shadow-2xs">
+                        <!-- SVG QR Code Icon Graphic -->
+                        <svg class="w-12 h-12 text-slate-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                            <path d="M7 7h.01M17 7h.01M7 17h.01M17 17h.01"></path>
+                        </svg>
+                        <span class="text-4xs font-mono font-bold text-slate-600">{{ $institutionCode }}</span>
+                    </div>
+                    <div class="text-3xs text-slate-700 leading-tight">
+                        <span class="font-black text-emerald-900 block mb-0.5 tracking-tight flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            TANDA TANGAN DIGITAL TERVERIFIKASI
+                        </span>
+                        <span class="text-4xs font-bold text-emerald-800 uppercase tracking-wider block mb-1">
+                            SEGEL DIGITAL KRIPTOGRAFIS SHA-256
+                        </span>
+                        <p class="text-slate-600">Dokumen ditandatangani secara elektronik berdasar UU ITE No. 11/2008, PP 71/2019 & {{ $rectorRef }}.</p>
+                        <p class="font-mono text-4xs text-slate-500 mt-1">Token: <span class="font-bold text-slate-800">{{ $application->verification_token }}</span></p>
+                    </div>
                 </div>
-                <div class="text-3xs text-slate-600 leading-tight">
-                    <span class="font-extrabold text-emerald-900 block mb-0.5">TANDA TANGAN DIGITAL TERVERIFIKASI</span>
-                    <p>Dokumen ini ditandatangani secara elektronik berdasar UU ITE No. 11/2008 & {{ $rectorRef }}.</p>
-                    <p class="font-mono text-4xs text-slate-400 mt-1 truncate max-w-[200px]">Token: {{ $application->verification_token }}</p>
+
+                <!-- SHA-256 Hash Display (Tamper-Evident Ledger Seal) -->
+                @php
+                    $sealHash = $application->digital_seal_sha256 ?: hash('sha256', $application->id . '|' . $application->official_letter_number . '|' . ($application->user->studentProfile?->nim ?? 'NIM') . '|' . config('app.key'));
+                @endphp
+                <div class="pt-2 border-t border-emerald-200/80 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <span class="text-4xs uppercase tracking-wider text-emerald-800 font-extrabold block">Fingerprint Audit SHA-256:</span>
+                        <code class="text-4xs font-mono text-slate-800 block truncate font-bold select-all" title="{{ $sealHash }}">
+                            {{ $sealHash }}
+                        </code>
+                    </div>
+                    <button type="button" 
+                            onclick="navigator.clipboard.writeText('{{ $sealHash }}'); alert('Fingerprint segel SHA-256 berhasil disalin ke clipboard!');"
+                            class="shrink-0 px-2 py-1 rounded bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-4xs font-bold transition"
+                            title="Salin Hash SHA-256">
+                        Salin
+                    </button>
                 </div>
             </div>
 

@@ -36,6 +36,7 @@ class ApplicationLog extends Model
         'supervisor_notes',
         'verification_token',
         'official_letter_number',
+        'digital_seal_sha256',
         'schedule_ai_summary',
         'schedule_milestones',
     ];

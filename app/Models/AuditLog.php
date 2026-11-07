@@ -18,6 +18,7 @@ class AuditLog extends Model
         'description',
         'details',
         'ip_address',
+        'hash_sha256',
     ];
 
     protected function casts(): array
