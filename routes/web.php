@@ -102,3 +102,8 @@ Route::get('/dosen/persetujuan/{token}', [SupervisorApprovalController::class, '
 Route::post('/dosen/persetujuan/{token}', [SupervisorApprovalController::class, 'approve'])->name('dosen.approve');
 Route::get('/surat-tugas/{token}', [SupervisorApprovalController::class, 'officialLetter'])->name('surat.tugas');
 Route::post('/verifikasi-surat', [SupervisorApprovalController::class, 'verifyLookup'])->name('surat.lookup');
+
+// 6. Konsol Interoperabilitas & Telemetri Integrasi API (Pusat Simulasi Ekosistem Kampus & Industri)
+Route::get('/integrasi-api', [\App\Http\Controllers\IntegrationConsoleController::class, 'index'])->name('integrasi.index');
+Route::post('/integrasi-api/simulasi', [\App\Http\Controllers\IntegrationConsoleController::class, 'simulateAction'])->name('integrasi.action');
+
