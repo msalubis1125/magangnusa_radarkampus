@@ -73,19 +73,32 @@
 
     <!-- Official Paper Container -->
     <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-lg border border-slate-200 p-8 sm:p-12 text-slate-900 relative">
+        @php
+            $studentProfile = $application->user->studentProfile;
+            $program = $studentProfile?->program;
+            $institution = $program?->institution;
+
+            $institutionCode = $institution?->code ?? 'ITB';
+            $institutionName = $institution?->clean_name ?? 'Institut Teknologi Bandung';
+            $facultySeal = $institution?->official_seal_text ?? ($program?->faculty ?? 'SEKOLAH TEKNIK ELEKTRO DAN INFORMATIKA (STEI)');
+            $address = $institution?->address ?? 'Jl. Ganesha No. 10, Bandung 40132 Jawa Barat — Indonesia';
+            $website = $institution?->website ?? 'https://itb.ac.id';
+            $email = $institution?->contact_email ?? 'stei@itb.ac.id';
+            $logoUrl = $institution?->logo_url ?? asset('images/academic/itb.svg');
+            $rectorRef = $institution?->rector_sk_reference ?? 'Peraturan Rektor ITB No. 12/IT1.A/PER/2024';
+        @endphp
         
-        <!-- Watermark E-Signature ITB -->
+        <!-- Watermark E-Signature Dinamis Kampus -->
         <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03] select-none">
-            <span class="text-9xl font-black text-slate-900 transform -rotate-12 tracking-widest">ITB VALID</span>
+            <span class="text-9xl font-black text-slate-900 transform -rotate-12 tracking-widest">{{ $institutionCode }} VALID</span>
         </div>
 
-        <!-- KOP SURAT RESMI ITB STEI & MAGANGNUSA -->
+        <!-- KOP SURAT RESMI INSTITUSI AKADEMIK & MAGANGNUSA -->
         <div class="flex items-center justify-between gap-6 pb-6 border-b-4 border-double border-slate-900">
             <div class="flex items-center gap-5">
-                <!-- Lambang ITB -->
-                <div class="w-20 h-20 rounded-2xl bg-brand-navy-950 text-brand-gold-400 font-serif font-black text-2xl flex flex-col items-center justify-center shrink-0 border-2 border-brand-gold-400 shadow-sm">
-                    <span>ITB</span>
-                    <span class="text-4xs font-sans tracking-widest font-bold text-white">1920</span>
+                <!-- Lambang Universitas Dinamis -->
+                <div class="w-20 h-20 rounded-2xl bg-white p-1 border-2 border-slate-900/10 shadow-sm shrink-0 flex items-center justify-center overflow-hidden">
+                    <img src="{{ $logoUrl }}" alt="{{ $institutionName }}" class="w-full h-full object-contain">
                 </div>
                 
                 <div class="text-center sm:text-left">
@@ -93,14 +106,14 @@
                         Kementerian Pendidikan Tinggi, Sains, dan Teknologi
                     </h3>
                     <h1 class="text-lg sm:text-xl font-black text-slate-950 uppercase tracking-tight">
-                        INSTITUT TEKNOLOGI BANDUNG
+                        {{ strtoupper($institutionName) }}
                     </h1>
                     <h2 class="text-sm sm:text-base font-extrabold text-brand-navy-900 uppercase">
-                        SEKOLAH TEKNIK ELEKTRO DAN INFORMATIKA (STEI)
+                        {{ strtoupper($facultySeal) }}
                     </h2>
                     <p class="text-2xs text-slate-500 mt-1 leading-snug">
-                        Jl. Ganesha No. 10, Bandung 40132 Jawa Barat — Indonesia<br>
-                        Website: <a href="https://stei.itb.ac.id" target="_blank" class="text-brand-navy-800 underline">https://stei.itb.ac.id</a> · Pos-el: stei@itb.ac.id · Sistem MAGANGNUSA
+                        {{ $address }}<br>
+                        Website: <a href="{{ $website }}" target="_blank" class="text-brand-navy-800 underline">{{ $website }}</a> · Pos-el: {{ $email }} · Sistem MAGANGNUSA
                     </p>
                 </div>
             </div>
@@ -143,7 +156,7 @@
                 Dengan hormat,
             </p>
             <p class="text-justify">
-                Pimpinan Sekolah Teknik Elektro dan Informatika (STEI) Institut Teknologi Bandung dengan ini menerangkan dan menugaskan mahasiswa di bawah ini untuk melaksanakan kegiatan <strong>Program Magang Industri Merdeka Belajar Kampus Merdeka (MBKM)</strong> yang telah disetujui ekuivalensinya sebesar <strong>20 SKS (960 jam kerja)</strong>:
+                Pimpinan {{ $facultySeal }} {{ $institutionName }} dengan ini menerangkan dan menugaskan mahasiswa di bawah ini untuk melaksanakan kegiatan <strong>Program Magang Industri Merdeka Belajar Kampus Merdeka (MBKM)</strong> yang telah disetujui ekuivalensinya sebesar <strong>20 SKS (960 jam kerja)</strong>:
             </p>
 
             <!-- Tabel Identitas Mahasiswa -->
@@ -252,18 +265,18 @@
                         <rect x="3" y="14" width="7" height="7"></rect>
                         <path d="M7 7h.01M17 7h.01M7 17h.01M17 17h.01"></path>
                     </svg>
-                    <span class="text-4xs font-mono font-bold text-slate-600">STEI-ITB</span>
+                    <span class="text-4xs font-mono font-bold text-slate-600">{{ $institutionCode }}</span>
                 </div>
                 <div class="text-3xs text-slate-600 leading-tight">
                     <span class="font-extrabold text-emerald-900 block mb-0.5">TANDA TANGAN DIGITAL TERVERIFIKASI</span>
-                    <p>Dokumen ini ditandatangani secara elektronik berdasar UU ITE No. 11/2008 & Peraturan Rektor ITB.</p>
+                    <p>Dokumen ini ditandatangani secara elektronik berdasar UU ITE No. 11/2008 & {{ $rectorRef }}.</p>
                     <p class="font-mono text-4xs text-slate-400 mt-1 truncate max-w-[200px]">Token: {{ $application->verification_token }}</p>
                 </div>
             </div>
 
             <!-- Tanda Tangan Pembimbing -->
             <div class="text-center sm:text-right space-y-1">
-                <p class="text-2xs text-slate-600">An. Dekan STEI ITB,</p>
+                <p class="text-2xs text-slate-600">An. Dekan / Pimpinan {{ $institutionCode }},</p>
                 <p class="text-2xs font-bold text-slate-800">Dosen Pembimbing Akademik Magang</p>
                 
                 <div class="py-4">
@@ -275,7 +288,7 @@
                 <p class="text-xs font-extrabold text-slate-950 underline">
                     {{ $application->supervisor?->name ?? 'Dr. Eng. Dosen Pembimbing, S.T., M.T.' }}
                 </p>
-                <p class="text-2xs text-slate-500 font-mono">NIP. 198008172005011002 · STEI ITB</p>
+                <p class="text-2xs text-slate-500 font-mono">NIP. 198008172005011002 · {{ $institutionCode }}</p>
             </div>
         </div>
 

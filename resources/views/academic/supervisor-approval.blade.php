@@ -1,21 +1,30 @@
-<x-app-layout title="Persetujuan Dosen Pembimbing ITB — MAGANGNUSA">
+<x-app-layout title="Persetujuan Dosen Pembimbing — MAGANGNUSA">
     <div class="py-8 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        @php
+            $studentProfile = $application->user->studentProfile;
+            $program = $studentProfile?->program;
+            $institution = $program?->institution;
+            $institutionName = $institution?->clean_name ?? 'Institut Teknologi Bandung';
+            $facultySeal = $institution?->official_seal_text ?? 'Sekolah Teknik Elektro dan Informatika (STEI)';
+            $logoUrl = $institution?->logo_url ?? asset('images/academic/itb.svg');
+            $institutionCode = $institution?->code ?? 'ITB';
+        @endphp
         
-        <!-- Header STEI ITB -->
+        <!-- Header Akademik Dinamis Kampus -->
         <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs">
             <div class="flex items-center gap-4 pb-6 border-b border-slate-100">
-                <div class="w-14 h-14 rounded-2xl bg-brand-navy-950 text-brand-gold-400 font-black text-xl flex items-center justify-center shrink-0 shadow-md border border-brand-gold-400/40">
-                    ITB
+                <div class="w-16 h-16 rounded-2xl bg-white p-1 border-2 border-slate-900/10 flex items-center justify-center shrink-0 shadow-sm overflow-hidden">
+                    <img src="{{ $logoUrl }}" alt="{{ $institutionName }}" class="w-full h-full object-contain">
                 </div>
                 <div>
-                    <span class="text-3xs uppercase font-extrabold tracking-wider text-brand-navy-800 bg-brand-navy-50 px-2 py-0.5 rounded border border-brand-navy-200">
-                        Sekolah Teknik Elektro dan Informatika (STEI)
+                    <span class="text-3xs uppercase font-extrabold tracking-wider text-brand-navy-800 bg-brand-navy-50 px-2.5 py-0.5 rounded-full border border-brand-navy-200">
+                        {{ $facultySeal }}
                     </span>
                     <h1 class="text-xl sm:text-2xl font-black text-slate-900 mt-1">
                         Persetujuan Pembimbing dan Pengesahan Magang Industri
                     </h1>
                     <p class="text-xs text-slate-500 mt-0.5">
-                        Institut Teknologi Bandung · Konfirmasi Ekuivalensi 20 SKS Jalur MBKM
+                        {{ $institutionName }} · Konfirmasi Ekuivalensi 20 SKS Jalur MBKM
                     </p>
                 </div>
             </div>

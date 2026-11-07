@@ -37,6 +37,10 @@ class MagangNusaDemoSeeder extends Seeder
                 'address' => 'Jl. Ganesha No. 10, Lebak Siliwangi, Coblong, Kota Bandung, Jawa Barat 40132',
                 'website' => 'https://itb.ac.id',
                 'contact_email' => 'stei@itb.ac.id',
+                'logo_path' => 'images/academic/itb.svg',
+                'brand_color' => '#022B5E',
+                'official_seal_text' => 'SEKOLAH TEKNIK ELEKTRO DAN INFORMATIKA (STEI)',
+                'rector_sk_reference' => 'Peraturan Rektor ITB No. 12/IT1.A/PER/2024 tentang Ekuivalensi 20 SKS MBKM',
                 'is_simulation' => true,
             ]
         );
@@ -50,6 +54,10 @@ class MagangNusaDemoSeeder extends Seeder
                 'address' => 'Jl. H.R. Soebrantas Km. 15 No. 155, Tuah Madani, Pekanbaru, Riau',
                 'website' => 'https://uin-suska.ac.id',
                 'contact_email' => 'si@uin-suska.ac.id',
+                'logo_path' => 'images/academic/uin-suska.svg',
+                'brand_color' => '#065F46',
+                'official_seal_text' => 'FAKULTAS SAINS DAN TEKNOLOGI',
+                'rector_sk_reference' => 'Keputusan Rektor UIN Sultan Syarif Kasim Riau No. 45/R/2024 tentang Ekuivalensi MBKM',
                 'is_simulation' => true,
             ]
         );
@@ -63,6 +71,10 @@ class MagangNusaDemoSeeder extends Seeder
                 'address' => 'Kawasan Industri Simulasi No. 42',
                 'website' => 'https://poltek-simulasi.example.id',
                 'contact_email' => 'kerjasama@poltek-simulasi.example.id',
+                'logo_path' => 'images/academic/kemendikbud.svg',
+                'brand_color' => '#0C5FA5',
+                'official_seal_text' => 'JURUSAN TEKNIK INFORMATIKA DAN KOMPUTER',
+                'rector_sk_reference' => 'Pedoman Standar Nasional Pendidikan Tinggi Kemendikbudristek No. 53/2023',
                 'is_simulation' => true,
             ]
         );

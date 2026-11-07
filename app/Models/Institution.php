@@ -22,6 +22,10 @@ class Institution extends Model
         'address',
         'website',
         'contact_email',
+        'logo_path',
+        'brand_color',
+        'official_seal_text',
+        'rector_sk_reference',
         'is_simulation',
     ];
 
@@ -40,5 +44,45 @@ class Institution extends Model
     public function memberships(): HasMany
     {
         return $this->hasMany(Membership::class);
+    }
+
+    /**
+     * Nama bersih institusi (tanpa label data simulasi)
+     */
+    public function getCleanNameAttribute(): string
+    {
+        return trim(str_replace('[DATA SIMULASI]', '', $this->name));
+    }
+
+    /**
+     * Logo URL institusi atau fallback
+     */
+    public function getLogoUrlAttribute(): ?string
+    {
+        if ($this->logo_path) {
+            return asset($this->logo_path);
+        }
+
+        return null;
+    }
+
+    /**
+     * Inisial atau Akronim Resmi
+     */
+    public function getInitialsAttribute(): string
+    {
+        if ($this->code) {
+            return strtoupper($this->code);
+        }
+
+        $words = explode(' ', $this->clean_name);
+        $acronym = '';
+        foreach ($words as $w) {
+            if (!empty($w)) {
+                $acronym .= strtoupper(substr($w, 0, 1));
+            }
+        }
+
+        return substr($acronym, 0, 4) ?: 'UNIV';
     }
 }

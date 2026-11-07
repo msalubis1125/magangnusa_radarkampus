@@ -54,7 +54,13 @@
             <div class="border-b border-slate-100 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                     <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-                        <span>🎓</span>
+                        @if ($profile->program?->institution?->logo_url)
+                            <div class="w-6 h-6 rounded-lg bg-white p-0.5 border border-slate-200 shrink-0 inline-flex items-center justify-center overflow-hidden">
+                                <img src="{{ $profile->program->institution->logo_url }}" alt="{{ $profile->program->institution->clean_name }}" class="w-full h-full object-contain">
+                            </div>
+                        @else
+                            <span>🎓</span>
+                        @endif
                         <span>Identitas Akademik Resmi (Terkunci)</span>
                     </h3>
                     <p class="text-2xs text-slate-500 mt-0.5">
@@ -86,7 +92,12 @@
                 <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200">
                     <span class="text-3xs font-bold uppercase tracking-wider text-slate-400 block mb-0.5">Program Studi</span>
                     <span class="font-extrabold text-slate-900 text-xs block truncate">{{ $profile->program->name ?? 'Teknik Informatika' }}</span>
-                    <span class="text-4xs text-slate-500 block truncate mt-0.5">{{ $profile->program->institution->name ?? 'Institut Teknologi Bandung' }}</span>
+                    <div class="flex items-center gap-1.5 mt-0.5">
+                        @if ($profile->program?->institution?->logo_url)
+                            <img src="{{ $profile->program->institution->logo_url }}" alt="Logo" class="w-3.5 h-3.5 object-contain">
+                        @endif
+                        <span class="text-4xs text-slate-600 font-semibold block truncate">{{ $profile->program->institution->name ?? 'Institut Teknologi Bandung' }}</span>
+                    </div>
                 </div>
 
                 <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200">

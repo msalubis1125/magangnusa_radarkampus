@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AcademicRuleSet;
 use App\Models\ApplicationLog;
 use App\Models\AuditLog;
 use App\Models\Company;
@@ -15,6 +16,7 @@ use App\Models\StudentProfile;
 use App\Models\User;
 use App\Services\RecommendationService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -180,7 +182,7 @@ class DashboardController extends Controller
     }
 
     /**
-     * Dashboard untuk Admin Sistem
+     * Dashboard untuk Admin Sistem (Central Platform Governance Cockpit)
      */
     public function adminSistem(Request $request): View
     {
@@ -191,12 +193,83 @@ class DashboardController extends Controller
         $totalPrograms = Program::count();
         $totalCompanies = Company::count();
         $totalStudents = StudentProfile::count();
+        $totalOpportunities = Opportunity::count();
         $totalAuditLogs = AuditLog::count();
         $totalSaved = SavedOpportunity::count();
         $totalApplicationLogs = ApplicationLog::count();
 
-        $recentUsers = User::latest()->take(5)->get();
-        $recentAuditLogs = AuditLog::with('user')->latest()->take(8)->get();
+        $recentUsers = User::latest()->take(6)->get();
+        $recentAuditLogs = AuditLog::with('user')->latest()->take(10)->get();
+
+        // 1. Platform Telemetry & Runtime Health
+        $systemTelemetry = [
+            'phpVersion' => PHP_VERSION,
+            'laravelVersion' => app()->version(),
+            'dbDriver' => strtoupper(config('database.default')),
+            'environment' => strtoupper(app()->environment()),
+            'serverTime' => now()->translatedFormat('d M Y H:i:s'),
+            'uptimeStatus' => 'Optimal (SSOT Online)',
+        ];
+
+        // 2. Observabilitas Mesin AI (Gemini AI Scheduler & Rule Extractor)
+        $aiObservability = [
+            'aiAuditCount' => AuditLog::where(function ($q) {
+                $q->where('action', 'like', '%ai%')
+                  ->orWhere('description', 'like', '%AI%')
+                  ->orWhere('description', 'like', '%Gemini%');
+            })->count(),
+            'aiRulesCount' => AcademicRuleSet::where('source_type', 'like', '%ai%')->count(),
+            'aiSchedulesCount' => ApplicationLog::whereNotNull('schedule_milestones')->count(),
+            'activeModel' => config('services.gemini.model', 'gemini-1.5-flash'),
+            'geminiStatus' => config('services.gemini.api_key') ? 'API Live (Key Terpasang)' : 'Deterministic Hybrid (Mock/Sim Active)',
+        ];
+
+        // 3. Multi-Institution Matrix (Pengawasan Antar-Kampus)
+        $institutionsList = Institution::withCount('programs')
+            ->with(['programs' => function ($q) {
+                $q->withCount('studentProfiles');
+            }])
+            ->get()
+            ->map(function ($inst) {
+                $inst->total_students = $inst->programs->sum('student_profiles_count');
+                return $inst;
+            });
+
+        // 4. Mitra Industri Matrix
+        $companiesList = Company::withCount(['opportunities'])
+            ->latest()
+            ->take(6)
+            ->get();
+
+        // 5. Funnel Pipeline Lamaran MBKM Nasional (Untuk Grafik Sistem)
+        $pipelineFunnel = [
+            'katalog' => $totalOpportunities,
+            'saved' => $totalSaved,
+            'dicatat' => ApplicationLog::where('status', ApplicationLog::STATUS_DICATAT)->count(),
+            'proses' => ApplicationLog::whereIn('status', [
+                ApplicationLog::STATUS_DIAJUKAN,
+                ApplicationLog::STATUS_REVIEW,
+                ApplicationLog::STATUS_WAWANCARA,
+                ApplicationLog::STATUS_PROSES
+            ])->count(),
+            'diterima' => ApplicationLog::where('status', ApplicationLog::STATUS_DITERIMA)->count(),
+            'approved_dosen' => ApplicationLog::where('status', ApplicationLog::STATUS_APPROVED_DOSEN)->count(),
+            'selesai' => ApplicationLog::where('status', ApplicationLog::STATUS_SELESAI)->count(),
+        ];
+
+        // 6. Distribusi Sektor Industri Mitra (Untuk Grafik Donat/Bar)
+        $industrySectors = Company::select('industry', DB::raw('count(*) as count'))
+            ->groupBy('industry')
+            ->pluck('count', 'industry')
+            ->toArray();
+
+        // 7. System Health Diagnostics (1-Click Audit & Consistency Checker)
+        $diagnostics = [
+            'expiredActiveOpps' => Opportunity::where('application_deadline', '<', now()->toDateString())->where('status', 'aktif')->count(),
+            'pendingVerifications' => DB::table('opportunity_programs')->where('verification_status', 'menunggu')->count(),
+            'unlinkedStudents' => StudentProfile::whereNull('program_id')->count(),
+            'draftRuleSets' => AcademicRuleSet::where('status', 'draf')->count(),
+        ];
 
         return view('dashboard.admin-sistem', [
             'user' => $user,
@@ -205,11 +278,19 @@ class DashboardController extends Controller
             'totalPrograms' => $totalPrograms,
             'totalCompanies' => $totalCompanies,
             'totalStudents' => $totalStudents,
+            'totalOpportunities' => $totalOpportunities,
             'totalAuditLogs' => $totalAuditLogs,
             'totalSaved' => $totalSaved,
             'totalApplicationLogs' => $totalApplicationLogs,
             'recentUsers' => $recentUsers,
             'recentAuditLogs' => $recentAuditLogs,
+            'systemTelemetry' => $systemTelemetry,
+            'aiObservability' => $aiObservability,
+            'institutionsList' => $institutionsList,
+            'companiesList' => $companiesList,
+            'pipelineFunnel' => $pipelineFunnel,
+            'industrySectors' => $industrySectors,
+            'diagnostics' => $diagnostics,
         ]);
     }
 }
