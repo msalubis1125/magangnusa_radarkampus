@@ -50,10 +50,19 @@
     </div>
 
     <!-- Halaman Dokumen A4 Resmi -->
+    @php
+        $studentProfile = $application->user->studentProfile;
+        $program = $studentProfile?->program;
+        $institution = $program?->institution;
+        $institutionName = $institution?->name ?? 'Institut Teknologi Bandung';
+        $institutionCode = $institution?->code ?? 'ITB';
+        $facultySeal = $institution?->official_seal_text ?? 'SEKOLAH TEKNIK ELEKTRO DAN INFORMATIKA (STEI)';
+        $siakadSeal = ($institutionCode === 'ITB') ? 'DISAHKAN RESMI SIAKAD ITB' : 'DISAHKAN RESMI SIAKAD ' . strtoupper($institutionCode);
+    @endphp
     <div class="max-w-4xl mx-auto bg-white p-8 sm:p-12 shadow-xl border border-slate-300 text-slate-900 text-xs space-y-6">
 
         <!-- KOP SURAT INSTITUSIONAL DINAMIS MULTI-KAMPUS -->
-        <x-academic-letterhead :institution="$application->user->studentProfile?->program?->institution" />
+        <x-academic-letterhead :institution="$institution" />
 
         <div class="flex items-center justify-between pb-2 border-b border-slate-200">
             <div>
@@ -79,9 +88,9 @@
         <div class="grid grid-cols-2 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-3xs font-mono">
             <div class="space-y-1">
                 <div class="flex"><span class="w-28 text-slate-500">Nama Mahasiswa:</span><strong class="text-slate-900">{{ $application->user->name }}</strong></div>
-                <div class="flex"><span class="w-28 text-slate-500">NIM / Jurusan:</span><span>{{ $application->user->studentProfile?->nim ?? '13521001' }} / Teknik Informatika</span></div>
-                <div class="flex"><span class="w-28 text-slate-500">Perguruan Tinggi:</span><span>Institut Teknologi Bandung (STEI ITB)</span></div>
-                <div class="flex"><span class="w-28 text-slate-500">Dosen Pembimbing:</span><span>{{ $application->supervisor->name ?? 'Dr. Ir. Pembimbing STEI ITB' }}</span></div>
+                <div class="flex"><span class="w-28 text-slate-500">NIM / Jurusan:</span><span>{{ $studentProfile?->nim ?? '13521001' }} / {{ $program?->name ?? 'Teknik Informatika' }}</span></div>
+                <div class="flex"><span class="w-28 text-slate-500">Perguruan Tinggi:</span><span>{{ $institutionName }} ({{ $facultySeal }})</span></div>
+                <div class="flex"><span class="w-28 text-slate-500">Dosen Pembimbing:</span><span>{{ $application->supervisor->name ?? 'Dr. Ir. Pembimbing ' . $institutionCode }}</span></div>
             </div>
             <div class="space-y-1">
                 <div class="flex"><span class="w-32 text-slate-500">Mitra Industri:</span><strong class="text-slate-900">{{ $application->opportunity->company->name }}</strong></div>
@@ -162,11 +171,11 @@
             <div class="space-y-12">
                 <div>
                     <span class="text-4xs uppercase tracking-wider text-slate-500 block">Peserta Pemagangan,</span>
-                    <strong class="text-3xs text-slate-900">Mahasiswa STEI ITB</strong>
+                    <strong class="text-3xs text-slate-900">{{ $institutionCode === 'ITB' ? 'Mahasiswa STEI ITB' : 'Mahasiswa ' . $institutionCode }}</strong>
                 </div>
                 <div>
                     <strong class="text-xs text-slate-900 block underline">{{ $application->user->name }}</strong>
-                    <span class="text-3xs font-mono text-slate-600">NIM: {{ $application->user->studentProfile?->nim ?? '13521001' }}</span>
+                    <span class="text-3xs font-mono text-slate-600">NIM: {{ $studentProfile?->nim ?? '13521001' }}</span>
                 </div>
             </div>
 
@@ -183,16 +192,16 @@
                 </div>
             </div>
 
-            <!-- Pihak 3: Dosen Pembimbing ITB -->
+            <!-- Pihak 3: Dosen Pembimbing ITB / Kampus -->
             <div class="space-y-12">
                 <div>
                     <span class="text-4xs uppercase tracking-wider text-slate-500 block">Dosen Pembimbing Akademik,</span>
-                    <strong class="text-3xs text-slate-900">STEI Institut Teknologi Bandung</strong>
+                    <strong class="text-3xs text-slate-900">{{ $institutionCode === 'ITB' ? 'STEI Institut Teknologi Bandung' : $facultySeal }}</strong>
                 </div>
                 <div>
-                    <strong class="text-xs text-slate-900 block underline">{{ $application->supervisor->name ?? 'Dr. Ir. Pembimbing STEI, M.T.' }}</strong>
+                    <strong class="text-xs text-slate-900 block underline">{{ $application->supervisor->name ?? 'Dr. Ir. Pembimbing ' . $institutionCode }}</strong>
                     <span class="text-3xs font-mono text-slate-600 block">NIP: 198204152008121002</span>
-                    <span class="text-4xs font-mono text-indigo-800 font-bold">[DISAHKAN RESMI SIAKAD ITB]</span>
+                    <span class="text-4xs font-mono text-indigo-800 font-bold">[{{ $siakadSeal }}]</span>
                 </div>
             </div>
 

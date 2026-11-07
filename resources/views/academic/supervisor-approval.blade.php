@@ -105,9 +105,9 @@
         <!-- Formulir Pengesahan Dosen Pembimbing (Tanda Tangan Digital) -->
         <div class="bg-white p-6 sm:p-8 rounded-3xl border-2 border-emerald-500/40 shadow-xs space-y-6">
             <div>
-                <h3 class="text-base font-extrabold text-slate-900">Pengesahan Dosen Pembimbing ITB</h3>
+                <h3 class="text-base font-extrabold text-slate-900">Pengesahan Dosen Pembimbing {{ $institutionCode }}</h3>
                 <p class="text-xs text-slate-500 mt-0.5">
-                    Dengan menyetujui, Anda meresmikan magang mahasiswa dan menerbitkan Surat Tugas resmi ber-barcode verifikasi integritas digital.
+                    Dengan menyetujui, Anda meresmikan magang mahasiswa dan menerbitkan Surat Tugas resmi ber-barcode verifikasi integritas digital (Segel Kriptografis SHA-256).
                 </p>
             </div>
 

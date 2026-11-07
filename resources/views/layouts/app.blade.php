@@ -331,6 +331,16 @@
                                         <a href="{{ route('perusahaan.profil.edit') }}" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#0066CC]">
                                             Pengaturan Instansi
                                         </a>
+                                    @elseif (auth()->user()->isDosen())
+                                        <a href="{{ route('dosen.logbook', 'itb-letter-sample-token-2026') }}" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#0066CC]">
+                                            Validasi Logbook (960 Jam)
+                                        </a>
+                                        <a href="{{ route('dosen.evaluasi', 'itb-letter-sample-token-2026') }}" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#0066CC]">
+                                            Evaluasi Akhir MBKM (20 SKS)
+                                        </a>
+                                        <a href="{{ route('dosen.review', 'itb-pending-dosen-token-2026') }}" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#0066CC]">
+                                            Pengesahan Magang Baru (Gate 03)
+                                        </a>
                                     @elseif (auth()->user()->isAdminProdi())
                                         <a href="{{ route('admin-prodi.dashboard') }}" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#0066CC]">
                                             Dashboard Prodi
