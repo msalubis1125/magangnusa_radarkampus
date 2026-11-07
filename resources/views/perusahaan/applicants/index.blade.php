@@ -148,13 +148,23 @@
                                     @else
                                         <div class="flex items-center gap-2 flex-wrap">
                                             <span class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold whitespace-nowrap">
-                                                ✓ Diterima Resmi ({{ $app->status === \App\Models\ApplicationLog::STATUS_APPROVED_DOSEN ? 'Disahkan Dosen ITB' : 'Menunggu Dosen' }})
+                                                ✓ Diterima Resmi ({{ $app->status === \App\Models\ApplicationLog::STATUS_APPROVED_DOSEN ? 'Disahkan Dosen ITB' : ($app->status === \App\Models\ApplicationLog::STATUS_SELESAI ? 'Selesai 20 SKS' : 'Menunggu Dosen') }})
                                             </span>
-                                            @if ($app->status === \App\Models\ApplicationLog::STATUS_APPROVED_DOSEN)
+                                            @if (in_array($app->status, [\App\Models\ApplicationLog::STATUS_APPROVED_DOSEN, \App\Models\ApplicationLog::STATUS_SELESAI]))
                                                 <a href="{{ route('perusahaan.pelamar.logbook', $app->id) }}" 
-                                                    class="px-4 py-2 rounded-xl bg-[#0066CC] hover:bg-blue-700 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-xs whitespace-nowrap">
-                                                    <span>📅 Buka Logbook (960 Jam) &rarr;</span>
+                                                    class="px-3.5 py-1.5 rounded-xl bg-blue-50 border border-blue-200 hover:bg-blue-100 text-[#0066CC] font-bold text-xs transition flex items-center gap-1 shadow-2xs whitespace-nowrap">
+                                                    <span>📅 Logbook (960 Jam)</span>
                                                 </a>
+                                                <a href="{{ route('perusahaan.pelamar.evaluasi', $app->id) }}" 
+                                                    class="px-3.5 py-1.5 rounded-xl bg-[#0066CC] hover:bg-blue-700 text-white font-bold text-xs transition flex items-center gap-1 shadow-2xs whitespace-nowrap">
+                                                    <span>⭐ Evaluasi Akhir (360°)</span>
+                                                </a>
+                                                @if ($app->verification_token && ($app->status === \App\Models\ApplicationLog::STATUS_SELESAI || $app->finalEvaluation?->status === \App\Models\InternshipFinalEvaluation::STATUS_FINALIZED))
+                                                    <a href="{{ route('transkrip.resmi', $app->verification_token) }}" 
+                                                        class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition flex items-center gap-1 shadow-2xs whitespace-nowrap">
+                                                        <span>🎓 Transkrip 20 SKS</span>
+                                                    </a>
+                                                @endif
                                             @endif
                                         </div>
                                     @endif

@@ -174,7 +174,20 @@
                                 <span class="text-3xs text-slate-400 font-medium">Diperbarui: {{ $log->updated_at->diffForHumans() }}</span>
 
                                 <div class="flex items-center gap-2 flex-wrap">
-                                    @if ($log->status === \App\Models\ApplicationLog::STATUS_APPROVED_DOSEN && $log->verification_token)
+                                    @if ($log->status === \App\Models\ApplicationLog::STATUS_SELESAI && $log->verification_token)
+                                        <a href="{{ route('transkrip.resmi', $log->verification_token) }}" 
+                                            class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition flex items-center gap-1.5 shadow-xs whitespace-nowrap">
+                                            <span>🎓 Transkrip MBKM 20 SKS (SHA-256)</span>
+                                        </a>
+                                        <a href="{{ route('mahasiswa.lamaran.logbook', $log->id) }}" 
+                                            class="px-3.5 py-2 rounded-xl bg-[#0066CC] hover:bg-blue-700 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-xs whitespace-nowrap">
+                                            <span>📅 Logbook (960 Jam)</span>
+                                        </a>
+                                        <a href="{{ route('surat.tugas', $log->verification_token) }}" 
+                                            class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition flex items-center gap-1.5 whitespace-nowrap border border-slate-200">
+                                            <span>📄 Surat Tugas</span>
+                                        </a>
+                                    @elseif ($log->status === \App\Models\ApplicationLog::STATUS_APPROVED_DOSEN && $log->verification_token)
                                         <a href="{{ route('mahasiswa.lamaran.logbook', $log->id) }}" 
                                             class="px-4 py-2 rounded-xl bg-[#0066CC] hover:bg-blue-700 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-xs whitespace-nowrap">
                                             <span>📅 Schedule &amp; Logbook (960 Jam)</span>

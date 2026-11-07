@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\AcademicGradeConversion;
 use App\Models\AcademicRule;
 use App\Models\AcademicRuleSet;
 use App\Models\ApplicationLog;
@@ -9,6 +10,7 @@ use App\Models\AuditLog;
 use App\Models\Company;
 use App\Models\EmployerRequirement;
 use App\Models\Institution;
+use App\Models\InternshipFinalEvaluation;
 use App\Models\InternshipLogbook;
 use App\Models\Membership;
 use App\Models\Opportunity;
@@ -838,6 +840,8 @@ class MagangNusaDemoSeeder extends Seeder
         // 7. Reset data dinamis
         AuditLog::truncate();
         SavedOpportunity::truncate();
+        AcademicGradeConversion::truncate();
+        InternshipFinalEvaluation::truncate();
         InternshipLogbook::truncate();
         ApplicationLog::truncate();
 
@@ -1013,6 +1017,21 @@ class MagangNusaDemoSeeder extends Seeder
                 'hash_sha256' => $log->computeSha256Seal(),
             ]);
         }
+
+        // Gate 05: Evaluasi Mentor 360° Awal untuk Ahmad Fauzan di PT Teknologi Nusantara
+        InternshipFinalEvaluation::create([
+            'application_log_id' => $appBackend->id,
+            'mentor_id' => $userPerusahaanITB->id,
+            'mentor_technical_score' => 95.0,
+            'mentor_problem_solving_score' => 92.0,
+            'mentor_discipline_score' => 96.0,
+            'mentor_communication_score' => 94.0,
+            'mentor_score' => 94.25,
+            'mentor_notes' => 'Ahmad menunjukkan etos kerja engineering yang prima, mampu menyelesaikan deliverable sprint tepat waktu, dan sangat adaptif terhadap arsitektur backend enterprise.',
+            'mentor_return_offer' => true,
+            'mentor_submitted_at' => now()->subDay(),
+            'status' => InternshipFinalEvaluation::STATUS_SUBMITTED_MENTOR,
+        ]);
 
         // B. Mahasiswa ITB - Lamaran 2 (STATUS: DITERIMA MITRA, MENUNGGU PERSETUJUAN DOSEN)
         ApplicationLog::create([

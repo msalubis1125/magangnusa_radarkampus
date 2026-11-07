@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Academic;
 
 use App\Http\Controllers\Controller;
 use App\Models\ApplicationLog;
+use App\Models\InternshipFinalEvaluation;
 use App\Models\InternshipLogbook;
+use App\Services\AcademicConversionService;
 use App\Services\AuditService;
 use App\Services\InternshipLogbookService;
 use Illuminate\Http\RedirectResponse;
@@ -170,5 +172,113 @@ class SupervisorApprovalController extends Controller
         $logbookService->validateBySupervisor($logbook, $notes, $actor);
 
         return back()->with('success', "Logbook Minggu ke-{$logbook->week_number} resmi divalidasi CPL akademik 20 SKS. Segel akhir SHA-256 telah terkunci secara permanen.");
+    }
+
+    /**
+     * Dosen Pembimbing membuka sidang / lembar evaluasi akhir penutupan MBKM (Gate 05).
+     */
+    public function evaluasiReview(string $token, InternshipLogbookService $logbookService): View
+    {
+        $application = ApplicationLog::with([
+            'user.studentProfile.program.institution',
+            'opportunity.company',
+            'supervisor',
+            'finalEvaluation.mentor',
+            'gradeConversions',
+            'logbooks' => function ($q) {
+                $q->orderBy('week_number', 'asc');
+            }
+        ])
+        ->where('verification_token', $token)
+        ->firstOrFail();
+
+        $metrics = $logbookService->getSummaryMetrics($application);
+
+        return view('academic.supervisor-evaluation', [
+            'application' => $application,
+            'token' => $token,
+            'evaluation' => $application->finalEvaluation,
+            'metrics' => $metrics,
+        ]);
+    }
+
+    /**
+     * Dosen Pembimbing mengesahkan nilai komposit akhir dan menerbitkan Transkrip 20 SKS.
+     */
+    public function evaluasiFinalize(string $token, Request $request, AcademicConversionService $conversionService): RedirectResponse
+    {
+        $application = ApplicationLog::with(['user.studentProfile.program.institution', 'opportunity.company', 'supervisor', 'finalEvaluation'])
+            ->where('verification_token', $token)
+            ->firstOrFail();
+
+        $validated = $request->validate([
+            'supervisor_report_score' => ['required', 'numeric', 'min:0', 'max:100'],
+            'supervisor_cpl_score' => ['required', 'numeric', 'min:0', 'max:100'],
+            'supervisor_logbook_score' => ['required', 'numeric', 'min:0', 'max:100'],
+            'supervisor_notes' => ['required', 'string', 'min:20', 'max:2000'],
+        ]);
+
+        $actor = $request->user() ?? $application->supervisor ?? $application->user;
+
+        $evaluation = $conversionService->finalizeSupervisorEvaluation($application, $validated, $actor);
+
+        return redirect()->route('transkrip.resmi', $token)
+            ->with('success', "Transkrip Resmi MBKM 20 SKS ({$evaluation->official_transcript_number}) berhasil diterbitkan dengan Nilai Akhir Komposit {$evaluation->final_score} ({$evaluation->final_grade_letter}) dan terkunci dengan segel SHA-256!");
+    }
+
+    /**
+     * Halaman Transkrip Resmi MBKM 20 SKS (Publicly Verifiable & Print Ready).
+     */
+    public function officialTranscript(string $token): View
+    {
+        $application = ApplicationLog::with([
+            'user.studentProfile.program.institution',
+            'opportunity.company',
+            'supervisor',
+            'finalEvaluation.mentor',
+            'finalEvaluation.supervisor',
+            'gradeConversions',
+        ])
+        ->where('verification_token', $token)
+        ->firstOrFail();
+
+        if (! $application->finalEvaluation || $application->finalEvaluation->status !== InternshipFinalEvaluation::STATUS_FINALIZED) {
+            return view('academic.supervisor-evaluation', [
+                'application' => $application,
+                'token' => $token,
+                'evaluation' => $application->finalEvaluation,
+                'metrics' => app(InternshipLogbookService::class)->getSummaryMetrics($application),
+            ])->with('info', 'Evaluasi akhir belum disahkan. Silakan tinjau dan sahkan penilaian untuk menerbitkan transkrip resmi.');
+        }
+
+        return view('academic.final-transcript', [
+            'application' => $application,
+            'token' => $token,
+            'evaluation' => $application->finalEvaluation,
+            'courses' => $application->gradeConversions,
+        ]);
+    }
+
+    /**
+     * Verifikasi publik nomor transkrip resmi / hash SHA-256.
+     */
+    public function verifyTranscript(Request $request): RedirectResponse
+    {
+        $query = trim($request->input('transcript_number_or_hash', ''));
+
+        if (empty($query)) {
+            return back()->with('error', 'Silakan masukkan nomor transkrip resmi atau hash SHA-256.');
+        }
+
+        $evaluation = InternshipFinalEvaluation::where('official_transcript_number', $query)
+            ->orWhere('transcript_seal_sha256', $query)
+            ->orWhere('official_transcript_number', 'LIKE', '%' . $query . '%')
+            ->first();
+
+        if (! $evaluation || ! $evaluation->applicationLog?->verification_token) {
+            return back()->with('error', "Transkrip nilai MBKM dengan nomor atau segel kriptografis '{$query}' tidak ditemukan dalam pangkalan data terverifikasi.");
+        }
+
+        return redirect()->route('transkrip.resmi', $evaluation->applicationLog->verification_token);
     }
 }

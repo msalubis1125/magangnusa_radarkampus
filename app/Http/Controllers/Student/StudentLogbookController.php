@@ -18,7 +18,7 @@ class StudentLogbookController extends Controller
     {
         $user = $request->user();
         $approvedApp = ApplicationLog::where('user_id', $user->id)
-            ->where('status', ApplicationLog::STATUS_APPROVED_DOSEN)
+            ->whereIn('status', [ApplicationLog::STATUS_APPROVED_DOSEN, ApplicationLog::STATUS_SELESAI])
             ->latest('updated_at')
             ->first();
 
@@ -129,5 +129,22 @@ class StudentLogbookController extends Controller
             'metrics' => $metrics,
             'logbooks' => $application->logbooks,
         ]);
+    }
+
+    /**
+     * Mahasiswa melihat transkrip resmi 20 SKS MBKM.
+     */
+    public function showTranscript(int $applicationId, Request $request): RedirectResponse
+    {
+        $user = $request->user();
+
+        $application = ApplicationLog::where('user_id', $user->id)
+            ->findOrFail($applicationId);
+
+        if (! $application->verification_token) {
+            return back()->with('error', 'Token verifikasi transkrip belum terbit.');
+        }
+
+        return redirect()->route('transkrip.resmi', $application->verification_token);
     }
 }

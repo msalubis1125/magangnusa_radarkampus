@@ -2,11 +2,12 @@
     <div class="py-6 sm:py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
         
         @php
-            $approvedLetter = $applicationLogs->firstWhere('status', 'disetujui_dosen');
-            $activeAppliedCount = $applicationLogs->whereIn('status', ['diajukan', 'dalam_review', 'wawancara', 'diterima', 'proses', 'disetujui_dosen'])->count();
+            $approvedLetter = $applicationLogs->first(fn($a) => in_array($a->status, ['disetujui_dosen', 'selesai']));
+            $activeAppliedCount = $applicationLogs->whereIn('status', ['diajukan', 'dalam_review', 'wawancara', 'diterima', 'proses', 'disetujui_dosen', 'selesai'])->count();
             $isGate1Passed = ($profile?->sks_completed >= 80 && $profile?->gpa >= 3.00 && $profile?->semester >= 5);
             $isGate2Passed = $activeAppliedCount > 0;
             $isGate3Passed = (bool) $approvedLetter;
+            $isGate5Passed = $approvedLetter && ($approvedLetter->status === 'selesai' || $approvedLetter->finalEvaluation?->status === \App\Models\InternshipFinalEvaluation::STATUS_FINALIZED);
             
             $totalHours = $approvedLetter ? $approvedLetter->logbooks->where('status_dosen', 'valid')->sum('hours_spent') : 0;
             $currentWeek = $approvedLetter ? min(24, max(1, ($approvedLetter->logbooks->max('week_number') ?? 0) + 1)) : 1;
@@ -84,6 +85,12 @@
                             </svg>
                             <span>Surat Tugas Resmi</span>
                         </a>
+                        @if ($isGate5Passed)
+                            <a href="{{ route('transkrip.resmi', $approvedLetter->verification_token) }}" 
+                                class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-md shadow-emerald-900/30 transition flex items-center gap-1.5">
+                                <span>🎓 Transkrip 20 SKS Sah (SHA-256)</span>
+                            </a>
+                        @endif
                     </div>
                 </div>
 
@@ -329,17 +336,49 @@
                 @endif
 
                 <!-- Gate 5: Closing the Loop (20 SKS Sah) -->
-                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-2">
-                    <div class="flex items-center justify-between">
-                        <span class="text-4xs font-mono font-extrabold uppercase text-slate-400">Gate 05</span>
-                        <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-[10px] font-bold">5</span>
+                @if ($isGate5Passed)
+                    <a href="{{ route('transkrip.resmi', $approvedLetter->verification_token) }}" 
+                        class="p-3.5 rounded-2xl bg-emerald-50/90 border-2 border-emerald-600 hover:bg-emerald-100/80 transition flex flex-col justify-between space-y-2 group">
+                        <div class="flex items-center justify-between">
+                            <span class="text-4xs font-mono font-extrabold uppercase text-emerald-800">Gate 05</span>
+                            <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold group-hover:scale-110 transition">
+                                ✓
+                            </span>
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-bold text-slate-900 group-hover:text-emerald-800 transition">5. Transkrip 20 SKS Sah</h3>
+                            <p class="text-4xs text-slate-500 leading-tight mt-0.5">Nilai A (IPK: 4.00) bersegel resmi SHA-256.</p>
+                        </div>
+                        <span class="text-4xs font-bold text-emerald-800 flex items-center gap-1">
+                            <span>Buka Transkrip</span>
+                            <span>&rarr;</span>
+                        </span>
+                    </a>
+                @elseif ($approvedLetter)
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-4xs font-mono font-extrabold uppercase text-slate-400">Gate 05</span>
+                            <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-[10px] font-bold">5</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-bold text-slate-700">5. Konversi 20 SKS</h3>
+                            <p class="text-4xs text-slate-500 leading-tight mt-0.5">Sidang evaluasi akhir 360° bersama DPL &amp; mentor.</p>
+                        </div>
+                        <span class="text-4xs font-bold text-slate-500">Menunggu 960 Jam</span>
                     </div>
-                    <div>
-                        <h3 class="text-xs font-bold text-slate-700">5. Konversi 20 SKS</h3>
-                        <p class="text-4xs text-slate-500 leading-tight mt-0.5">Nilai disahkan Kaprodi &amp; tercatat resmi di SIAKAD.</p>
+                @else
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-4xs font-mono font-extrabold uppercase text-slate-400">Gate 05</span>
+                            <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-[10px] font-bold">5</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-bold text-slate-700">5. Konversi 20 SKS</h3>
+                            <p class="text-4xs text-slate-500 leading-tight mt-0.5">Nilai disahkan Kaprodi &amp; tercatat resmi di SIAKAD.</p>
+                        </div>
+                        <span class="text-4xs font-bold text-slate-500">Transkrip Tertutup</span>
                     </div>
-                    <span class="text-4xs font-bold text-slate-500">Transkrip Tertutup</span>
-                </div>
+                @endif
             </div>
         </div>
 

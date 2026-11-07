@@ -46,6 +46,7 @@ Route::middleware(['auth', 'role:mahasiswa'])->prefix('mahasiswa')->name('mahasi
     Route::get('/lamaran/{id}/logbook', [\App\Http\Controllers\Student\StudentLogbookController::class, 'show'])->name('lamaran.logbook');
     Route::post('/lamaran/{id}/logbook', [\App\Http\Controllers\Student\StudentLogbookController::class, 'store'])->name('lamaran.logbook.store');
     Route::get('/lamaran/{id}/logbook/cetak', [\App\Http\Controllers\Student\StudentLogbookController::class, 'printDossier'])->name('lamaran.logbook.cetak');
+    Route::get('/lamaran/{id}/transkrip', [\App\Http\Controllers\Student\StudentLogbookController::class, 'showTranscript'])->name('lamaran.transkrip');
     Route::post('/peluang/{opportunity}/lamar-langsung', [StudentApplicationController::class, 'applyDirect'])->name('peluang.apply-direct');
     Route::post('/peluang/{opportunity}/simpan', [StudentApplicationController::class, 'toggleSave'])->name('peluang.toggle-save');
     Route::post('/peluang/{opportunity}/catat-lamaran', [StudentApplicationController::class, 'logApplication'])->name('peluang.log-application');
@@ -93,6 +94,8 @@ Route::middleware(['auth', 'role:perusahaan'])->prefix('perusahaan')->name('peru
     Route::match(['post', 'patch'], '/pelamar/{id}/status', [CompanyApplicantController::class, 'updateStatus'])->name('pelamar.update-status');
     Route::post('/pelamar/{applicationId}/logbook/{logbookId}/approve', [\App\Http\Controllers\Company\CompanyLogbookController::class, 'approve'])->name('pelamar.logbook.approve');
     Route::post('/pelamar/{applicationId}/logbook/{logbookId}/revisi', [\App\Http\Controllers\Company\CompanyLogbookController::class, 'requestRevision'])->name('pelamar.logbook.revisi');
+    Route::get('/pelamar/{applicationId}/evaluasi', [\App\Http\Controllers\Company\CompanyLogbookController::class, 'showEvaluation'])->name('pelamar.evaluasi');
+    Route::post('/pelamar/{applicationId}/evaluasi', [\App\Http\Controllers\Company\CompanyLogbookController::class, 'submitEvaluation'])->name('pelamar.evaluasi.store');
 
     // Profil & Tata Kelola Pengaturan Instansi
     Route::get('/profil', [CompanyProfileController::class, 'edit'])->name('profil.edit');
@@ -114,6 +117,10 @@ Route::get('/dosen/persetujuan/{token}', [SupervisorApprovalController::class, '
 Route::post('/dosen/persetujuan/{token}', [SupervisorApprovalController::class, 'approve'])->name('dosen.approve');
 Route::get('/dosen/logbook/{token}', [SupervisorApprovalController::class, 'logbookReview'])->name('dosen.logbook');
 Route::post('/dosen/logbook/{token}/{logbookId}/validasi', [SupervisorApprovalController::class, 'logbookValidate'])->name('dosen.logbook.validate');
+Route::get('/dosen/evaluasi/{token}', [SupervisorApprovalController::class, 'evaluasiReview'])->name('dosen.evaluasi');
+Route::post('/dosen/evaluasi/{token}/sahkan', [SupervisorApprovalController::class, 'evaluasiFinalize'])->name('dosen.evaluasi.finalize');
 Route::get('/surat-tugas/{token}', [SupervisorApprovalController::class, 'officialLetter'])->name('surat.tugas');
 Route::post('/verifikasi-surat', [SupervisorApprovalController::class, 'verifyLookup'])->name('surat.lookup');
+Route::get('/transkrip/resmi/{token}', [SupervisorApprovalController::class, 'officialTranscript'])->name('transkrip.resmi');
+Route::post('/verifikasi-transkrip', [SupervisorApprovalController::class, 'verifyTranscript'])->name('transkrip.lookup');
 

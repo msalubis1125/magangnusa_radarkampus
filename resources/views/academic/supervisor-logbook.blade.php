@@ -19,6 +19,9 @@
                 <a href="{{ route('surat.tugas', $token) }}" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">
                     📄 Lihat Surat Tugas Resmi
                 </a>
+                <a href="{{ route('dosen.evaluasi', $token) }}" class="px-3 py-1.5 rounded-lg border border-purple-200 bg-purple-50 text-xs font-bold text-purple-700 hover:bg-purple-100 transition">
+                    ⭐ Evaluasi Akhir 360° (Gate 5) &rarr;
+                </a>
             </div>
             <span class="text-xs font-bold text-indigo-900 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">
                 Portal Supervisi Dosen Pembimbing ITB

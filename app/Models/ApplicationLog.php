@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class ApplicationLog extends Model
 {
@@ -72,6 +74,22 @@ class ApplicationLog extends Model
     public function logbooks(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(InternshipLogbook::class, 'application_log_id')->orderBy('week_number', 'asc');
+    }
+
+    /**
+     * Evaluasi akhir komposit 360 derajat (Gate 05 Closing the Loop).
+     */
+    public function finalEvaluation(): HasOne
+    {
+        return $this->hasOne(InternshipFinalEvaluation::class, 'application_log_id');
+    }
+
+    /**
+     * Ekuivalensi transkrip resmi 20 SKS MBKM.
+     */
+    public function gradeConversions(): HasMany
+    {
+        return $this->hasMany(AcademicGradeConversion::class, 'application_log_id');
     }
 
     /**

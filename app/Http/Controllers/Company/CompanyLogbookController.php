@@ -7,6 +7,7 @@ use App\Models\ApplicationLog;
 use App\Models\InternshipLogbook;
 use App\Models\Membership;
 use App\Models\User;
+use App\Services\AcademicConversionService;
 use App\Services\InternshipLogbookService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -104,5 +105,66 @@ class CompanyLogbookController extends Controller
         $logbookService->requestRevisionByMentor($logbook, $request->input('revision_notes'), $request->user());
 
         return back()->with('info', "Permintaan revisi logbook Minggu ke-{$logbook->week_number} telah dikirimkan ke mahasiswa.");
+    }
+
+    /**
+     * Tampilkan formulir Evaluasi Kinerja Akhir 360 Derajat (Bobot 60% Mentor Industri).
+     */
+    public function showEvaluation(int $applicationId, Request $request, InternshipLogbookService $logbookService): View
+    {
+        $company = $this->getActiveCompany($request->user());
+
+        $application = ApplicationLog::with([
+            'opportunity.company',
+            'opportunity.programs.institution',
+            'supervisor',
+            'user.studentProfile.program.institution',
+            'finalEvaluation',
+            'gradeConversions',
+            'logbooks' => function ($q) {
+                $q->orderBy('week_number', 'asc');
+            }
+        ])
+        ->whereHas('opportunity', function ($q) use ($company) {
+            $q->where('company_id', $company->id);
+        })
+        ->findOrFail($applicationId);
+
+        $metrics = $logbookService->getSummaryMetrics($application);
+
+        return view('perusahaan.applicants.evaluation', [
+            'company' => $company,
+            'application' => $application,
+            'evaluation' => $application->finalEvaluation,
+            'metrics' => $metrics,
+        ]);
+    }
+
+    /**
+     * Simpan evaluasi akhir kinerja 360 derajat oleh mentor industri.
+     */
+    public function submitEvaluation(int $applicationId, Request $request, AcademicConversionService $conversionService): RedirectResponse
+    {
+        $company = $this->getActiveCompany($request->user());
+
+        $application = ApplicationLog::with(['user', 'opportunity'])
+            ->whereHas('opportunity', function ($q) use ($company) {
+                $q->where('company_id', $company->id);
+            })
+            ->findOrFail($applicationId);
+
+        $validated = $request->validate([
+            'mentor_technical_score' => ['required', 'numeric', 'min:0', 'max:100'],
+            'mentor_problem_solving_score' => ['required', 'numeric', 'min:0', 'max:100'],
+            'mentor_discipline_score' => ['required', 'numeric', 'min:0', 'max:100'],
+            'mentor_communication_score' => ['required', 'numeric', 'min:0', 'max:100'],
+            'mentor_notes' => ['required', 'string', 'min:20', 'max:2000'],
+            'mentor_return_offer' => ['nullable', 'boolean'],
+        ]);
+
+        $evaluation = $conversionService->recordMentorEvaluation($application, $validated, $request->user());
+
+        return redirect()->route('perusahaan.pelamar.evaluasi', $application->id)
+            ->with('success', "Evaluasi akhir 360° berhasil disahkan dengan Nilai Komposit Mentor (NM): {$evaluation->mentor_score}. Berkas kini diteruskan ke Dosen Pembimbing untuk penerbitan Transkrip 20 SKS resmi.");
     }
 }
