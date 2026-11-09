@@ -8,6 +8,23 @@
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800,900|jetbrains-mono:400,500,600,700&display=swap" rel="stylesheet" />
 
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
+
+    <!-- Alpine.js Local Offline Engine + CDN Fallback -->
+    <script defer src="{{ asset('js/alpine.min.js') }}"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            if (typeof window.Alpine === 'undefined') {
+                const fallback = document.createElement('script');
+                fallback.src = 'https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js';
+                fallback.defer = true;
+                document.head.appendChild(fallback);
+            }
+        });
+    </script>
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="h-full bg-[#050D18] text-slate-100 font-sans selection:bg-[#0066CC] selection:text-white overflow-hidden select-none"
@@ -73,7 +90,7 @@
     </header>
 
     <!-- Main Slide Stage -->
-    <main class="h-full w-full flex items-center justify-center p-6 sm:p-12 relative overflow-hidden">
+    <main class="h-full w-full flex items-center justify-center pt-20 pb-24 px-4 sm:px-12 relative overflow-y-auto">
         
         <!-- Ambient Glowing Orbs -->
         <div class="absolute -top-40 -left-40 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
