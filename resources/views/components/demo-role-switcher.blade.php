@@ -23,6 +23,12 @@
                 class="ml-2 px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-[11px] transition shadow-xs">
             Ganti Peran ▾
         </button>
+        <a href="{{ route('presentasi') }}" 
+           target="_blank"
+           class="px-2 py-1 rounded-lg bg-indigo-600/80 hover:bg-indigo-600 text-white font-bold text-[11px] border border-indigo-400/30 transition flex items-center gap-1 shadow-xs"
+           title="Buka Slide Deck Interaktif Presentasi Lomba">
+            🖥️ Slide Deck
+        </a>
         <button @click="showPitchModal = true" 
                 class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-[11px] border border-slate-700 transition"
                 title="Skenario Pitching 10 Menit">
@@ -44,6 +50,11 @@
                 </span>
             </div>
             <div class="flex items-center gap-2">
+                <a href="{{ route('presentasi') }}" 
+                   target="_blank"
+                   class="text-[11px] font-bold text-indigo-300 hover:text-indigo-200 bg-indigo-500/10 px-2.5 py-1 rounded-lg border border-indigo-500/30 transition flex items-center gap-1">
+                    🖥️ Buka Slide Deck
+                </a>
                 <button @click="showPitchModal = true" 
                         class="text-[11px] font-bold text-amber-300 hover:text-amber-200 bg-amber-500/10 px-2.5 py-1 rounded-lg border border-amber-500/30 transition">
                     💡 Panduan Presentasi Juri

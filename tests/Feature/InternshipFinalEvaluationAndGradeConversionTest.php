@@ -355,4 +355,19 @@ class InternshipFinalEvaluationAndGradeConversionTest extends TestCase
             ->assertSee('Transkrip 20 SKS (Gate 05)')
             ->assertSee('Uji Sampel 1-Klik:');
     }
+
+    /**
+     * Halaman slide deck presentasi dewan juri dapat diakses dan memuat 9 slide materi pitch.
+     */
+    public function test_pitch_deck_presentation_page_is_accessible(): void
+    {
+        $response = $this->get(route('presentasi'));
+
+        $response->assertStatus(200)
+            ->assertSee('Pitch Deck Presentasi Dewan Juri')
+            ->assertSee('MAGANGNUSA')
+            ->assertSee('Arsitektur 5-Gate Lifecycle MBKM')
+            ->assertSee('Super Tax Deduction 200%')
+            ->assertSee('PDDikti Neo Feeder (CSV)');
+    }
 }

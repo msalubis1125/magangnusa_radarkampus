@@ -126,3 +126,9 @@ Route::get('/transkrip/resmi/{token}/export/pddikti', [SupervisorApprovalControl
 Route::get('/transkrip/resmi/{token}/export/siakad', [SupervisorApprovalController::class, 'exportSiakad'])->name('transkrip.export.siakad');
 Route::post('/verifikasi-transkrip', [SupervisorApprovalController::class, 'verifyTranscript'])->name('transkrip.lookup');
 
+// 6. Slide Deck Interaktif Presentasi Dewan Juri
+Route::get('/presentasi', function () {
+    return view('presentation.index');
+})->name('presentasi');
+
+
