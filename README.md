@@ -11,8 +11,8 @@
 
 ## 🌐 Akses Demonstrasi Live & Presentasi
 
-- **Live Public URL (Cloudflare Tunnel):** [https://weekends-challenge-moved-transmission.trycloudflare.com](https://weekends-challenge-moved-transmission.trycloudflare.com)
-- **Interactive Pitch Deck Dewan Juri:** [https://weekends-challenge-moved-transmission.trycloudflare.com/presentasi](https://weekends-challenge-moved-transmission.trycloudflare.com/presentasi) *(Navigasi: Tombol Panah `←` / `→`, Spasi, atau `F` untuk Fullscreen)*
+- **Live Public URL (Cloudflare Tunnel):** [https://giant-curves-fare-transport.trycloudflare.com](https://giant-curves-fare-transport.trycloudflare.com)
+- **Interactive Pitch Deck Dewan Juri:** [https://giant-curves-fare-transport.trycloudflare.com/presentasi](https://giant-curves-fare-transport.trycloudflare.com/presentasi) *(Navigasi: Tombol Panah `←` / `→`, Spasi, atau `F` untuk Fullscreen)*
 - **Whitepaper & Proposal Teknis:** [`WHITEPAPER_PROPOSAL_TEKNIS_MAGANGNUSA.md`](WHITEPAPER_PROPOSAL_TEKNIS_MAGANGNUSA.md)
 
 ---

@@ -595,15 +595,15 @@
             <div class="inline-block p-6 rounded-3xl bg-white text-slate-900 shadow-2xl border-4 border-blue-500/30 space-y-3">
                 <div class="w-48 h-48 mx-auto flex items-center justify-center bg-slate-100 rounded-2xl p-2 border border-slate-200">
                     <!-- SVG QR Code Mockup to Cloudflare Tunnel -->
-                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://weekends-challenge-moved-transmission.trycloudflare.com" 
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://giant-curves-fare-transport.trycloudflare.com" 
                          alt="QR Code MAGANGNUSA Live Demo" 
                          class="w-full h-full object-contain rounded-xl"
                          onerror="this.src='{{ asset('images/brand/magangnusa-mark.svg') }}'">
                 </div>
                 <div class="space-y-1">
                     <span class="text-3xs font-extrabold uppercase tracking-wider text-[#0066CC] block font-mono">Akses Demo Publik Cloudflare</span>
-                    <a href="https://weekends-challenge-moved-transmission.trycloudflare.com" target="_blank" class="text-xs font-mono font-bold text-slate-800 hover:text-[#0066CC] block truncate max-w-xs">
-                        weekends-challenge-moved-transmission.trycloudflare.com
+                    <a href="https://giant-curves-fare-transport.trycloudflare.com" target="_blank" class="text-xs font-mono font-bold text-slate-800 hover:text-[#0066CC] block truncate max-w-xs">
+                        giant-curves-fare-transport.trycloudflare.com
                     </a>
                 </div>
             </div>
