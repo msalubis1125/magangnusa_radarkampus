@@ -33,12 +33,22 @@ class StudentApplicationController extends Controller
             ->latest('updated_at')
             ->get();
 
-        // Statistik ringkasan
+        // Statistik ringkasan mencakup seluruh siklus status resmi MBKM
         $stats = [
             'total_saved' => $savedOpportunities->count(),
-            'total_logged' => $applicationLogs->where('status', ApplicationLog::STATUS_DICATAT)->count(),
-            'total_process' => $applicationLogs->where('status', ApplicationLog::STATUS_PROSES)->count(),
-            'total_completed' => $applicationLogs->where('status', ApplicationLog::STATUS_SELESAI)->count(),
+            'total_logged' => $applicationLogs->count(),
+            'total_process' => $applicationLogs->whereIn('status', [
+                ApplicationLog::STATUS_DICATAT,
+                ApplicationLog::STATUS_PROSES,
+                ApplicationLog::STATUS_DIAJUKAN,
+                ApplicationLog::STATUS_REVIEW,
+                ApplicationLog::STATUS_WAWANCARA,
+            ])->count(),
+            'total_completed' => $applicationLogs->whereIn('status', [
+                ApplicationLog::STATUS_DITERIMA,
+                ApplicationLog::STATUS_APPROVED_DOSEN,
+                ApplicationLog::STATUS_SELESAI,
+            ])->count(),
         ];
 
         return view('mahasiswa.applications.index', [

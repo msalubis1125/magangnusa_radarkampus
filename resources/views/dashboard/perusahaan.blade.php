@@ -96,8 +96,8 @@
                         👤
                     </div>
                 </div>
-                <p class="text-xs sm:text-sm font-extrabold text-slate-800 truncate mt-1">{{ $company?->contact_person ?? '-' }}</p>
-                <p class="text-3xs text-slate-400 mt-1 font-mono truncate">{{ $company?->email ?? '-' }}</p>
+                <p class="text-xs sm:text-sm font-extrabold text-slate-800 truncate mt-1">{{ $company?->contact_person ?? $user->name }}</p>
+                <p class="text-3xs text-slate-400 mt-1 font-mono truncate">{{ $company?->contact_email ?? $company?->contact_phone ?? $user->email }}</p>
             </div>
 
         </div>

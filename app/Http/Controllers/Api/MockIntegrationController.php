@@ -169,15 +169,20 @@ class MockIntegrationController extends Controller
         } elseif (! empty($validated['application_number'])) {
             $application = $query->where('application_number', $validated['application_number'])->first();
         } else {
-            $application = $query->where('status', ApplicationLog::STATUS_WAWANCARA)
-                ->orWhere('status', ApplicationLog::STATUS_REVIEW)
-                ->orWhere('status', ApplicationLog::STATUS_DIAJUKAN)
-                ->first();
+            $application = $query->whereIn('status', [
+                ApplicationLog::STATUS_WAWANCARA,
+                ApplicationLog::STATUS_REVIEW,
+                ApplicationLog::STATUS_DIAJUKAN,
+                ApplicationLog::STATUS_PROSES,
+            ])->first();
         }
 
         if (! $application) {
-            // Ambil sample sembarang untuk simulasi jika belum ada yang status wawancara
-            $application = ApplicationLog::with(['user.studentProfile.program.institution', 'opportunity.company'])->latest()->first();
+            // Hindari mendowngrade lamaran yang sudah disahkan dosen atau selesai magang
+            $application = ApplicationLog::with(['user.studentProfile.program.institution', 'opportunity.company'])
+                ->whereNotIn('status', [ApplicationLog::STATUS_APPROVED_DOSEN, ApplicationLog::STATUS_SELESAI])
+                ->latest()
+                ->first();
         }
 
         $partnerName = $validated['partner_name'] ?? ($application?->opportunity?->company?->name ?? 'PT Teknologi Nusantara Solusi');

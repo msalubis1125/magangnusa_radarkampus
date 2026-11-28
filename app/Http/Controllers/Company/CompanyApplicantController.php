@@ -54,9 +54,18 @@ class CompanyApplicantController extends Controller
 
         $stats = [
             'total' => $applications->count(),
-            'diajukan' => $applications->where('status', ApplicationLog::STATUS_DIAJUKAN)->count(),
+            'diajukan' => $applications->whereIn('status', [
+                ApplicationLog::STATUS_DIAJUKAN,
+                ApplicationLog::STATUS_REVIEW,
+                ApplicationLog::STATUS_PROSES,
+                ApplicationLog::STATUS_DICATAT,
+            ])->count(),
             'wawancara' => $applications->where('status', ApplicationLog::STATUS_WAWANCARA)->count(),
-            'diterima' => $applications->whereIn('status', [ApplicationLog::STATUS_DITERIMA, ApplicationLog::STATUS_APPROVED_DOSEN])->count(),
+            'diterima' => $applications->whereIn('status', [
+                ApplicationLog::STATUS_DITERIMA,
+                ApplicationLog::STATUS_APPROVED_DOSEN,
+                ApplicationLog::STATUS_SELESAI,
+            ])->count(),
         ];
 
         return view('perusahaan.applicants.index', [

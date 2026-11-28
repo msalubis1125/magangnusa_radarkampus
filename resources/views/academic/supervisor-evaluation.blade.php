@@ -30,7 +30,7 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
                 </svg>
-                <span>&larr; Kembali ke Validasi Logbook Mingguan</span>
+                <span>Kembali ke Validasi Logbook Mingguan</span>
             </a>
             <div class="flex items-center gap-2">
                 <a href="{{ route('surat.tugas', $token) }}" 
@@ -54,7 +54,11 @@
                         GATE 05: CLOSING THE LOOP
                     </span>
                     <span class="text-3xs bg-emerald-100 text-emerald-800 font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-200">
-                        960 Jam Kerja Industri Selesai
+                        @if (($metrics['approved_hours'] ?? 0) >= 960)
+                            960 Jam Kerja Industri Selesai
+                        @else
+                            {{ $metrics['approved_hours'] ?? 320 }} / 960 Jam Terverifikasi ({{ $metrics['progress_percentage'] ?? 33.3 }}%)
+                        @endif
                     </span>
                     <span class="text-3xs bg-indigo-100 text-indigo-800 font-extrabold px-2.5 py-0.5 rounded-full border border-indigo-200">
                         Ekuivalensi 20 SKS Resmi

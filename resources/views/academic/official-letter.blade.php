@@ -122,7 +122,7 @@
         <div class="mt-8 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-start justify-between text-xs gap-2">
                 <div class="space-y-1">
-                    <p><span class="inline-block w-24 text-slate-500 font-semibold">Nomor</span>: <strong class="font-mono text-slate-950">{{ $application->official_letter_number ?? 'No. 342/IT1.C01/PP/2026' }}</strong></p>
+                    <p><span class="inline-block w-24 text-slate-500 font-semibold">Ref. Surat</span>: <strong class="font-mono text-slate-950">{{ $application->official_letter_number ?? 'No. 342/IT1.C01/PP/2026' }}</strong></p>
                     <p><span class="inline-block w-24 text-slate-500 font-semibold">Lampiran</span>: 1 (Satu) Berkas Rencana & Jadwal Magang AI</p>
                     <p><span class="inline-block w-24 text-slate-500 font-semibold">Perihal</span>: <strong class="text-slate-950 underline decoration-indigo-300">Surat Tugas dan Rekomendasi Magang Industri (20 SKS MBKM)</strong></p>
                 </div>
@@ -136,7 +136,7 @@
                 <p>Kepada Yang Terhormat,</p>
                 <p class="font-extrabold text-slate-950">{{ $application->opportunity->company->name }}</p>
                 <p class="text-slate-600">Divisi Talent Acquisition / Human Capital Management</p>
-                <p class="text-slate-600">{{ $application->opportunity->company->address ?? 'Indonesia' }}</p>
+                <p class="text-slate-600">{{ $application->opportunity->company->address ?? ($application->opportunity->company->city ? $application->opportunity->company->city . ', Indonesia' : 'Bandung, Indonesia') }}</p>
             </div>
         </div>
 
@@ -247,16 +247,20 @@
             <!-- QR Code & Digital Verification Proof with SHA-256 Seal -->
             <div class="p-3.5 rounded-2xl border-2 border-dashed border-emerald-500/70 bg-emerald-50/50 max-w-md flex flex-col gap-2.5">
                 <div class="flex items-center gap-3">
-                    <div class="w-16 h-16 bg-white p-1 rounded-xl border border-emerald-300 shrink-0 flex flex-col items-center justify-center text-center shadow-2xs">
-                        <!-- SVG QR Code Icon Graphic -->
-                        <svg class="w-12 h-12 text-slate-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <div class="w-16 h-16 bg-white p-1 rounded-xl border border-emerald-300 shrink-0 flex flex-col items-center justify-center text-center shadow-2xs overflow-hidden">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&amp;margin=2&amp;data={{ urlencode(route('surat.tugas', $application->verification_token)) }}"
+                             alt="QR Verifikasi {{ $institutionCode }}"
+                             class="w-12 h-12 object-contain"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                        <!-- SVG QR Code Icon Fallback -->
+                        <svg style="display:none;" class="w-11 h-11 text-slate-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <rect x="3" y="3" width="7" height="7"></rect>
                             <rect x="14" y="3" width="7" height="7"></rect>
                             <rect x="14" y="14" width="7" height="7"></rect>
                             <rect x="3" y="14" width="7" height="7"></rect>
                             <path d="M7 7h.01M17 7h.01M7 17h.01M17 17h.01"></path>
                         </svg>
-                        <span class="text-4xs font-mono font-bold text-slate-600">{{ $institutionCode }}</span>
+                        <span class="text-4xs font-mono font-bold text-slate-600 leading-none mt-0.5">{{ $institutionCode }}</span>
                     </div>
                     <div class="text-3xs text-slate-700 leading-tight">
                         <span class="font-black text-emerald-900 block mb-0.5 tracking-tight flex items-center gap-1">
@@ -303,7 +307,7 @@
                 </div>
 
                 <p class="text-xs font-extrabold text-slate-950 underline">
-                    {{ $application->supervisor?->name ?? 'Dr. Eng. Dosen Pembimbing, S.T., M.T.' }}
+                    {{ $application->supervisor?->name ?? 'Dr. Eng. Hendra Wijaya, S.T., M.T.' }}
                 </p>
                 <p class="text-2xs text-slate-500 font-mono">NIP. 198008172005011002 · {{ $institutionCode }}</p>
             </div>

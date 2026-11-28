@@ -3,36 +3,53 @@
     $currentRole = $currentUser?->role ?? 'tamu';
 @endphp
 
-<!-- FLOATING INTERACTIVE DEMO ROLE SWITCHER (FOR JURY & EVALUATORS) -->
-<div x-data="{ expanded: false, showPitchModal: false }" 
-     class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 no-print transition-all duration-300">
+<!-- FLOATING INTERACTIVE DEMO ROLE SWITCHER (DOCKED BOTTOM-RIGHT SO IT NEVER OCCLUDES ACTION BUTTONS) -->
+<div x-data="{ expanded: false, minimized: false, showPitchModal: false }" 
+     class="fixed bottom-4 right-4 z-50 no-print transition-all duration-300 flex flex-col items-end">
     
-    <!-- Mini Pill (When Collapsed) -->
-    <div x-show="!expanded" 
-         class="flex items-center gap-2 px-4 py-2 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700 shadow-2xl text-white text-xs">
+    <!-- Ultra-Compact Minimized Pill -->
+    <button x-show="minimized && !expanded"
+            x-cloak
+            @click="minimized = false"
+            type="button"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-950/90 hover:bg-slate-900 backdrop-blur-md border border-slate-700 shadow-lg text-white text-[11px] font-extrabold transition"
+            title="Tampilkan Panel Demo Role Switcher">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span class="font-extrabold text-brand-gold-400 tracking-wide">DEMO SWITCHER:</span>
-        <span class="font-bold text-slate-200">
+        <span class="text-brand-gold-400">DEMO</span>
+        <span class="text-slate-300">▴</span>
+    </button>
+
+    <!-- Compact Corner Pill (Default Docked Bottom-Right) -->
+    <div x-show="!expanded && !minimized" 
+         class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700/90 shadow-xl text-white text-[11px]">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+        <span class="font-extrabold text-brand-gold-400 tracking-wide hidden sm:inline">DEMO:</span>
+        <span class="font-bold text-slate-200 max-w-[160px] truncate">
             @if ($currentUser)
-                {{ $currentUser->name }} ({{ $currentUser->role_label }})
+                {{ $currentUser->role_label }}
             @else
-                Tamu (Belum Login)
+                Tamu
             @endif
         </span>
-        <button @click="expanded = true" 
-                class="ml-2 px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-[11px] transition shadow-xs">
-            Ganti Peran ▾
+        <button @click="expanded = true" type="button"
+                class="ml-1 px-2 py-0.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-[10px] transition shadow-xs whitespace-nowrap">
+            Peran ▴
         </button>
         <a href="{{ route('presentasi') }}" 
            target="_blank"
-           class="px-2 py-1 rounded-lg bg-indigo-600/80 hover:bg-indigo-600 text-white font-bold text-[11px] border border-indigo-400/30 transition flex items-center gap-1 shadow-xs"
+           class="px-2 py-0.5 rounded-lg bg-indigo-600/80 hover:bg-indigo-600 text-white font-bold text-[10px] border border-indigo-400/30 transition flex items-center gap-1 shadow-xs whitespace-nowrap"
            title="Buka Slide Deck Interaktif Presentasi Lomba">
             🖥️ Slide Deck
         </a>
-        <button @click="showPitchModal = true" 
-                class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-[11px] border border-slate-700 transition"
+        <button @click="showPitchModal = true" type="button"
+                class="px-1.5 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-[10px] border border-slate-700 transition whitespace-nowrap"
                 title="Skenario Pitching 10 Menit">
-            ⚡ 10 Min Pitch
+            ⚡ Pitch
+        </button>
+        <button @click="minimized = true" type="button"
+                class="ml-0.5 text-slate-400 hover:text-white px-1 text-[10px] font-bold transition"
+                title="Kecilkan Panel Demo">
+            —
         </button>
     </div>
 

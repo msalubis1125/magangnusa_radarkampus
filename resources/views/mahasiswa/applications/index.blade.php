@@ -171,7 +171,7 @@
 
                             <!-- Baris 4: Tombol Aksi Mandiri (Baris Penuh, Bersih & Tidak Menghimpit Judul) -->
                             <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-                                <span class="text-3xs text-slate-400 font-medium">Diperbarui: {{ $log->updated_at->diffForHumans() }}</span>
+                                <span class="text-3xs text-slate-400 font-medium">Diperbarui: {{ $log->updated_at->locale('id')->diffForHumans() }}</span>
 
                                 <div class="flex items-center gap-2 flex-wrap">
                                     @if ($log->status === \App\Models\ApplicationLog::STATUS_SELESAI && $log->verification_token)

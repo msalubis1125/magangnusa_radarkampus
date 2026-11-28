@@ -24,7 +24,7 @@ class CompanyManagementTest extends TestCase
         $this->seed(MagangNusaDemoSeeder::class);
 
         $this->companyUser = User::where('email', 'perusahaan@demo.magangnusa.id')->firstOrFail();
-        $this->company = Company::where('name', 'PT Teknologi Nusantara Solusi [DATA SIMULASI]')->firstOrFail();
+        $this->company = Company::where('name', 'like', 'PT Teknologi Nusantara Solusi%')->firstOrFail();
     }
 
     /**

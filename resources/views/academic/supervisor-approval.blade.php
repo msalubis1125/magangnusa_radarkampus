@@ -29,8 +29,8 @@
                 </div>
             </div>
 
-            <!-- Rincian Mahasiswa & Perusahaan -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+            <!-- Rincian Mahasiswa, Mitra, & Dosen Pembimbing -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-6">
                 <!-- Info Mahasiswa -->
                 <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                     <span class="text-3xs font-extrabold uppercase tracking-wider text-slate-400 block">Identitas Mahasiswa</span>
@@ -49,10 +49,23 @@
                     <span class="text-3xs font-extrabold uppercase tracking-wider text-slate-400 block">Mitra Industri Penerima</span>
                     <h3 class="text-sm font-extrabold text-slate-900">{{ $application->opportunity->company->name }}</h3>
                     <p class="text-xs text-brand-corporate-700 font-bold">Posisi: {{ $application->opportunity->title }}</p>
-                    <p class="text-xs text-slate-500">Durasi: 24 Minggu / 6 Bulan (Ekuivalensi 20 SKS)</p>
+                    <p class="text-xs text-slate-500">Durasi: 24 Minggu / 960 Jam (20 SKS)</p>
                     <div class="pt-2">
                         <span class="px-2.5 py-0.5 rounded-full text-2xs font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300">
-                            Status: Diterima Perusahaan
+                            Status: {{ $application->status === \App\Models\ApplicationLog::STATUS_APPROVED_DOSEN ? 'Disahkan Resmi Dosen' : 'Diterima Perusahaan' }}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Info Dosen Pembimbing Akademik -->
+                <div class="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-2">
+                    <span class="text-3xs font-extrabold uppercase tracking-wider text-indigo-700 block">Dosen Pembimbing (DPL)</span>
+                    <h3 class="text-sm font-extrabold text-slate-900">{{ $application->supervisor?->name ?? 'Dr. Eng. Hendra Wijaya, S.T., M.T.' }}</h3>
+                    <p class="text-xs text-slate-600 font-mono">NIP: 198008172005011002</p>
+                    <p class="text-xs text-slate-600">{{ $facultySeal }}</p>
+                    <div class="pt-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-2xs font-extrabold bg-indigo-100 text-indigo-900 border border-indigo-300">
+                            Wewenang E-Signature SHA-256
                         </span>
                     </div>
                 </div>

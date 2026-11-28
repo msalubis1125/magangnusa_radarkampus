@@ -65,8 +65,10 @@
                             </h1>
                             <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 font-medium">
                                 <span class="font-bold text-slate-800">{{ $opportunity->company->name }}</span>
-                                <span>•</span>
-                                <span>{{ $opportunity->company->industry }}</span>
+                                @if ($opportunity->company->industry)
+                                    <span>•</span>
+                                    <span>{{ $opportunity->company->industry }}</span>
+                                @endif
                                 <span>•</span>
                                 <span class="font-mono text-3xs text-slate-400">Diperbarui: {{ $opportunity->updated_at->format('d M Y') }}</span>
                             </div>
@@ -81,7 +83,7 @@
                         </div>
                         <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-100">
                             <span class="text-4xs uppercase tracking-wider font-bold text-slate-400 block">Lokasi</span>
-                            <span class="font-bold text-[#0A2540] text-xs sm:text-sm mt-1 block truncate" title="{{ $opportunity->location }}">{{ $opportunity->location }}</span>
+                            <span class="font-bold text-[#0A2540] text-xs sm:text-sm mt-1 block leading-snug" title="{{ $opportunity->location }}">{{ $opportunity->location }}</span>
                         </div>
                         <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-100">
                             <span class="text-4xs uppercase tracking-wider font-bold text-slate-400 block">Kuota Penerimaan</span>
@@ -239,8 +241,8 @@
                                     <div class="pt-2 border-t border-slate-200/80 space-y-1.5">
                                         @foreach ($latestEvaluation->items as $item)
                                             <div class="text-2xs bg-white p-2.5 rounded-xl border border-slate-200/80">
-                                                <div class="flex items-center justify-between gap-2 mb-0.5">
-                                                    <span class="font-bold text-slate-900 truncate" title="{{ $item->rule_label }}">{{ $item->rule_label }}</span>
+                                                <div class="flex items-start justify-between gap-2 mb-0.5">
+                                                    <span class="font-bold text-slate-900 leading-snug" title="{{ $item->rule_label }}">{{ $item->rule_label }}</span>
                                                     <span class="shrink-0 font-bold {{ $item->result === 'pass' ? 'text-emerald-700' : ($item->result === 'fail' ? 'text-rose-700' : 'text-amber-700') }}">
                                                         {{ strtoupper($item->result) }}
                                                     </span>

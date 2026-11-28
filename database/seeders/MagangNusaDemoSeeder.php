@@ -34,7 +34,7 @@ class MagangNusaDemoSeeder extends Seeder
         $itb = Institution::updateOrCreate(
             ['code' => 'ITB'],
             [
-                'name' => 'Institut Teknologi Bandung [DATA SIMULASI]',
+                'name' => 'Institut Teknologi Bandung',
                 'type' => 'universitas',
                 'partnership_status' => Institution::STATUS_VERIFIED,
                 'address' => 'Jl. Ganesha No. 10, Lebak Siliwangi, Coblong, Kota Bandung, Jawa Barat 40132',
@@ -51,7 +51,7 @@ class MagangNusaDemoSeeder extends Seeder
         $uinSuska = Institution::updateOrCreate(
             ['code' => 'UIN-SUSKA'],
             [
-                'name' => 'Universitas Islam Negeri Sultan Syarif Kasim Riau [DATA SIMULASI]',
+                'name' => 'Universitas Islam Negeri Sultan Syarif Kasim Riau',
                 'type' => 'universitas',
                 'partnership_status' => Institution::STATUS_VERIFIED,
                 'address' => 'Jl. H.R. Soebrantas Km. 15 No. 155, Tuah Madani, Pekanbaru, Riau',
@@ -68,10 +68,10 @@ class MagangNusaDemoSeeder extends Seeder
         $kampusPembanding = Institution::updateOrCreate(
             ['code' => 'POLI-SINTETIK'],
             [
-                'name' => 'Politeknik Teknologi Simulasi Indonesia [DATA SIMULASI]',
+                'name' => 'Politeknik Teknologi Nusantara Indonesia',
                 'type' => 'politeknik',
                 'partnership_status' => Institution::STATUS_UNKNOWN,
-                'address' => 'Kawasan Industri Simulasi No. 42',
+                'address' => 'Kawasan Industri Terpadu No. 42, Bekasi, Jawa Barat',
                 'website' => 'https://poltek-simulasi.example.id',
                 'contact_email' => 'kerjasama@poltek-simulasi.example.id',
                 'logo_path' => 'images/academic/kemendikbud.svg',
@@ -89,7 +89,7 @@ class MagangNusaDemoSeeder extends Seeder
                 'code' => 'IF-ITB',
             ],
             [
-                'name' => 'Teknik Informatika (S1) [DATA SIMULASI]',
+                'name' => 'Teknik Informatika (S1)',
                 'degree_level' => 'S1',
                 'faculty' => 'Sekolah Teknik Elektro dan Informatika (STEI)',
                 'is_active' => true,
@@ -103,7 +103,7 @@ class MagangNusaDemoSeeder extends Seeder
                 'code' => 'STI-ITB',
             ],
             [
-                'name' => 'Sistem dan Teknologi Informasi (S1) [DATA SIMULASI]',
+                'name' => 'Sistem dan Teknologi Informasi (S1)',
                 'degree_level' => 'S1',
                 'faculty' => 'Sekolah Teknik Elektro dan Informatika (STEI)',
                 'is_active' => true,
@@ -117,7 +117,7 @@ class MagangNusaDemoSeeder extends Seeder
                 'code' => 'SI-UIN',
             ],
             [
-                'name' => 'Sistem Informasi (S1) [DATA SIMULASI]',
+                'name' => 'Sistem Informasi (S1)',
                 'degree_level' => 'S1',
                 'faculty' => 'Fakultas Sains dan Teknologi',
                 'is_active' => true,
@@ -131,7 +131,7 @@ class MagangNusaDemoSeeder extends Seeder
                 'code' => 'TIF-UIN',
             ],
             [
-                'name' => 'Teknik Informatika (S1) [DATA SIMULASI]',
+                'name' => 'Teknik Informatika (S1)',
                 'degree_level' => 'S1',
                 'faculty' => 'Fakultas Sains dan Teknologi',
                 'is_active' => true,
@@ -146,7 +146,7 @@ class MagangNusaDemoSeeder extends Seeder
                 'code' => 'MN-ITB',
             ],
             [
-                'name' => 'Manajemen Bisnis (S1) [DATA SIMULASI]',
+                'name' => 'Manajemen Bisnis (S1)',
                 'degree_level' => 'S1',
                 'faculty' => 'Sekolah Bisnis dan Manajemen (SBM)',
                 'is_active' => true,
@@ -160,7 +160,7 @@ class MagangNusaDemoSeeder extends Seeder
                 'code' => 'DKV-ITB',
             ],
             [
-                'name' => 'Desain Komunikasi Visual (S1) [DATA SIMULASI]',
+                'name' => 'Desain Komunikasi Visual (S1)',
                 'degree_level' => 'S1',
                 'faculty' => 'Fakultas Seni Rupa dan Desain (FSRD)',
                 'is_active' => true,
@@ -174,7 +174,7 @@ class MagangNusaDemoSeeder extends Seeder
                 'code' => 'ILKOM-UIN',
             ],
             [
-                'name' => 'Ilmu Komunikasi (S1) [DATA SIMULASI]',
+                'name' => 'Ilmu Komunikasi (S1)',
                 'degree_level' => 'S1',
                 'faculty' => 'Fakultas Dakwah dan Komunikasi',
                 'is_active' => true,
@@ -188,7 +188,7 @@ class MagangNusaDemoSeeder extends Seeder
                 'code' => 'AKT-UIN',
             ],
             [
-                'name' => 'Akuntansi (S1) [DATA SIMULASI]',
+                'name' => 'Akuntansi (S1)',
                 'degree_level' => 'S1',
                 'faculty' => 'Fakultas Ekonomi dan Ilmu Sosial',
                 'is_active' => true,
@@ -198,7 +198,7 @@ class MagangNusaDemoSeeder extends Seeder
 
         // 3. Perusahaan Mitra
         $ptNusantara = Company::updateOrCreate(
-            ['name' => 'PT Teknologi Nusantara Solusi [DATA SIMULASI]'],
+            ['name' => 'PT Teknologi Nusantara Solusi'],
             [
                 'industry' => 'Teknologi Informasi & Perangkat Lunak',
                 'description' => 'Perusahaan pengembangan solusi digital enterprise dan sistem automasi industri mitra resmi STEI ITB.',
@@ -207,7 +207,8 @@ class MagangNusaDemoSeeder extends Seeder
                 'latitude' => -6.890479,
                 'longitude' => 107.610332,
                 'city' => 'Bandung',
-                'contact_person' => 'Budi Santoso',
+                'address' => 'Jl. Ir. H. Juanda No. 108, Dago, Coblong, Kota Bandung 40132',
+                'contact_person' => 'Budi Santoso, S.T., M.M.',
                 'contact_email' => 'hr@tekno-nusantara.example.id',
                 'contact_phone' => '0812-3456-7890',
                 'is_simulation' => true,
@@ -215,7 +216,7 @@ class MagangNusaDemoSeeder extends Seeder
         );
 
         $ptDataRekayasa = Company::updateOrCreate(
-            ['name' => 'PT Data Rekayasa Digital [DATA SIMULASI]'],
+            ['name' => 'PT Data Rekayasa Digital'],
             [
                 'industry' => 'Rekayasa Data & Layanan Komputasi Awan',
                 'description' => 'Mitra penyedia analitik data dan platform data science terapan.',
@@ -224,7 +225,8 @@ class MagangNusaDemoSeeder extends Seeder
                 'latitude' => -6.208763,
                 'longitude' => 106.845599,
                 'city' => 'Jakarta Selatan',
-                'contact_person' => 'Siti Rahma',
+                'address' => 'Jl. Jend. Sudirman Kav. 52-53, SCBD, Jakarta Selatan 12190',
+                'contact_person' => 'Siti Rahma, M.Kom.',
                 'contact_email' => 'partnership@datarekayasa.example.id',
                 'contact_phone' => '0813-9876-5432',
                 'is_simulation' => true,
@@ -237,7 +239,7 @@ class MagangNusaDemoSeeder extends Seeder
         $userMahasiswaITB = User::updateOrCreate(
             ['email' => '13521001@mahasiswa.itb.ac.id'],
             [
-                'name' => 'Ahmad Fauzan [DATA SIMULASI]',
+                'name' => 'Ahmad Fauzan',
                 'password' => $password,
                 'role' => User::ROLE_MAHASISWA,
                 'is_active' => true,
@@ -275,7 +277,7 @@ class MagangNusaDemoSeeder extends Seeder
         $userMahasiswa = User::updateOrCreate(
             ['email' => 'mahasiswa@demo.magangnusa.id'],
             [
-                'name' => 'Fulan Mahasiswa [DATA SIMULASI]',
+                'name' => 'Fulan Mahasiswa',
                 'password' => $password,
                 'role' => User::ROLE_MAHASISWA,
                 'is_active' => true,
@@ -300,9 +302,9 @@ class MagangNusaDemoSeeder extends Seeder
             [
                 'program_id' => $prodiSI->id,
                 'nim' => '12250110001',
-                'semester' => 5,
+                'semester' => 6,
                 'sks_completed' => 94,
-                'gpa' => 3.65,
+                'gpa' => 3.72,
                 'academic_status' => 'aktif',
                 'notes' => 'Telah menyelesaikan mata kuliah prasyarat magang/PKL Sistem Informasi.',
                 'is_simulation' => true,
@@ -313,7 +315,7 @@ class MagangNusaDemoSeeder extends Seeder
         $userDosenITB = User::updateOrCreate(
             ['email' => 'pembimbing@itb.ac.id'],
             [
-                'name' => 'Dr. Eng. Dosen Pembimbing, S.T., M.T. [DATA SIMULASI]',
+                'name' => 'Dr. Eng. Hendra Wijaya, S.T., M.T.',
                 'password' => $password,
                 'role' => User::ROLE_DOSEN,
                 'is_active' => true,
@@ -337,7 +339,7 @@ class MagangNusaDemoSeeder extends Seeder
         $userAdminProdiITB = User::updateOrCreate(
             ['email' => 'prodi-stei@itb.ac.id'],
             [
-                'name' => 'Koordinator Magang STEI ITB [DATA SIMULASI]',
+                'name' => 'Ir. Rina Kusumawardani, M.T., Ph.D.',
                 'password' => $password,
                 'role' => User::ROLE_ADMIN_PRODI,
                 'is_active' => true,
@@ -360,7 +362,7 @@ class MagangNusaDemoSeeder extends Seeder
         $userAdminProdi = User::updateOrCreate(
             ['email' => 'adminprodi@demo.magangnusa.id'],
             [
-                'name' => 'Dr. Ahmad Pengelola, M.Kom [DATA SIMULASI]',
+                'name' => 'Dr. Ahmad Pengelola, M.Kom',
                 'password' => $password,
                 'role' => User::ROLE_ADMIN_PRODI,
                 'is_active' => true,
@@ -384,7 +386,7 @@ class MagangNusaDemoSeeder extends Seeder
         $userPerusahaanITB = User::updateOrCreate(
             ['email' => 'hr@tekno-nusantara.example.id'],
             [
-                'name' => 'Budi Santoso (HR Lead) [DATA SIMULASI]',
+                'name' => 'Budi Santoso (Engineering & HR Lead)',
                 'password' => $password,
                 'role' => User::ROLE_PERUSAHAAN,
                 'is_active' => true,
@@ -406,7 +408,7 @@ class MagangNusaDemoSeeder extends Seeder
         $userPerusahaan = User::updateOrCreate(
             ['email' => 'perusahaan@demo.magangnusa.id'],
             [
-                'name' => 'Budi Santoso (HR Lead Demo) [DATA SIMULASI]',
+                'name' => 'Budi Santoso (HR Lead)',
                 'password' => $password,
                 'role' => User::ROLE_PERUSAHAAN,
                 'is_active' => true,
@@ -429,7 +431,7 @@ class MagangNusaDemoSeeder extends Seeder
         $userAdminSistemITB = User::updateOrCreate(
             ['email' => 'admin@itb.ac.id'],
             [
-                'name' => 'Administrator MAGANGNUSA ITB [DATA SIMULASI]',
+                'name' => 'Administrator MAGANGNUSA ITB',
                 'password' => $password,
                 'role' => User::ROLE_ADMIN_SISTEM,
                 'is_active' => true,
@@ -450,7 +452,7 @@ class MagangNusaDemoSeeder extends Seeder
         $userAdminSistem = User::updateOrCreate(
             ['email' => 'admin@demo.magangnusa.id'],
             [
-                'name' => 'Administrator Platform MAGANGNUSA [DATA SIMULASI]',
+                'name' => 'Administrator Platform MAGANGNUSA',
                 'password' => $password,
                 'role' => User::ROLE_ADMIN_SISTEM,
                 'is_active' => true,
@@ -576,7 +578,7 @@ class MagangNusaDemoSeeder extends Seeder
             ['slug' => 'junior-backend-developer-laravel-2026'],
             [
                 'company_id' => $ptNusantara->id,
-                'title' => 'Junior Backend Developer (PHP & Laravel) [DATA SIMULASI]',
+                'title' => 'Junior Backend Developer (PHP & Laravel)',
                 'description' => "Bergabunglah dengan tim engineering kami untuk membangun servis backend skala enterprise. Anda akan terlibat dalam pembuatan modul REST API, optimasi query basis data relasional, dan integrasi modul pembayaran di bawah bimbingan Software Architect senior.",
                 'work_mode' => Opportunity::WORK_MODE_HYBRID,
                 'location' => 'Bandung (Dago) & Hybrid Remote',
@@ -651,7 +653,7 @@ class MagangNusaDemoSeeder extends Seeder
             ['slug' => 'system-analyst-business-process-intern-2026'],
             [
                 'company_id' => $ptNusantara->id,
-                'title' => 'System Analyst & Business Process Intern [DATA SIMULASI]',
+                'title' => 'System Analyst & Business Process Intern',
                 'description' => "Bertanggung jawab menjembatani kebutuhan proses bisnis stakeholder dan tim developer teknis. Peserta magang akan menyusun diagram alir proses (BPMN), use case UML, spesifikasi basis data, serta menyusun Software Requirements Specification (SRS).",
                 'work_mode' => Opportunity::WORK_MODE_WFO,
                 'location' => 'Bandung (Gedung Pasupati Tech)',
@@ -707,7 +709,7 @@ class MagangNusaDemoSeeder extends Seeder
             ['slug' => 'data-analyst-business-intelligence-intern-2026'],
             [
                 'company_id' => $ptDataRekayasa->id,
-                'title' => 'Data Analyst & Business Intelligence Intern [DATA SIMULASI]',
+                'title' => 'Data Analyst & Business Intelligence Intern',
                 'description' => "Peluang riset data terbuka untuk menganalisis data logistik dan perilaku pengguna. Peserta akan membersihkan data mentah, menjalankan agregasi query analitik, dan membangun dashboard visual interaktif untuk manajemen.",
                 'work_mode' => Opportunity::WORK_MODE_WFH,
                 'location' => 'Pekanbaru (Tuah Madani) & Remote',
@@ -737,7 +739,7 @@ class MagangNusaDemoSeeder extends Seeder
             ['slug' => 'fullstack-web-developer-intern-batch-1'],
             [
                 'company_id' => $ptNusantara->id,
-                'title' => 'Fullstack Web Developer Intern (Batch 1 Selesai) [DATA SIMULASI]',
+                'title' => 'Fullstack Web Developer Intern (Batch 1 Selesai)',
                 'description' => "Program magang intensif batch 1 telah berakhir. Peluang ini dipertahankan di database sebagai arsip rekam jejak transparansi.",
                 'work_mode' => Opportunity::WORK_MODE_HYBRID,
                 'location' => 'Bandung',
@@ -757,7 +759,7 @@ class MagangNusaDemoSeeder extends Seeder
             ['slug' => 'product-operations-growth-intern-2026'],
             [
                 'company_id' => $ptNusantara->id,
-                'title' => 'Product Operations & Digital Growth Intern (Semua Jurusan) [DATA SIMULASI]',
+                'title' => 'Product Operations & Digital Growth Intern (Semua Jurusan)',
                 'description' => "Posisi magang strategis terbuka untuk seluruh mahasiswa tanpa memandang jurusan (Teknik, Ekonomi, Komunikasi, Ilmu Sosial, Desain, dll). Berperan menganalisis adopsi pengguna, menyusun materi komunikasi produk, serta berkolaborasi lintas tim dalam operasional ekosistem digital nasional.",
                 'work_mode' => Opportunity::WORK_MODE_HYBRID,
                 'location' => 'Jakarta (SCBD Tech Hub) & Remote',
@@ -797,7 +799,7 @@ class MagangNusaDemoSeeder extends Seeder
             ['slug' => 'supply-chain-operations-intern-surabaya-2026'],
             [
                 'company_id' => $ptDataRekayasa->id,
-                'title' => 'Supply Chain & Regional Operations Intern [DATA SIMULASI]',
+                'title' => 'Supply Chain & Regional Operations Intern',
                 'description' => "Penugasan magang industri di hub operasional wilayah timur. Terlibat dalam pengawasan jalur distribusi pergudangan cerdas, koordinasi mitra logistik regional, dan rekapitulasi data inventaris.",
                 'work_mode' => Opportunity::WORK_MODE_HYBRID,
                 'location' => 'Surabaya (Rungkut Industri)',
@@ -819,7 +821,7 @@ class MagangNusaDemoSeeder extends Seeder
             ['slug' => 'creative-ui-ux-designer-intern-yogyakarta-2026'],
             [
                 'company_id' => $ptNusantara->id,
-                'title' => 'Creative UI/UX & Graphic Designer Intern [DATA SIMULASI]',
+                'title' => 'Creative UI/UX & Graphic Designer Intern',
                 'description' => "Bergabung dengan creative studio kami di Yogyakarta untuk merancang antarmuka pengguna aplikasi mobile, design system token, ilustrasi digital, dan aset visual kampanye edukasi nasional.",
                 'work_mode' => Opportunity::WORK_MODE_WFO,
                 'location' => 'Yogyakarta (Kotabaru Creative Hub)',
@@ -989,7 +991,7 @@ class MagangNusaDemoSeeder extends Seeder
                 'url' => 'https://github.com/magangnusa-demo/backend-service/pull/42',
                 'tags' => ['Smart Schedule', 'Bento UI', 'MBKM 20 SKS'],
                 'm_notes' => 'Akumulasi jam kerja tervalidasi mencapai 320 Jam (33.3%). Evaluasi tengah semester berjalan sangat mulus.',
-                's_notes' => 'Validasi Dosen STEI ITB: Minggu ke-8 tuntas disahkan. Mahasiswa siap melanjutkan sprint Minggu ke-9.',
+                's_notes' => 'Minggu ke-8 tuntas disahkan memenuhi CPL. Mahasiswa siap melanjutkan sprint Minggu ke-9.',
             ],
         ];
 
@@ -1042,6 +1044,7 @@ class MagangNusaDemoSeeder extends Seeder
             'interview_scheduled_at' => now()->subDays(3),
             'application_number' => 'ITB-APP-2611-B904',
             'partner_notes' => 'Kandidat memenuhi kualifikasi pemodelan proses bisnis BPMN dan diagram UML.',
+            'supervisor_id' => $userDosenITB->id,
             'verification_token' => 'itb-pending-dosen-token-2026',
             'schedule_ai_summary' => 'Jadwal analisis sistem 24 minggu diaudit oleh Gemini AI Scheduler, siap ditinjau dosen pembimbing.',
             'schedule_milestones' => $aiMilestonesSample,
@@ -1069,7 +1072,7 @@ class MagangNusaDemoSeeder extends Seeder
         // 9. Draf Aturan Akademik Hasil Ekstraksi Gemini AI
         $draftAiSet = AcademicRuleSet::create([
             'program_id' => $prodiIF_ITB->id,
-            'version' => 'Draf AI - MBKM STEI ITB 2026.2 [SIMULASI]',
+            'version' => 'Draf AI - MBKM STEI ITB 2026.2',
             'status' => AcademicRuleSet::STATUS_DRAFT,
             'effective_date' => now()->toDateString(),
             'approved_by_user_id' => null,

@@ -272,15 +272,22 @@
                         </div>
 
                         <!-- User Profile Dropdown Pill (Interactive Alpine) -->
+                        @php
+                            $cleanParts = array_values(array_filter(
+                                explode(' ', preg_replace('/\s*\[.*?\]/', '', auth()->user()->name)),
+                                fn($w) => !in_array(rtrim($w, '.,'), ['Dr', 'Ir', 'Prof', 'Eng', 'H', 'Hj'], true)
+                            ));
+                            $shortGreetingName = $cleanParts[0] ?? strtok(auth()->user()->name, ' ');
+                        @endphp
                         <div class="relative pl-2 border-l border-slate-200" x-data="{ userMenuOpen: false }" @click.outside="userMenuOpen = false">
                             <button type="button" @click="userMenuOpen = !userMenuOpen" 
                                 class="flex items-center gap-2 p-1 rounded-xl hover:bg-slate-100 transition focus:outline-none">
                                 <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#0066CC] to-blue-500 text-white font-black flex items-center justify-center text-xs shrink-0 shadow-xs">
-                                    {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                                    {{ strtoupper(substr($shortGreetingName, 0, 1)) }}
                                 </div>
                                 <div class="text-left hidden sm:block">
                                     <span class="text-xs font-bold text-[#0A2540] block leading-tight">
-                                        {{ strtok(auth()->user()->name, ' ') }}
+                                        {{ $shortGreetingName }}
                                     </span>
                                     <span class="text-4xs font-semibold text-slate-400 block leading-tight">
                                         {{ auth()->user()->role_label }}
@@ -421,7 +428,7 @@
             </main>
 
             <!-- Footer Minimalis -->
-            <footer class="bg-white border-t border-slate-200 mt-16 py-6 text-slate-400 text-2xs">
+            <footer class="bg-white border-t border-slate-200 mt-16 pt-6 pb-16 text-slate-400 text-2xs">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3">
                     <p class="font-medium text-slate-600">MAGANGNUSA &copy; 2026 — Jalur Pengalaman Industri Mahasiswa</p>
                     <p>Standardisasi MBKM 20 SKS Nasional · Terbuka Lintas Jurusan Seluruh Indonesia</p>

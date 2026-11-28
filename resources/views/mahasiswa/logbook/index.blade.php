@@ -218,7 +218,10 @@
                 <div class="p-4 rounded-2xl border-2 border-[#0066CC] bg-blue-50/50 space-y-2 shadow-xs">
                     <div class="flex items-center justify-between">
                         <span class="text-4xs font-mono font-extrabold text-blue-800 bg-blue-100 px-2 py-0.5 rounded">Minggu 5-10</span>
-                        <span class="w-2 h-2 rounded-full bg-[#0066CC] animate-ping"></span>
+                        <span class="inline-flex items-center gap-1 text-4xs font-extrabold text-[#0066CC]">
+                            <span class="w-2 h-2 rounded-full bg-[#0066CC] animate-pulse"></span>
+                            <span>🔄</span>
+                        </span>
                     </div>
                     <h4 class="text-xs font-black text-[#0066CC]">Fase 2: Core Engineering</h4>
                     <p class="text-3xs text-slate-600 leading-relaxed">Implementasi service API, migrasi basis data, dan automated testing.</p>
