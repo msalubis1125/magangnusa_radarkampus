@@ -130,7 +130,33 @@ Gunakan **Demo Role Switcher** di bagian bawah halaman untuk berpindah peran sec
 
 ---
 
-## 7. Lisensi & Hak Cipta
+## 7. Team Radar Kampus & Individual Contributions (STACK 2026 — GDGoC ITB)
 
-Dikembangkan untuk **Kompetisi Inovasi Teknologi & Tata Kelola Pendidikan Tinggi 2026**.  
+**Project Title:** *MagangNusa: Verified Internship Pathways and Academic Eligibility Lens*  
+**Team Name:** Radar Kampus — Universitas Islam Negeri Sultan Syarif Kasim Riau
+
+| Team Member | Role | Core Responsibilities & Verifiable Contributions |
+|---|---|---|
+| **Muhammad Sayyid Aly**<br/>*(NIM: 12450312418)* | **Team Leader & Lead Developer** | Project leadership, 5-layer system architecture (Laravel 13 & Livewire 4), backend engineering, API & cryptographic feature integration (SHA-256 seals, PDDikti CSV, SIAKAD HMAC JSON, Gemini AI services), and end-to-end 5-Gate internship lifecycle implementation. |
+| **Ragel Ardiyan** | **Software Developer & Quality Assurance** | Application module development, relational database schema & seeder management (18 models, 15 migrations), functional & regression testing (88 automated PHPUnit tests, 535 assertions, 100% pass), systematic debugging, and technical quality assurance. |
+| **Winda Awalia Cahyaningtyas** | **UI/UX Designer & Product Analyst** | Tripartite user requirements analysis, *Bento* interface design (Tailwind CSS v4 & interactive Leaflet GIS catalog), interaction design, 6-stage user journey development (`S1`–`S6`), dynamic multi-campus academic templates, and heuristic usability evaluation. |
+| **Adisty Angraini** | **Research & Product Strategy Analyst** | Higher-education internship problem identification, primary & secondary problem analysis, regulatory & literature review (Permendikbud 3/2020, PMK 128/2019 200% Super Tax Deduction, UU PDP 27/2022, UU ITE), innovation strategy, and tripartite value proposition design. |
+
+---
+
+## 8. AI Assistance & Development Tools Disclosure
+
+In compliance with the **STACK 2026 (GDGoC ITB)** guidelines, Team Radar Kampus transparently discloses all AI tools utilized both **within the product runtime** and **during the software development & documentation lifecycle**:
+
+1. **In-Product Runtime AI (Human-in-the-Loop Governance):**
+   - **Google Gemini API (`gemini-2.5-flash` via `GeminiRuleExtractorService` & `GeminiInternshipSchedulerService`):** Used exclusively to extract structured candidate academic rules from unstructured curriculum guidelines (saved strictly as `draft` until approved by a Study Program Coordinator) and to generate structured 24-week / 960-hour internship milestone plans. Final student academic eligibility decisions (`EligibilityLensEngine`) are **100% deterministic PHP** and never delegated to an LLM.
+2. **Development-Time AI Assistance:**
+   - **Google Antigravity & Google Gemini Models:** Assisted the engineering team in Laravel/Livewire code scaffolding, Blade & Tailwind CSS v4 UI layout refinement, automated PHPUnit test suite scaffolding, state/UI debugging audits, and natural academic English refinement.
+   - **Human Ownership & Verification:** All system architecture decisions, 5-Gate MBKM governance workflows, database modeling, regulatory compliance mappings, and end-to-end functional verifications were conceived, reviewed, tested, and validated directly by the registered members of **Team Radar Kampus**.
+
+---
+
+## 9. Lisensi & Hak Cipta
+
+Dikembangkan secara orisinal oleh **Team Radar Kampus** untuk kompetisi **STACK 2026 organized by GDGoC ITB**.  
 Seluruh hak cipta dilindungi undang-undang.
