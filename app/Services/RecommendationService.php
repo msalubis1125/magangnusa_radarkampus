@@ -83,7 +83,7 @@ class RecommendationService
             }
 
             // 4. Kesesuaian Lokasi Geospasial & Model Kerja (Maks. 15 Poin)
-            if ($opp->work_mode === 'remote') {
+            if (in_array(strtolower((string) $opp->work_mode), ['wfh', 'remote'], true)) {
                 $score += 15;
                 $reasons[] = '🌐 Fleksibel Remote / WFH';
             } elseif (! empty($profile->domicile_city)) {

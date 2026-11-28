@@ -151,14 +151,27 @@ class User extends Authenticatable
     }
 
     /**
-     * Label peran yang ramah dibaca manusia.
+     * Label peran yang ramah dibaca manusia (adaptif multi-kampus).
      */
     public function getRoleLabelAttribute(): string
     {
+        $instCode = strtoupper(
+            $this->studentProfile?->program?->institution?->code
+            ?? $this->activeMembership?->institution?->code
+            ?? ''
+        );
+
+        $campusSuffix = match ($instCode) {
+            'ITB' => ' ITB',
+            'UIN-SUSKA' => ' UIN Suska Riau',
+            '' => '',
+            default => ' ' . $instCode,
+        };
+
         return match ($this->role) {
-            self::ROLE_MAHASISWA => 'Mahasiswa ITB',
-            self::ROLE_ADMIN_PRODI => 'Admin Program Studi ITB',
-            self::ROLE_DOSEN => 'Dosen Pembimbing ITB',
+            self::ROLE_MAHASISWA => 'Mahasiswa' . $campusSuffix,
+            self::ROLE_ADMIN_PRODI => 'Admin Program Studi' . $campusSuffix,
+            self::ROLE_DOSEN => 'Dosen Pembimbing' . $campusSuffix,
             self::ROLE_PERUSAHAAN => 'Perusahaan / Mitra Industri',
             self::ROLE_ADMIN_SISTEM => 'Admin Sistem',
             default => ucfirst(str_replace('_', ' ', $this->role)),

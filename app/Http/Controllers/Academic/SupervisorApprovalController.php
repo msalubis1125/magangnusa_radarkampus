@@ -41,7 +41,7 @@ class SupervisorApprovalController extends Controller
      */
     public function approve(string $token, Request $request): RedirectResponse
     {
-        $application = ApplicationLog::with(['user', 'opportunity.company'])
+        $application = ApplicationLog::with(['user.studentProfile.program.institution', 'opportunity.company'])
             ->where('verification_token', $token)
             ->firstOrFail();
 
@@ -49,7 +49,12 @@ class SupervisorApprovalController extends Controller
             'supervisor_notes' => 'nullable|string|max:1000',
         ]);
 
-        $officialNumber = 'No. ' . rand(110, 990) . '/IT1.C01/PP/' . date('Y');
+        $instCode = strtoupper($application->user->studentProfile?->program?->institution?->code ?? 'ITB');
+        $officialNumber = match ($instCode) {
+            'ITB' => 'No. ' . rand(110, 990) . '/IT1.C01/PP/' . date('Y'),
+            'UIN-SUSKA' => 'No. ' . rand(110, 990) . '/UIN.04/FST/PP.00.9/' . date('Y'),
+            default => 'No. ' . rand(110, 990) . '/' . $instCode . '/MBKM/' . date('Y'),
+        };
         $approvedAt = now();
         $nim = $application->user->studentProfile?->nim ?? 'NIM';
 
@@ -365,7 +370,7 @@ class SupervisorApprovalController extends Controller
                     $application->official_letter_number ?? '-',
                     $eval->supervisor_validated_at?->format('Y-m-d') ?? date('Y-m-d'),
                     $eval->official_transcript_number,
-                    $c->course_hash ?? $eval->transcript_seal_sha256,
+                    $c->hash_sha256 ?: $eval->transcript_seal_sha256,
                 ]);
             }
 
@@ -414,7 +419,7 @@ class SupervisorApprovalController extends Controller
                 'grade_point' => (float) $c->grade_point,
                 'mutu' => (float) ($c->sks * $c->grade_point),
                 'cpl_description' => $c->cpl_description,
-                'integrity_hash' => $c->course_hash,
+                'integrity_hash' => $c->hash_sha256,
             ];
         }
 
@@ -462,10 +467,13 @@ class SupervisorApprovalController extends Controller
 
         $nim = $profile?->nim ?? '13521001';
         $filename = "siakad_transkrip_20sks_{$nim}.json";
+        $jsonBody = json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        $hmacSignature = hash_hmac('sha256', (string) $jsonBody, (string) config('app.key', 'magangnusa-secure-secret-key-2026'));
 
-        return response(json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), 200, [
+        return response($jsonBody, 200, [
             'Content-Type' => 'application/json',
             'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+            'X-MagangNusa-Signature' => "sha256={$hmacSignature}",
         ]);
     }
 }

@@ -90,12 +90,22 @@ class InternshipLogbook extends Model
     }
 
     /**
-     * Status label pembacaan ramah manusia untuk dosen.
+     * Status label pembacaan ramah manusia untuk dosen (adaptif multi-kampus).
      */
     public function getSupervisorStatusLabelAttribute(): string
     {
+        $instCode = strtoupper(
+            $this->applicationLog?->user?->studentProfile?->program?->institution?->code ?? 'ITB'
+        );
+
+        $campusLabel = match ($instCode) {
+            'ITB' => 'Dosen ITB',
+            'UIN-SUSKA' => 'Dosen UIN Suska',
+            default => 'Dosen Pembimbing',
+        };
+
         return match ($this->supervisor_status) {
-            self::SUPERVISOR_STATUS_VALIDATED => 'Tervalidasi CPL Dosen ITB',
+            self::SUPERVISOR_STATUS_VALIDATED => "Tervalidasi CPL {$campusLabel}",
             self::SUPERVISOR_STATUS_FLAGGED => 'Perlu Perhatian Khusus',
             default => 'Menunggu Validasi Dosen',
         };

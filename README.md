@@ -1,18 +1,20 @@
 # MAGANGNUSA 🇮🇩
 ### Platform Standarisasi Ekuivalensi 20 SKS MBKM Berintegritas Kriptografis SHA-256 & Tata Kelola Insentif Fiskal PMK 128/2019
 
-[![Laravel](https://img.shields.io/badge/Laravel-11-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
+[![Laravel](https://img.shields.io/badge/Laravel-13.17-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
+[![Livewire](https://img.shields.io/badge/Livewire-v4.4-FB70A9?style=for-the-badge&logo=livewire&logoColor=white)](https://livewire.laravel.com)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
-[![PHPUnit](https://img.shields.io/badge/PHPUnit-87_Tests_Passed_(100%25)-44CC11?style=for-the-badge&logo=php&logoColor=white)](https://phpunit.de)
+[![PHPUnit](https://img.shields.io/badge/PHPUnit-88_Tests_Passed_(100%25)-44CC11?style=for-the-badge&logo=php&logoColor=white)](https://phpunit.de)
 [![Security](https://img.shields.io/badge/Cryptography-SHA--256_Tamper--Proof-blue?style=for-the-badge&logo=auth0&logoColor=white)](#)
 [![Regulation](https://img.shields.io/badge/Compliance-PMK_128%2F2019_%7C_SN--Dikti-amber?style=for-the-badge)](#)
 
 ---
 
-## 🌐 Akses Demonstrasi Live & Presentasi
+## 🌐 Akses Demonstrasi Live & Dokumen Resmi
 
 - **Live Public URL (Cloudflare Tunnel):** [https://giant-curves-fare-transport.trycloudflare.com](https://giant-curves-fare-transport.trycloudflare.com)
 - **Interactive Pitch Deck Dewan Juri:** [https://giant-curves-fare-transport.trycloudflare.com/presentasi](https://giant-curves-fare-transport.trycloudflare.com/presentasi) *(Navigasi: Tombol Panah `←` / `→`, Spasi, atau `F` untuk Fullscreen)*
+- **PRD Master As-Built & Audit Sistem (v3.0):** [`PRD_MAGANGNUSA.md`](PRD_MAGANGNUSA.md) · [**Unduh PDF Resmi (15 Halaman A4)**](PRD_MAGANGNUSA.pdf)
 - **Whitepaper & Proposal Teknis:** [`WHITEPAPER_PROPOSAL_TEKNIS_MAGANGNUSA.md`](WHITEPAPER_PROPOSAL_TEKNIS_MAGANGNUSA.md)
 
 ---
@@ -64,17 +66,16 @@ flowchart LR
 
 ## 4. Matriks Pengujian & Jaminan Mutu (*Quality Assurance*)
 
-Aplikasi diverifikasi melalui **87 Feature & Unit Tests** dengan status **100% Hijau**:
+Aplikasi diverifikasi melalui **88 Feature & Unit Tests** dengan status **100% Hijau**:
 
 ```text
+PASS  Tests\Feature\AuthAndRoleAccessTest
 PASS  Tests\Feature\ItbInternshipWorkflowTest
 PASS  Tests\Feature\InternshipLogbookAndScheduleTest
 PASS  Tests\Feature\InternshipFinalEvaluationAndGradeConversionTest
 PASS  Tests\Feature\MockIntegrationAndTelemetryTest
-PASS  Tests\Unit\AcademicEligibilityServiceTest
 
-Tests:    87 passed (523 assertions)
-Duration: 9.98s
+Tests:    88 passed (535 assertions)
 Status:   100% Green (Zero Regression)
 ```
 
@@ -119,13 +120,13 @@ Aplikasi siap diakses di `http://127.0.0.1:8000`.
 
 Gunakan **Demo Role Switcher** di bagian bawah halaman untuk berpindah peran secara instan, atau gunakan kredensial berikut (kata sandi sama untuk semua: `password`):
 
-| Peran Pengguna | Email Login | Identitas / Institusi | Fokus Skenario |
+| Peran Pengguna | Email Utama (Ekosistem ITB) | Email Pendamping (UIN Suska / Demo) | Fokus Skenario |
 |---|---|---|---|
-| **Mahasiswa** | `13521001@mahasiswa.itb.ac.id` | Ahmad Fauzan (Teknik Informatika ITB) | Logbook 960 Jam & Transkrip 20 SKS |
-| **Mitra Industri** | `mentor@nusantara.tech` | Budi Santoso (PT Teknologi Nusantara) | Evaluasi Kinerja & Return Offer |
-| **Dosen Pembimbing** | `supervisor@stei.itb.ac.id` | Dr. Ir. Ganesha, M.T. (STEI ITB) | Validasi CPL & Pengesahan Transkrip |
-| **Admin Prodi** | `adminprodi@stei.itb.ac.id` | Tim Akademik STEI ITB | Rule Sets & Ekstraksi Kurikulum AI |
-| **Admin Sistem** | `auditor@magangnusa.id` | Auditor Tata Kelola & Lomba | Cockpit Integrasi & Telemetri API |
+| **Mahasiswa** | `13521001@mahasiswa.itb.ac.id` | `mahasiswa@demo.magangnusa.id` | Logbook 960 Jam & Transkrip 20 SKS |
+| **Mitra Industri** | `hr@tekno-nusantara.example.id` | `perusahaan@demo.magangnusa.id` | Seleksi, Evaluasi 360° & Return Offer |
+| **Dosen Pembimbing** | `pembimbing@itb.ac.id` | — | Surat Tugas, Validasi CPL & Transkrip |
+| **Admin Prodi** | `prodi-stei@itb.ac.id` | `adminprodi@demo.magangnusa.id` | Rule Sets & Ekstraksi Kurikulum AI |
+| **Admin Sistem** | `admin@itb.ac.id` | `admin@demo.magangnusa.id` | Cockpit Governance & Telemetri API |
 
 ---
 

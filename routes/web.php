@@ -30,8 +30,10 @@ Route::post('/peluang/{id}/evaluasi', [OpportunityController::class, 'evaluate']
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [LoginController::class, 'login']);
-    Route::get('/demo-login/{role}', [LoginController::class, 'demoLogin'])->name('demo.login');
 });
+
+// 1-Click Demo Role Switcher (Dapat diakses baik saat guest maupun saat sudah login peran lain)
+Route::get('/demo-login/{role}', [LoginController::class, 'demoLogin'])->name('demo.login');
 
 Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->name('logout');
 

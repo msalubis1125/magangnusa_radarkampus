@@ -339,7 +339,10 @@ class InternshipFinalEvaluationAndGradeConversionTest extends TestCase
         $this->assertEquals('13521001', $json['student']['nim']);
         $this->assertEquals(20, $json['internship_summary']['total_sks_converted']);
         $this->assertCount(5, $json['converted_courses']);
+        $this->assertNotEmpty($json['converted_courses'][0]['integrity_hash']);
+        $this->assertEquals(64, strlen($json['converted_courses'][0]['integrity_hash']));
         $this->assertEquals('TR-ITB/MBKM/2026/0001', $json['cryptographic_verification']['transcript_number']);
+        $response->assertHeader('X-MagangNusa-Signature');
     }
 
     /**

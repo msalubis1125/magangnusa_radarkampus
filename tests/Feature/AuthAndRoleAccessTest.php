@@ -161,4 +161,21 @@ class AuthAndRoleAccessTest extends TestCase
         $this->get('/demo-login/admin_sistem')->assertRedirect('/admin-sistem/dashboard');
         $this->assertAuthenticated();
     }
+
+    /**
+     * Pengguna yang sudah login dapat langsung berpindah peran melalui Demo Switcher tanpa harus logout manual.
+     */
+    public function test_authenticated_user_can_switch_roles_directly_via_demo_login_without_logout(): void
+    {
+        $this->get('/demo-login/mahasiswa')->assertRedirect('/mahasiswa/dashboard');
+        $this->assertEquals(User::ROLE_MAHASISWA, auth()->user()->role);
+
+        // Langsung klik ganti peran ke perusahaan saat masih login mahasiswa
+        $this->get('/demo-login/perusahaan')->assertRedirect('/perusahaan/dashboard');
+        $this->assertEquals(User::ROLE_PERUSAHAAN, auth()->user()->role);
+
+        // Langsung klik ganti peran ke admin_prodi tanpa logout
+        $this->get('/demo-login/admin_prodi')->assertRedirect('/admin-prodi/dashboard');
+        $this->assertEquals(User::ROLE_ADMIN_PRODI, auth()->user()->role);
+    }
 }
