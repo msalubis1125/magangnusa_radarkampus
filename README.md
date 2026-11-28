@@ -4,7 +4,7 @@
 [![Laravel](https://img.shields.io/badge/Laravel-13.17-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
 [![Livewire](https://img.shields.io/badge/Livewire-v4.4-FB70A9?style=for-the-badge&logo=livewire&logoColor=white)](https://livewire.laravel.com)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
-[![PHPUnit](https://img.shields.io/badge/PHPUnit-88_Tests_Passed_(100%25)-44CC11?style=for-the-badge&logo=php&logoColor=white)](https://phpunit.de)
+[![PHPUnit](https://img.shields.io/badge/PHPUnit-92_Tests_Passed_(100%25)-44CC11?style=for-the-badge&logo=php&logoColor=white)](https://phpunit.de)
 [![Security](https://img.shields.io/badge/Cryptography-SHA--256_Tamper--Proof-blue?style=for-the-badge&logo=auth0&logoColor=white)](#)
 [![Regulation](https://img.shields.io/badge/Compliance-PMK_128%2F2019_%7C_SN--Dikti-amber?style=for-the-badge)](#)
 
@@ -66,16 +66,17 @@ flowchart LR
 
 ## 4. Matriks Pengujian & Jaminan Mutu (*Quality Assurance*)
 
-Aplikasi diverifikasi melalui **88 Feature & Unit Tests** dengan status **100% Hijau**:
+ Aplikasi diverifikasi melalui **92 Feature & Unit Tests (15 Test Suites)** dengan status **100% Hijau**:
 
 ```text
 PASS  Tests\Feature\AuthAndRoleAccessTest
 PASS  Tests\Feature\ItbInternshipWorkflowTest
 PASS  Tests\Feature\InternshipLogbookAndScheduleTest
 PASS  Tests\Feature\InternshipFinalEvaluationAndGradeConversionTest
+PASS  Tests\Feature\SurveyRespondentPersonaTest
 PASS  Tests\Feature\MockIntegrationAndTelemetryTest
 
-Tests:    88 passed (535 assertions)
+Tests:    92 passed (551 assertions)
 Status:   100% Green (Zero Regression)
 ```
 
@@ -138,7 +139,7 @@ Gunakan **Demo Role Switcher** di bagian bawah halaman untuk berpindah peran sec
 | Team Member | Role | Core Responsibilities & Verifiable Contributions |
 |---|---|---|
 | **Muhammad Sayyid Aly**<br/>*(NIM: 12450312418)* | **Team Leader & Lead Developer** | Project leadership, 5-layer system architecture (Laravel 13 & Livewire 4), backend engineering, API & cryptographic feature integration (SHA-256 seals, PDDikti CSV, SIAKAD HMAC JSON, Gemini AI services), and end-to-end 5-Gate internship lifecycle implementation. |
-| **Ragel Ardiyan** | **Software Developer & Quality Assurance** | Application module development, relational database schema & seeder management (18 models, 17 migration files), functional & regression testing (14 PHPUnit suites, 88 automated tests, 535 assertions, 100% pass), systematic debugging, and technical quality assurance. |
+| **Ragel Ardiyan** | **Software Developer & Quality Assurance** | Application module development, relational database schema & seeder management (18 models, 17 migration files, 37 survey-grounded personas), functional & regression testing (15 PHPUnit suites, 92 automated tests, 551 assertions, 100% pass), systematic debugging, and technical quality assurance. |
 | **Winda Awalia Cahyaningtyas** | **UI/UX Designer & Product Analyst** | Tripartite user requirements analysis, *Bento* interface design (Tailwind CSS v4 & interactive Leaflet GIS catalog), interaction design, 6-stage user journey development (`S1`–`S6`), dynamic multi-campus academic templates, and heuristic usability evaluation. |
 | **Adisty Angraini** | **Research & Product Strategy Analyst** | Higher-education internship problem identification, primary & secondary problem analysis, regulatory & literature review (Permendikbud 3/2020, PMK 128/2019 200% Super Tax Deduction, UU PDP 27/2022, UU ITE), innovation strategy, and tripartite value proposition design. |
 
