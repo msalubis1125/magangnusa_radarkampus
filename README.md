@@ -10,10 +10,11 @@
 
 ---
 
-## 🌐 Akses Demonstrasi Live & Dokumen Resmi
+## 🌐 Akses Demonstrasi, Galeri Showcase & Dokumen Resmi
 
-- **Live Public URL (Cloudflare Tunnel):** [https://giant-curves-fare-transport.trycloudflare.com](https://giant-curves-fare-transport.trycloudflare.com)
-- **Interactive Pitch Deck Dewan Juri:** [https://giant-curves-fare-transport.trycloudflare.com/presentasi](https://giant-curves-fare-transport.trycloudflare.com/presentasi) *(Navigasi: Tombol Panah `←` / `→`, Spasi, atau `F` untuk Fullscreen)*
+- **Local Prototype Instance (Semifinal Baseline):** `http://127.0.0.1:8000` *(lihat panduan instalasi 1-menit pada [Bagian 5](#5-panduan-instalasi-lokal-quickstart); selaras dengan Tabel 6 Proposal di mana online cloud deployment dijadwalkan pada Phase 3: 7–16 Desember 2026)*
+- **Interactive Pitch Deck Dewan Juri:** `http://127.0.0.1:8000/presentasi` *(Navigasi: Tombol Panah `←` / `→`, Spasi, atau `F` untuk Fullscreen)*
+- **Galeri Live Prototype Showcase (`S1`–`S6`):** [`docs/showcase/`](docs/showcase) · [**Lihat Poster 6-Panel (`S1`–`S6`)**](docs/showcase/magangnusa_prototype_showcase_grid.png)
 - **PRD Master As-Built & Audit Sistem (v3.1):** [`PRD_MAGANGNUSA.md`](PRD_MAGANGNUSA.md) · [**Unduh PDF Resmi (15 Halaman A4)**](PRD_MAGANGNUSA.pdf)
 - **Whitepaper & Proposal Teknis:** [`WHITEPAPER_PROPOSAL_TEKNIS_MAGANGNUSA.md`](WHITEPAPER_PROPOSAL_TEKNIS_MAGANGNUSA.md)
 
