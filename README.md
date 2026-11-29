@@ -14,7 +14,7 @@
 
 - **Live Public URL (Cloudflare Tunnel):** [https://giant-curves-fare-transport.trycloudflare.com](https://giant-curves-fare-transport.trycloudflare.com)
 - **Interactive Pitch Deck Dewan Juri:** [https://giant-curves-fare-transport.trycloudflare.com/presentasi](https://giant-curves-fare-transport.trycloudflare.com/presentasi) *(Navigasi: Tombol Panah `←` / `→`, Spasi, atau `F` untuk Fullscreen)*
-- **PRD Master As-Built & Audit Sistem (v3.0):** [`PRD_MAGANGNUSA.md`](PRD_MAGANGNUSA.md) · [**Unduh PDF Resmi (15 Halaman A4)**](PRD_MAGANGNUSA.pdf)
+- **PRD Master As-Built & Audit Sistem (v3.1):** [`PRD_MAGANGNUSA.md`](PRD_MAGANGNUSA.md) · [**Unduh PDF Resmi (15 Halaman A4)**](PRD_MAGANGNUSA.pdf)
 - **Whitepaper & Proposal Teknis:** [`WHITEPAPER_PROPOSAL_TEKNIS_MAGANGNUSA.md`](WHITEPAPER_PROPOSAL_TEKNIS_MAGANGNUSA.md)
 
 ---
@@ -66,7 +66,7 @@ flowchart LR
 
 ## 4. Matriks Pengujian & Jaminan Mutu (*Quality Assurance*)
 
- Aplikasi diverifikasi melalui **92 Feature & Unit Tests (15 Test Suites)** dengan status **100% Hijau**:
+Aplikasi diverifikasi melalui **PHPUnit v12.5.12** dengan status **100% Hijau** (*catatan progres: berkembang dari baseline `87/88` tes lulus pada saat perekaman video & penyusunan proposal semifinal menjadi `92/92` tes lulus setelah penuntasan 1 test case tersisa dan penambahan suite persona survei*):
 
 ```text
 PASS  Tests\Feature\AuthAndRoleAccessTest
@@ -76,7 +76,7 @@ PASS  Tests\Feature\InternshipFinalEvaluationAndGradeConversionTest
 PASS  Tests\Feature\SurveyRespondentPersonaTest
 PASS  Tests\Feature\MockIntegrationAndTelemetryTest
 
-Tests:    92 passed (551 assertions)
+Tests:    92 passed (551 assertions) — [Semifinal Video Baseline: 87/88 passed (535 assertions)]
 Status:   100% Green (Zero Regression)
 ```
 
@@ -131,29 +131,39 @@ Gunakan **Demo Role Switcher** di bagian bawah halaman untuk berpindah peran sec
 
 ---
 
-## 7. Team Radar Kampus & Individual Contributions (STACK 2026 — GDGoC ITB)
+## 7. Registered Team Members & Verifiable Contributions (STACK 2026 — GDGoC ITB)
 
 **Project Title:** *MagangNusa: Verified Internship Pathways and Academic Eligibility Lens*  
+**Selected Case:** Case 1 — Smarter Campus and Learning  
 **Team Name:** Radar Kampus — Universitas Islam Negeri Sultan Syarif Kasim Riau
 
-| Team Member | Role | Core Responsibilities & Verifiable Contributions |
+| Team Member | Role | Actual Scope & Verifiable Contributions |
 |---|---|---|
-| **Muhammad Sayyid Aly**<br/>*(NIM: 12450312418)* | **Team Leader & Lead Developer** | Project leadership, 5-layer system architecture (Laravel 13 & Livewire 4), backend engineering, API & cryptographic feature integration (SHA-256 seals, PDDikti CSV, SIAKAD HMAC JSON, Gemini AI services), and end-to-end 5-Gate internship lifecycle implementation. |
-| **Ragel Ardiyan** | **Software Developer & Quality Assurance** | Application module development, relational database schema & seeder management (18 models, 17 migration files, 37 survey-grounded personas), functional & regression testing (15 PHPUnit suites, 92 automated tests, 551 assertions, 100% pass), systematic debugging, and technical quality assurance. |
-| **Winda Awalia Cahyaningtyas** | **UI/UX Designer & Product Analyst** | Tripartite user requirements analysis, *Bento* interface design (Tailwind CSS v4 & interactive Leaflet GIS catalog), interaction design, 6-stage user journey development (`S1`–`S6`), dynamic multi-campus academic templates, and heuristic usability evaluation. |
-| **Adisty Angraini** | **Research & Product Strategy Analyst** | Higher-education internship problem identification, primary & secondary problem analysis, regulatory & literature review (Permendikbud 3/2020, PMK 128/2019 200% Super Tax Deduction, UU PDP 27/2022, UU ITE), innovation strategy, and tripartite value proposition design. |
+| **Muhammad Sayyid Aly**<br/>*(NIM: 12450312418)* | **Team Leader & Lead Developer** | Project coordination, five-layer system architecture, core Laravel 13 backend engineering, API and SHA-256 cryptographic feature integration, and end-to-end 5-Gate internship lifecycle implementation. |
+| **Ragel Ardiyan** | **Software Developer & Quality Assurance** | Application module development, relational database schema and seeder management (18 models, 17 migration files), automated functional testing (14 baseline PHPUnit suites / 87–88 tests at semifinal baseline, expanded to 15 suites / 92 passing tests, 551 assertions), debugging, and technical QA. |
+| **Winda Awalia Cahyaningtyas** | **UI/UX Designer & Product Analyst** | Tripartite user requirements analysis, Bento interface design (Tailwind CSS v4 and Leaflet GIS catalog), interaction design, six-stage user journey development (`S1`–`S6`), and heuristic usability evaluation. |
+| **Adisty Angraini** | **Research & Product Strategy Analyst** | Problem identification, student survey (`N=34` Information Systems baseline / anonymized dataset), five-channel manual audit, and `R01` interview synthesis, statutory regulatory review (Permendikbud 3/2020, PMK 128/2019, UU PDP 27/2022, UU ITE), innovation strategy, and value proposition design. |
 
 ---
 
-## 8. AI Assistance & Development Tools Disclosure
+## 8. Material AI Assistance, Third-Party Resources & Simulation Governance
 
-In compliance with the **STACK 2026 (GDGoC ITB)** guidelines, Team Radar Kampus transparently discloses all AI tools utilized both **within the product runtime** and **during the software development & documentation lifecycle**:
+### 8.1 Material AI Assistance Disclosure (Synchronized Identically with Proposal Section 7.1)
 
-1. **In-Product Runtime AI (Human-in-the-Loop Governance):**
-   - **Google Gemini API (`gemini-2.5-flash` via `GeminiRuleExtractorService` & `GeminiInternshipSchedulerService`):** Used exclusively to extract structured candidate academic rules from unstructured curriculum guidelines (saved strictly as `draft` until approved by a Study Program Coordinator) and to generate structured 24-week / 960-hour internship milestone plans. Final student academic eligibility decisions (`EligibilityLensEngine`) are **100% deterministic PHP** and never delegated to an LLM.
-2. **Development-Time AI Assistance:**
-   - **Google Antigravity & Google Gemini Models:** Assisted the engineering team in Laravel/Livewire code scaffolding, Blade & Tailwind CSS v4 UI layout refinement, automated PHPUnit test suite scaffolding, state/UI debugging audits, and natural academic English refinement.
-   - **Human Ownership & Verification:** All system architecture decisions, 5-Gate MBKM governance workflows, database modeling, regulatory compliance mappings, and end-to-end functional verifications were conceived, reviewed, tested, and validated directly by the registered members of **Team Radar Kampus**.
+In accordance with STACK 2026 transparency standards and the Declaration of Originality, Team Radar Kampus discloses two distinct uses of artificial intelligence, documented identically in Section 7.1 of the Semifinal Proposal and in this repository `README.md`:
+
+- **In-Product Runtime AI (Google Gemini API, model `gemini-2.5-flash`):** Integrated strictly under human-in-the-loop governance within `GeminiRuleExtractorService` (drafting candidate academic rules from unstructured curriculum guidelines, stored as `draft` until coordinator approval) and `GeminiInternshipSchedulerService` (structuring 24-week / 960-hour internship milestones). All binding student eligibility verdicts (`EligibilityLensEngine`) and 360-degree grade conversions (`AcademicConversionService`) execute via 100% deterministic PHP algorithms. *(Note: When `GEMINI_API_KEY` is left empty in `.env`, both services automatically fall back to deterministic local regex/template parsers so judges can run the full prototype offline without external API keys.)*
+- **Development-Time & Editorial AI Assistance (Google Antigravity & Google Gemini Models):** Assisted the team in Laravel/Livewire code scaffolding, Blade/Tailwind CSS v4 UI layout refinement, automated PHPUnit test scaffolding, state and UI debugging audits, and natural academic English polishing. All system architecture decisions, 5-Gate governance logic, database modeling, primary research synthesis, and empirical verifications were conceived, reviewed, and validated by the four registered members of Team Radar Kampus.
+
+### 8.2 Third-Party Frameworks, Libraries & Assets (Proposal Section 7.2)
+
+- **Backend & Testing Stack:** Laravel Framework v13.17 (MIT License), Livewire v4.4 (MIT License), PHPUnit v12.5.12 (BSD-3-Clause License).
+- **Frontend & Geospatial Mapping:** Tailwind CSS v4.0 (MIT License), Alpine.js v3.14.8 (MIT License), Vite v8.0 (MIT License), Leaflet.js v1.9.4 (BSD-2-Clause License) with OpenStreetMap contributors tile layer, and QRServer API / inline SVG fallback for verification QR rendering.
+
+### 8.3 Known Limitations & Identification of Simulated Functionality (UU PDP No. 27/2022)
+
+- **Synthetic Demonstration Records (`DATA SIMULASI`):** All institutional profiles (ITB, UIN Suska Riau), partner companies, and student records in the seeded database carry `is_simulation = true` flags and persistent `DATA SIMULASI` UI indicators, containing **zero real personal data (0% PII)**.
+- **Mock Institutional Gateways:** Live university SIAKAD, Enterprise ATS, and PDDikti Neo Feeder integrations currently operate via signed local mock REST endpoints (`MockIntegrationController`) and downloadable UTF-8 BOM CSV / HMAC-SHA256 JSON exports ready for institutional adapter swap.
 
 ---
 
